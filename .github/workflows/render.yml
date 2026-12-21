@@ -1,7 +1,7 @@
 name: render
 # Renders one video from videos/<id>/{video.json,timing.json,voice.wav} on a render/** branch.
 # No AI calls. Plates are painted, the video rendered, and frame-check sheets made.
-# The MP4 and sheets are kept as a 1-day artifact only; they are never committed.
+# Artifacts (1 day, never committed): review-<id> (720p, under 25 MB), check-<id> (sheets), <id> (full quality).
 on:
   push:
     branches: ['render/**']
@@ -62,18 +62,39 @@ jobs:
           start=$(date +%s)
           node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
           echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Review copy (720p, capped bitrate, under 25 MB)
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          mkdir -p out/review
+          ffmpeg -v error -y -i "out/$ID.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2200k -bufsize 4400k \
+            -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/review/$ID-review.mp4"
+          ls -l out/review | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Frame check sheets
         continue-on-error: true
         env:
           ID: ${{ steps.pick.outputs.id }}
-        run: |
-          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
-          python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
+        run: python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
+      # three separate artifacts, so the small ones download in seconds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: review-${{ steps.pick.outputs.id }}
+          path: out/review/*.mp4
+          retention-days: 1
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: check-${{ steps.pick.outputs.id }}
+          path: out/check/*.png
+          retention-days: 1
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.pick.outputs.id }}
-          path: |
-            out/*.mp4
-            out/check/*.png
+          path: out/*.mp4
           retention-days: 1
           if-no-files-found: error
+          compression-level: 0
