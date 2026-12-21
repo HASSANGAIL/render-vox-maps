@@ -5,7 +5,7 @@
 //   node render-vox.mjs <id> --still 45,400,900 -> ../out3/vox/stills/<id>/f00045.png ...
 //   node render-vox.mjs <id> --no-voice         -> silent check render
 //
-// Options: --concurrency N   --out <file>   --scale 0.5 (stills / quick drafts)
+// Options: --concurrency N   --out <file>   --scale 0.5 (stills / quick drafts), --scale 2 --bitrate 40M (4K)
 // Env:     CHROME=/path/to/chrome  is passed on as --browser-executable
 import {spawnSync} from 'node:child_process';
 import {copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -28,6 +28,7 @@ const noVoice = flag('--no-voice');
 const concurrency = flag('--concurrency');
 const outArg = flag('--out');
 const scale = flag('--scale');
+const bitrate = flag('--bitrate'); // e.g. 40M: fixed video bitrate in place of --crf=18 (4K uploads)
 const id = args.find((a) => !a.startsWith('--'));
 const fail = (msg) => {
   console.error('render-vox: ' + msg);
@@ -100,6 +101,6 @@ if (still !== undefined) {
   mkdirSync(dirname(out), {recursive: true});
   // One tab per core, at most 8: the frames are cheap vector redraws, so cores are the limit.
   const n = concurrency && concurrency !== true ? concurrency : String(Math.max(1, Math.min(8, availableParallelism())));
-  run(['render', 'src/index.ts', 'VoxShort', out, `--concurrency=${n}`, '--codec=h264', '--crf=18', ...common]);
+  run(['render', 'src/index.ts', 'VoxShort', out, `--concurrency=${n}`, '--codec=h264', ...(bitrate && bitrate !== true ? [`--video-bitrate=${bitrate}`] : ['--crf=18']), ...common]);
   console.log(`rendered ${out} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 }
