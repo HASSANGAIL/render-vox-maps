@@ -1,0 +1,312 @@
+// Plate geometry: everything on a plate is projected ONCE here and cached.
+// The camera is then just an SVG transform on these paths.
+import {geoArea, geoBounds, geoDistance, geoGraticule10, geoPath} from 'd3-geo';
+import type {GeoPermissibleObjects, GeoProjection} from 'd3-geo';
+import {feature, mesh} from 'topojson-client';
+import countries10 from 'world-atlas/countries-10m.json';
+import countries50 from 'world-atlas/countries-50m.json';
+import {ANCHOR, FIT_BOX, H, W} from '../theme.ts';
+import type {LonLat} from '../types.ts';
+import {EXTRA_WATER} from './extra-water.ts';
+import iso3Raw from './iso3.json';
+import lakesRaw from './lakes.json';
+import type {Bbox, PlateFrame} from './plate.ts';
+import {isLonLat, makeProjection, pxPerDegree} from './plate.ts';
+import riversRaw from './rivers.json';
+
+type Position = number[];
+type PolygonCoords = Position[][];
+type Geometry =
+  | {type: 'Polygon'; coordinates: PolygonCoords}
+  | {type: 'MultiPolygon'; coordinates: PolygonCoords[]}
+  | {type: string; coordinates?: unknown};
+type CountryFeature = {
+  type: 'Feature';
+  id?: string | number;
+  properties: {name?: string} | null;
+  geometry: Geometry | null;
+};
+type Lake = {r: number; n: string; b: Bbox; c: PolygonCoords[]};
+type River = {r: number; n: string; b: Bbox; c: Position[][]};
+type Res = '10m' | '50m';
+
+const ISO3 = iso3Raw as Record<string, string>;
+const LAKES = lakesRaw as Lake[];
+const RIVERS = riversRaw as River[];
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const topo = (res: Res): any => (res === '10m' ? countries10 : countries50);
+
+const polygonsOf = (g: Geometry | null): PolygonCoords[] => {
+  if (!g) return [];
+  if (g.type === 'Polygon') return [g.coordinates as PolygonCoords];
+  if (g.type === 'MultiPolygon') return g.coordinates as PolygonCoords[];
+  return [];
+};
+
+/**
+ * The 10m atlas holds a few degenerate rings (e.g. in the Maldives) that d3
+ * reads as "the whole globe except a speck" and that would flood the plate
+ * with land. Any polygon larger than a hemisphere is wound back the right way.
+ */
+const fixWinding = (g: Geometry | null): void => {
+  for (const poly of polygonsOf(g)) {
+    try {
+      if (geoArea({type: 'Polygon', coordinates: poly} as GeoPermissibleObjects) > 2 * Math.PI) {
+        poly.forEach((ring) => ring.reverse());
+      }
+    } catch {
+      /* leave it */
+    }
+  }
+};
+
+const featureCache = new Map<Res, CountryFeature[]>();
+const landCache = new Map<Res, unknown>();
+const landFeature = (res: Res): unknown => {
+  let l = landCache.get(res);
+  if (!l) {
+    const t = topo(res);
+    const f = feature(t, t.objects.land) as any;
+    for (const item of f.features ?? [f]) fixWinding(item.geometry as Geometry);
+    l = f;
+    landCache.set(res, l);
+  }
+  return l;
+};
+const countryFeatures = (res: Res): CountryFeature[] => {
+  let f = featureCache.get(res);
+  if (!f) {
+    const t = topo(res);
+    f = (feature(t, t.objects.countries) as any).features as CountryFeature[];
+    for (const c of f) fixWinding(c.geometry);
+    featureCache.set(res, f);
+  }
+  return f;
+};
+
+/**
+ * Overseas parts that Natural Earth keeps inside their parent country.
+ * [parent numeric id, west, south, east, north]
+ */
+const VIRTUAL_REGIONS: Record<string, [string, number, number, number, number]> = {
+  GUF: ['250', -55, 2, -51, 6],
+  GLP: ['250', -62, 15.7, -60.9, 16.6],
+  MTQ: ['250', -61.3, 14.3, -60.7, 15],
+  REU: ['250', 55, -21.5, 56, -20.7],
+  MYT: ['250', 44.9, -13.1, 45.4, -12.5],
+  SJM: ['578', -10, 70, 35, 81.5],
+  BES: ['528', -69, 11.9, -62.8, 17.8],
+  TKL: ['554', -173, -10, -170, -8],
+  CXR: ['036', 105.4, -10.7, 105.8, -10.3],
+  CCK: ['036', 96.7, -12.3, 97, -11.7],
+  HAWAII: ['840', -161, 18.5, -154, 23],
+  ALASKA: ['840', -180, 51, -129, 72],
+};
+
+const featuresById = (numeric: string, res: Res): CountryFeature[] =>
+  countryFeatures(res).filter((f) => f.id !== undefined && String(f.id).padStart(3, '0') === numeric);
+
+/** All polygons of a region id (ISO3, numeric code, overseas alias or atlas name). Unknown → []. */
+export const regionPolygons = (id: unknown, res: Res): PolygonCoords[] => {
+  if (typeof id !== 'string' && typeof id !== 'number') return [];
+  const raw = String(id).trim();
+  if (raw === '') return [];
+  const key = raw.toUpperCase();
+  const tryRes = (r: Res): PolygonCoords[] => {
+    const virt = VIRTUAL_REGIONS[key];
+    if (virt) {
+      const [parent, w, s, e, n] = virt;
+      return featuresById(parent, r)
+        .flatMap((f) => polygonsOf(f.geometry))
+        .filter((poly) => {
+          const p = poly[0]?.[0];
+          return !!p && p[0] >= w && p[0] <= e && p[1] >= s && p[1] <= n;
+        });
+    }
+    const numeric = ISO3[key] ?? (/^\d{1,3}$/.test(key) ? key.padStart(3, '0') : null);
+    let feats = numeric ? featuresById(numeric, r) : [];
+    if (feats.length === 0) {
+      const lower = raw.toLowerCase();
+      feats = countryFeatures(r).filter((f) => (f.properties?.name ?? '').toLowerCase() === lower);
+    }
+    return feats.flatMap((f) => polygonsOf(f.geometry));
+  };
+  const first = tryRes(res);
+  if (first.length || res === '10m') return first;
+  return tryRes('10m');
+};
+
+const regionBoxCache = new Map<string, Bbox | null>();
+/** Box of the largest polygon of a region (the mainland), so far-off islands do not stretch the frame. */
+export const regionMainBox = (id: unknown): Bbox | null => {
+  const key = String(id);
+  if (regionBoxCache.has(key)) return regionBoxCache.get(key) ?? null;
+  let out: Bbox | null = null;
+  try {
+    const polys = regionPolygons(id, '50m');
+    let best: PolygonCoords | null = null;
+    let bestArea = -1;
+    for (const p of polys) {
+      const a = geoArea({type: 'Polygon', coordinates: p} as GeoPermissibleObjects);
+      if (a > bestArea) {
+        bestArea = a;
+        best = p;
+      }
+    }
+    if (best) {
+      const [[w, s], [e, n]] = geoBounds({type: 'Polygon', coordinates: best} as GeoPermissibleObjects);
+      if ([w, s, e, n].every((v) => Number.isFinite(v))) out = [w, s, e < w ? e + 360 : e, n];
+    }
+  } catch {
+    out = null;
+  }
+  regionBoxCache.set(key, out);
+  return out;
+};
+
+export type PlateGeom = {
+  key: string;
+  frame: PlateFrame;
+  res: Res;
+  pxPerDeg: number;
+  /** Plate pixel of the frame centre. */
+  centerPx: [number, number];
+  sphere: string | null;
+  graticule: string | null;
+  land: string;
+  borders: string;
+  lakes: string;
+  rivers: string;
+  water: {d: string; width: number}[];
+  /** Plate pixel for a place, or null if it cannot be shown on this plate. */
+  project: (p: unknown) => [number, number] | null;
+  /** Plate-pixel points along a parallel, west to east. */
+  parallel: (lat: number) => [number, number][];
+  regionPath: (id: unknown) => string;
+};
+
+const plateCache = new Map<string, PlateGeom>();
+
+export type PlateBuildOpts = {zMin: number; zMax: number};
+
+export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom => {
+  const zMin = Math.min(1, Math.max(0.4, opts.zMin || 1));
+  const zMax = Math.max(1, opts.zMax || 1);
+  const key = JSON.stringify([frame.name, frame.bbox, frame.kind, frame.center, zMin, Math.round(zMax * 10)]);
+  const hit = plateCache.get(key);
+  if (hit) return hit;
+
+  // What the camera can ever see at the widest zoom, plus a margin.
+  const m = 60;
+  const clip = {
+    x0: ANCHOR.x - ANCHOR.x / zMin - m,
+    y0: ANCHOR.y - ANCHOR.y / zMin - m,
+    x1: ANCHOR.x + (W - ANCHOR.x) / zMin + m,
+    y1: ANCHOR.y + (H - ANCHOR.y) / zMin + m,
+  };
+  const projection: GeoProjection = makeProjection(frame, FIT_BOX, clip);
+  const path = geoPath(projection).digits(1);
+  const ppd = pxPerDegree(projection, frame.center);
+  const reach = ppd * zMax;
+  const res: Res = reach > 45 ? '10m' : '50m';
+  const whole = frame.kind === 'orthographic' || frame.kind === 'naturalEarth' || frame.kind === 'equalEarth';
+  const t = topo(res);
+  const d = (o: unknown): string => {
+    try {
+      return path(o as GeoPermissibleObjects) ?? '';
+    } catch {
+      return '';
+    }
+  };
+
+  const land = d(landFeature(res));
+  const borders = d(mesh(t, t.objects.countries, (a: unknown, b: unknown) => a !== b));
+
+  // Lakes: only those big enough to read on this plate.
+  const lakePolys: PolygonCoords[] = [];
+  for (const l of LAKES) {
+    const diag = Math.hypot(l.b[2] - l.b[0], l.b[3] - l.b[1]);
+    if (diag * reach < 7) continue;
+    if (reach < 60 && l.r > 3) continue;
+    lakePolys.push(...l.c);
+  }
+  const lakes = lakePolys.length ? d({type: 'MultiPolygon', coordinates: lakePolys}) : '';
+
+  // Rivers: close-up plates only.
+  let rivers = '';
+  if (reach >= 25) {
+    const maxRank = reach < 60 ? 3 : reach < 200 ? 6 : 12;
+    const lines = RIVERS.filter((r) => r.r <= maxRank).flatMap((r) => r.c);
+    if (lines.length) rivers = d({type: 'MultiLineString', coordinates: lines});
+  }
+  const water: {d: string; width: number}[] = [];
+  if (reach >= 150) {
+    for (const w of EXTRA_WATER) {
+      const lat = w.line[0][1];
+      const widthDeg = w.widthKm / (111.32 * Math.max(0.2, Math.cos((lat * Math.PI) / 180)));
+      const dd = d({type: 'LineString', coordinates: w.line});
+      if (dd) water.push({d: dd, width: Math.max(1.5, widthDeg * ppd)});
+    }
+  }
+
+  const centre = projection(frame.center) ?? [ANCHOR.x, ANCHOR.y];
+  const project = (p: unknown): [number, number] | null => {
+    if (!isLonLat(p)) return null;
+    const pt: LonLat = [p[0], p[1]];
+    if (frame.kind === 'orthographic' && geoDistance(pt, frame.center) > Math.PI / 2 - 0.02) return null;
+    if (frame.kind === 'azimuthal' && geoDistance(pt, frame.center) > (150 * Math.PI) / 180) return null;
+    const out = projection(pt);
+    if (!out || !Number.isFinite(out[0]) || !Number.isFinite(out[1])) return null;
+    return [out[0], out[1]];
+  };
+  const parallel = (lat: number): [number, number][] => {
+    if (!Number.isFinite(lat) || Math.abs(lat) > 89) return [];
+    const pts: [number, number][] = [];
+    const lon0 = frame.center[0];
+    for (let i = -179; i <= 179; i += 1) {
+      const q = project([lon0 + i, lat]);
+      if (!q) continue;
+      // keep what can be on screen, with room to spare
+      if (q[0] < clip.x0 - 2000 || q[0] > clip.x1 + 2000 || q[1] < clip.y0 - 2000 || q[1] > clip.y1 + 2000) continue;
+      pts.push(q);
+    }
+    return pts;
+  };
+
+  const regionCache = new Map<string, string>();
+  const regionPath = (id: unknown): string => {
+    const k = String(id);
+    const got = regionCache.get(k);
+    if (got !== undefined) return got;
+    let out = '';
+    try {
+      const polys = regionPolygons(id, res);
+      if (polys.length) out = d({type: 'MultiPolygon', coordinates: polys});
+    } catch {
+      out = '';
+    }
+    regionCache.set(k, out);
+    return out;
+  };
+
+  const geom: PlateGeom = {
+    key,
+    frame,
+    res,
+    pxPerDeg: ppd,
+    centerPx: [centre[0], centre[1]],
+    sphere: whole ? d({type: 'Sphere'}) : null,
+    graticule: whole ? d(geoGraticule10()) : null,
+    land,
+    borders,
+    lakes,
+    rivers,
+    water,
+    project,
+    parallel,
+    regionPath,
+  };
+  plateCache.set(key, geom);
+  return geom;
+};

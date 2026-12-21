@@ -1,0 +1,56 @@
+name: render
+# Renders one video from videos/<id>/{video.json,timing.json,voice.wav} on a render/** branch.
+# No AI calls. The MP4 is kept as a 1-day artifact only; it is never committed.
+on:
+  push:
+    branches: ['render/**']
+  workflow_dispatch:
+    inputs:
+      id:
+        description: 'video id (folder name under videos/)'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+      - name: Browser
+        working-directory: remotion
+        run: npx remotion browser ensure
+      - name: Pick video
+        id: pick
+        env:
+          INPUT_ID: ${{ inputs.id }}
+        run: |
+          if [ -n "$INPUT_ID" ]; then ID="$INPUT_ID"; else ID="$(ls videos | head -1)"; fi
+          [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad id"; exit 1; }
+          test -f "videos/$ID/video.json" && test -f "videos/$ID/timing.json" && test -f "videos/$ID/voice.wav"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Render
+        working-directory: remotion
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          start=$(date +%s)
+          node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
+          echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.pick.outputs.id }}
+          path: out/*.mp4
+          retention-days: 1
+          if-no-files-found: error
