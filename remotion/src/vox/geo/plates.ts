@@ -111,3 +111,15 @@ export const PLATE_PRESETS: Record<string, PlatePreset> = {
   cairo: {bbox: [29, 29, 33, 31.6]},
   'sahel-to-mecca': {bbox: [-10, 10, 42, 30]},
 };
+
+/**
+ * The subject country of a story plate. Painted as the mustard focus on every plate of a video that names no
+ * region itself, so the place the story is about is never left blank (Dec 21 batch review).
+ */
+export const PLATE_FOCUS: Record<string, string> = {
+  netherlands: 'NLD', 'netherlands-low': 'NLD', 'netherlands-1600s': 'NLD', 'netherlands-1953': 'NLD', zuiderzee: 'NLD',
+  switzerland: 'CHE', lucerne: 'CHE', gambia: 'GMB', samoa: 'WSM', chaco: 'BOL', triangle: 'BOL',
+  'australia-se': 'AUS', hulunbuir: 'CHN',
+};
+
+export const plateFocusIds = (plates: string[]): string[] => [...new Set(plates.map((p) => PLATE_FOCUS[p]).filter(Boolean))];
