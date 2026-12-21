@@ -1,0 +1,301 @@
+{
+ "id": "11-swiss-tunnel-shelter",
+ "title": "Switzerland's shelter for twenty thousand",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Lucerne built a motorway tunnel to shelter twenty thousand people, and one test exposed the problem.",
+   "scene": {
+    "type": "map",
+    "plate": "switzerland",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Lucerne",
+      "at": [
+       8.3093,
+       47.0502
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 20000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.8
+    ],
+    "onscreen": "SHELTER FOR 20,000",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It is the Sonnenberg tunnel, built between nineteen seventy-one and nineteen seventy-six.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SONNENBERG, 1971–1976",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Under a federal law from nineteen sixty-three, Switzerland aims to give everyone a place in a fallout shelter.",
+   "scene": {
+    "type": "map",
+    "plate": "switzerland",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1963 LAW: A PLACE FOR EVERYONE",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Here, each of the tunnel's two road tubes was planned to hold ten thousand people.",
+   "scene": {
+    "type": "map",
+    "plate": "switzerland",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 10000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2 × 10,000",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The blast doors at its portals are one and a half metres thick.",
+   "scene": {
+    "type": "map",
+    "plate": "switzerland",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DOORS: 1.5 m",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "They weigh three hundred fifty tonnes.",
+   "scene": {
+    "type": "map",
+    "plate": "switzerland",
+    "regions": [],
+    "pins": [],
+    "stamp": "350 t",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "350 TONNES",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Between the tubes sat a seven-storey cavern with a command post, a hospital and prison cells.",
+   "scene": {
+    "type": "map",
+    "plate": "switzerland",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SEVEN-STOREY CAVERN",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "It was designed to survive a one megaton nuclear blast one kilometre away.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 Mt AT 1 km",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "But could twenty thousand people really move into a road tunnel?",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "COULD IT WORK?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In nineteen eighty-seven, a five-day exercise tried to find out.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1987: FIVE-DAY TEST",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Closing all four blast doors took twenty-four hours.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 24.0,
+     "unit": "h",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DOORS: 24 HOURS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Setting up twenty thousand beds in a reasonable time proved impossible.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "stamp": "IMPOSSIBLE",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BEDS: IMPOSSIBLE",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Afterwards, the shelter's capacity was reassessed at ten to seventeen thousand.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "REASSESSED: 10–17,000",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In two thousand six, after a long political debate, it was decided to drop the tunnel's shelter role.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2006: ROLE DROPPED",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Only the cavern was to become a shelter, for two thousand people.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 2000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CAVERN: 2,000",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The plan for twenty thousand places under Lucerne was cut to two thousand.",
+   "scene": {
+    "type": "map",
+    "plate": "lucerne",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "20,000 → 2,000",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

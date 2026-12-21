@@ -1,0 +1,290 @@
+{
+ "id": "16-holland-not-a-country",
+ "title": "Holland is not a country",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Holland is not another name for the Netherlands; it is only two of twelve provinces.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2 OF 12 PROVINCES",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "They are North Holland and South Holland.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NORTH + SOUTH HOLLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Together they cover about thirteen percent of the country's territory.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 13.0,
+     "unit": "%",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "13 % OF THE LAND",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "But they hold about thirty-eight percent of its people.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 38.0,
+     "unit": "%",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "38 % OF THE PEOPLE",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Amsterdam, Rotterdam and The Hague are all in Holland.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Amsterdam",
+      "at": [
+       4.9147,
+       52.3519
+      ],
+      "hot": false
+     },
+     {
+      "name": "Rotterdam",
+      "at": [
+       4.478,
+       51.9219
+      ],
+      "hot": false
+     },
+     {
+      "name": "The Hague",
+      "at": [
+       4.27,
+       52.08
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THREE BIG CITIES",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "So how did two provinces end up naming the whole country?",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHY THE WHOLE NAME?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "By the sixteen hundreds, Holland had risen to become a maritime and economic power.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1600s",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1600s: SEA AND TRADE POWER",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "It dominated the other provinces of the newly independent Dutch Republic.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1600s",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HOLLAND DOMINATES",
+    "sfx": null
+   }
+  },
+  {
+   "text": "In the Dutch Golden Age, it was the cultural, political and economic centre of the United Provinces.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1600s",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "GOLDEN AGE CENTRE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It also became the country's main point of contact with the world.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1600s",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CONTACT WITH THE WORLD",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "That dominant position led to the name Holland being used for the entire country.",
+   "scene": {
+    "type": "map",
+    "plate": "europe-west",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONE REGION, WHOLE NAME",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Many Dutch people, especially those from outside Holland, object to it as inaccurate.",
+   "scene": {
+    "type": "map",
+    "plate": "europe-west",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"INACCURATE\"",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In two thousand nineteen, the Netherlands officially dropped its support of Holland as the name for the whole country.",
+   "scene": {
+    "type": "map",
+    "plate": "europe-west",
+    "regions": [],
+    "pins": [],
+    "stamp": "2019",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2019: SUPPORT DROPPED",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "The government said the Netherlands, the official name, should preferably be used.",
+   "scene": {
+    "type": "map",
+    "plate": "europe-west",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"THE NETHERLANDS\"",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Its logo changed from the word Holland to two letters: NL.",
+   "scene": {
+    "type": "map",
+    "plate": "europe-west",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HOLLAND → NL",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "id": "06-most-remote-island",
+ "title": "The most remote inhabited island",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Tristan da Cunha has two hundred twenty-two people, and no airstrip.",
+   "scene": {
+    "type": "map",
+    "plate": "south-atlantic",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 222.0,
+     "unit": "",
+     "approx": false
+    },
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "222 PEOPLE. NO AIRSTRIP.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "This volcanic island in the South Atlantic is called the most remote inhabited place in the world.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.6
+    ],
+    "onscreen": "MOST REMOTE INHABITED",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "With no airstrip, the only way to travel there is by ship.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SHIP ONLY",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "From Cape Town, that is a six-day journey, and ships typically call fewer than a dozen times a year.",
+   "scene": {
+    "type": "map",
+    "plate": "south-atlantic",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 6.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "6 DAYS · < 12 CALLS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Its governor is the governor of Saint Helena, two thousand one hundred seventy kilometres away.",
+   "scene": {
+    "type": "map",
+    "plate": "atlantic",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Saint Helena",
+      "at": [
+       -5.716,
+       -15.965
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 2170.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "GOVERNOR: 2,170 km",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Everyone lives in one village, Edinburgh of the Seven Seas.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONE VILLAGE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In nineteen sixty-one, a volcano erupted right beside the village.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1961: VOLCANO",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "All two hundred sixty-four people left in open boats, and ended up in England.",
+   "scene": {
+    "type": "map",
+    "plate": "atlantic",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 264.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ALL 264 LEAVE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Most families came back two years later.",
+   "scene": {
+    "type": "map",
+    "plate": "atlantic",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1963: HOME",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "So what does it take to keep a disease off an island this far away?",
+   "scene": {
+    "type": "map",
+    "plate": "south-atlantic",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "KEEP A DISEASE OUT?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In March twenty twenty, the Island Council banned every outside visitor.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "stamp": "CLOSED",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MARCH 2020: NO VISITORS",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "With no airport, and only a six-day boat trip, guarding the way in was simple.",
+   "scene": {
+    "type": "map",
+    "plate": "south-atlantic",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "6 DAYS BY BOAT",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Tristan recorded no community cases of COVID-nineteen.",
+   "scene": {
+    "type": "map",
+    "plate": "world",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "0 COMMUNITY CASES",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "While the rest of the world locked down, daily life in the village went on as usual.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LIFE AS USUAL",
+    "sfx": null
+   }
+  },
+  {
+   "text": "Even the land is shared: every family farms, and all land is owned together.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ALL LAND SHARED",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "And no outsider may buy land there, or settle.",
+   "scene": {
+    "type": "map",
+    "plate": "tristan",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO OUTSIDERS",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

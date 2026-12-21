@@ -1,0 +1,310 @@
+{
+ "id": "14-hundredth-meridian",
+ "title": "The line that splits America in two",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "America's dry West appears to be moving east from the hundredth meridian, where it was said to begin.",
+   "scene": {
+    "type": "map",
+    "plate": "usa",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "100° W: MOVING?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In eighteen seventy-eight, the explorer John Wesley Powell drew the line.",
+   "scene": {
+    "type": "map",
+    "plate": "usa-1878",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "POWELL, 1878",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "East of it lay the humid United States.",
+   "scene": {
+    "type": "map",
+    "plate": "usa-1878",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HUMID EAST",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "West of it, the arid plains.",
+   "scene": {
+    "type": "map",
+    "plate": "usa-1878",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ARID WEST",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "The meridian runs through Texas, Oklahoma, Kansas, Nebraska and the Dakotas.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SIX STATES",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Part of the state line between Texas and Oklahoma is defined by it.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "TX · OK LINE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It roughly marks where the semi-arid west meets the humid east.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ROUGHLY THE DIVIDE",
+    "sfx": null
+   }
+  },
+  {
+   "text": "And the split shows in the fields.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LOOK AT THE FIELDS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "To the east, seventy percent of the crop is corn, which loves moisture.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 70.0,
+     "unit": "%",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "EAST: 70 % CORN",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "To the west, wheat, which tolerates dry conditions, dominates.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WEST: WHEAT",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "West of the line, population density drops sharply.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PEOPLE THIN OUT",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Farms are fewer, but bigger.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FEWER, BIGGER FARMS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "So where does the dry country begin today?",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHERE NOW?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Data collected since about nineteen eighty suggests the divide has shifted.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SINCE ~1980",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "A warming climate appears to be pushing it east.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WARMING PUSHES EAST",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "It may now lie closer to the ninety-eighth meridian, some one hundred forty miles east.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 140.0,
+     "unit": "mi",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEAR 98° W: ~140 MILES",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "A team led by Richard Seager expects aridity to keep moving east this century.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SEAGER TEAM: STILL MOVING",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Seager predicts that farms further and further east will have to grow larger.",
+   "scene": {
+    "type": "map",
+    "plate": "plains",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BIGGER FARMS FURTHER EAST",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

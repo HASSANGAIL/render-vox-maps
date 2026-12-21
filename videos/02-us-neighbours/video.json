@@ -1,0 +1,445 @@
+{
+ "id": "02-us-neighbours",
+ "title": "How many neighbours does the United States have?",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "The United States borders at least sixteen countries, and only two of them touch it on land.",
+   "scene": {
+    "type": "map",
+    "plate": "world-pacific",
+    "regions": [
+     {
+      "id": "USA",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE US BORDERS AT LEAST 16 COUNTRIES. · ONLY 2 TOUCH IT ON LAND.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Canada and Mexico are the only two on land.",
+   "scene": {
+    "type": "map",
+    "plate": "us-coast",
+    "regions": [
+     {
+      "id": "CAN",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CANADA. MEXICO.",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But a border does not have to stop at the beach.",
+   "scene": {
+    "type": "map",
+    "plate": "us-coast",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.6
+    ],
+    "onscreen": "BORDERS AT SEA",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Where two countries' ocean zones meet, there is a border at sea.",
+   "scene": {
+    "type": "map",
+    "plate": "us-coast",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "OCEAN ZONES MEET",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "From the mainland, the sea border touches the Bahamas and Cuba.",
+   "scene": {
+    "type": "map",
+    "plate": "us-coast",
+    "regions": [
+     {
+      "id": "BHS",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BAHAMAS. CUBA.",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Puerto Rico and the US Virgin Islands add four more.",
+   "scene": {
+    "type": "map",
+    "plate": "caribbean",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Puerto Rico",
+      "at": [
+       -66.106,
+       18.466
+      ],
+      "hot": false
+     },
+     {
+      "name": "US Virgin Islands",
+      "at": [
+       -64.93,
+       18.34
+      ],
+      "hot": true
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "PUERTO RICO: +4",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "They meet the Dominican Republic, Venezuela, and islands that belong to Britain and the Netherlands.",
+   "scene": {
+    "type": "map",
+    "plate": "caribbean",
+    "regions": [
+     {
+      "id": "DOM",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.3,
+     1.4
+    ],
+    "onscreen": "DR, VENEZUELA, UK, NL",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But how can the United States border Japan, or New Zealand?",
+   "scene": {
+    "type": "map",
+    "plate": "world-pacific",
+    "regions": [
+     {
+      "id": "JPN",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.3,
+     1.0
+    ],
+    "onscreen": "JAPAN? NEW ZEALAND?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Through the islands it holds across the Pacific.",
+   "scene": {
+    "type": "map",
+    "plate": "world-pacific",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PACIFIC ISLANDS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The Northern Mariana Islands meet Japan's Volcano Islands.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-west",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Northern Mariana Is",
+      "at": [
+       145.75,
+       15.19
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "JAPAN, VIA THE MARIANAS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Guam meets Micronesia.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-west",
+    "regions": [
+     {
+      "id": "FSM",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [
+     {
+      "name": "Guam",
+      "at": [
+       144.79,
+       13.44
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "GUAM: MICRONESIA",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "American Samoa meets Samoa, Tonga, and three island groups linked to New Zealand.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-west",
+    "regions": [
+     {
+      "id": "WSM",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [
+     {
+      "name": "American Samoa",
+      "at": [
+       -170.7,
+       -14.28
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SAMOA, TONGA, NZ",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "And a scatter of tiny US islands and reefs meets Kiribati.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-west",
+    "regions": [
+     {
+      "id": "KIR",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ISLANDS, REEFS: KIRIBATI",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Wake Island meets the Marshall Islands, though that line is disputed.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-west",
+    "regions": [
+     {
+      "id": "MHL",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [
+     {
+      "name": "Wake Island",
+      "at": [
+       166.63,
+       19.29
+      ],
+      "hot": false,
+      "shape": "island"
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WAKE: MARSHALL IS. (DISPUTED)",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The last sea neighbour is the strangest, in the far north.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [
+     {
+      "id": "RUS",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "onscreen": "THE STRANGEST ONE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "In the Bering Strait, Alaska's Little Diomede Island sits three point eight kilometres from Russia's Big Diomede.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Little Diomede",
+      "at": [
+       -168.93,
+       65.75
+      ],
+      "hot": false
+     },
+     {
+      "name": "Big Diomede",
+      "at": [
+       -169.06,
+       65.78
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 3.8,
+     "unit": "km",
+     "approx": false
+    },
+    "zoom": [
+     1.2,
+     4.0
+    ],
+    "onscreen": "3.8 km TO RUSSIA",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "And because the date line runs between them, Big Diomede is almost a day ahead.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ALMOST A DAY AHEAD",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Count them all: two by land, fourteen more by sea, at least sixteen neighbours.",
+   "scene": {
+    "type": "map",
+    "plate": "world-pacific",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 2.0,
+     "to": 16.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "16 IN ALL: 2 + 14",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "And one of them sits across that strait, on an island nicknamed Tomorrow Island.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"TOMORROW ISLAND\"",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

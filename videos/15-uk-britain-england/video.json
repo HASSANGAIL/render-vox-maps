@@ -1,0 +1,331 @@
+{
+ "id": "15-uk-britain-england",
+ "title": "England, Great Britain and the United Kingdom",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "England shares an island with two other countries, but the United Kingdom contains four.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [
+     {
+      "id": "NIR",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 3.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ISLAND: 3 · UK: 4",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Start with the land, not the governments.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FIRST, THE LAND",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Great Britain is the largest island of the archipelago.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "GREAT BRITAIN: AN ISLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "On it sit three countries: England, Scotland and Wales.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [
+     {
+      "id": "ENG",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ENGLAND, SCOTLAND, WALES",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "So England is one country, and Great Britain is the island it shares.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [
+     {
+      "id": "ENG",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ENGLAND: ONE COUNTRY",
+    "sfx": null
+   }
+  },
+  {
+   "text": "The first date is seventeen oh seven.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles-paper",
+    "regions": [],
+    "pins": [],
+    "stamp": "1707",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1707",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "England and Scotland were united into one kingdom by the name of Great Britain.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles-paper",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "KINGDOM OF GREAT BRITAIN",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Wales had already been incorporated into England.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles-paper",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WALES: ALREADY IN",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The next date is eighteen oh one.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles-paper",
+    "regions": [],
+    "pins": [],
+    "stamp": "1801",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1801",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Ireland was added, and the state became the United Kingdom of Great Britain and Ireland.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles-paper",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "+ IRELAND",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "But look at the map today. Most of Ireland is not in it. Why?",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [
+     {
+      "id": "IRL",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHERE IS IRELAND?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In nineteen twenty-two, most of Ireland seceded as the Irish Free State.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [
+     {
+      "id": "IRL",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1922: IRISH FREE STATE",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Northern Ireland was the only part of the island that stayed.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [
+     {
+      "id": "NIR",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONLY THE NORTH STAYS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In nineteen twenty-seven, the state's name was changed.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [],
+    "pins": [],
+    "stamp": "1927",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1927: NEW NAME",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "It became the United Kingdom of Great Britain and Northern Ireland.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "… AND NORTHERN IRELAND",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "England, Scotland, Wales and Northern Ireland are its four countries.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 4.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FOUR COUNTRIES",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Three of them, Scotland, Wales and Northern Ireland, have devolved governments with different powers.",
+   "scene": {
+    "type": "map",
+    "plate": "british-isles",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 3.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THREE DEVOLVED GOVERNMENTS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "id": "07-biggest-city-hulunbuir",
+ "title": "The \"biggest city on Earth\" is in Inner Mongolia",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "How is one city in Inner Mongolia bigger than forty-two American states?",
+   "scene": {
+    "type": "map",
+    "plate": "east-asia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 CITY? > 42 US STATES",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "This is Hulunbuir, in the north-east of China.",
+   "scene": {
+    "type": "map",
+    "plate": "east-asia",
+    "regions": [
+     {
+      "id": "CHN",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HULUNBUIR, CHINA",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It covers about two hundred sixty-four thousand square kilometres.",
+   "scene": {
+    "type": "map",
+    "plate": "hulunbuir",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 263953.0,
+     "unit": "km²",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "263,953 km²",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "It borders Russia and Mongolia, and only eight Chinese provinces and regions are larger.",
+   "scene": {
+    "type": "map",
+    "plate": "east-asia",
+    "regions": [
+     {
+      "id": "RUS",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONLY 8 PROVINCES BIGGER",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But it is not a city in the way you picture one.",
+   "scene": {
+    "type": "map",
+    "plate": "east-asia",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT THAT KIND OF CITY",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "In China, a prefecture-level city is a unit of government, not one built-up place.",
+   "scene": {
+    "type": "map",
+    "plate": "east-asia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "A UNIT OF GOVERNMENT",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "It is usually a core city, surrounded by countryside and small towns.",
+   "scene": {
+    "type": "map",
+    "plate": "hulunbuir",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CORE CITY + COUNTRYSIDE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Hulunbuir's centre is Hailar, and the actual urban area is a very small part of the map.",
+   "scene": {
+    "type": "map",
+    "plate": "hulunbuir",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Hailar",
+      "at": [
+       119.7,
+       49.2
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HAILAR: A SMALL DOT",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "About two and a quarter million people live across all of it.",
+   "scene": {
+    "type": "map",
+    "plate": "hulunbuir",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 2.2,
+     "unit": "M",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈ 2.2 MILLION PEOPLE",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "And on a list of the world's cities by area, it is not even first.",
+   "scene": {
+    "type": "map",
+    "plate": "hulunbuir",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT EVEN 1ST",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Four places rank above it, and two of them are in Greenland.",
+   "scene": {
+    "type": "map",
+    "plate": "world",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2 IN GREENLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The largest municipality on Earth is Sermersooq, whose seat is Greenland's capital, Nuuk.",
+   "scene": {
+    "type": "map",
+    "plate": "greenland",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SERMERSOOQ, GREENLAND",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Its own page gives five hundred thirty-one thousand nine hundred square kilometres, about twice Hulunbuir.",
+   "scene": {
+    "type": "map",
+    "plate": "greenland",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 531900.0,
+     "unit": "km²",
+     "approx": true
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "531,900 km² ≈ ×2",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "And only about twenty-four thousand people live there, against over two million in Hulunbuir.",
+   "scene": {
+    "type": "map",
+    "plate": "greenland",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈ 24,000 VS 2.2 M",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "id": "10-new-york-islands",
+ "title": "Most New Yorkers live on islands",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Most people live on islands in another US state besides Hawaii, and it sits on the Atlantic.",
+   "scene": {
+    "type": "map",
+    "plate": "usa-wide",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT ONLY HAWAII",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Hawaii is the easy one: it is a chain of one hundred thirty-seven islands.",
+   "scene": {
+    "type": "map",
+    "plate": "hawaii",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 137.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "onscreen": "HAWAII: 137 ISLANDS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "That other state is New York.",
+   "scene": {
+    "type": "map",
+    "plate": "usa-wide",
+    "regions": [],
+    "pins": [
+     {
+      "name": "New York",
+      "at": [
+       -73.982,
+       40.7519
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEW YORK",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Start with Long Island, which runs about one hundred ninety kilometres east from New York Harbor.",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 190.0,
+     "unit": "km",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LONG ISLAND: 190 km",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "In everyday speech, Long Island often refers only to the suburbs further east.",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"LONG ISLAND\" = SUBURBS?",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But Brooklyn and Queens sit on the same island.",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BROOKLYN. QUEENS.",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Its four counties counted just over eight million people in twenty twenty.",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 8063232.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "8 MILLION+",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "That makes it the most populous island in any US state or territory.",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MOST POPULOUS ISLAND",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "It holds about forty percent of New York State.",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈ 40 %",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "But forty percent is not most, so which islands push it past half?",
+   "scene": {
+    "type": "map",
+    "plate": "long-island",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT MOST. YET.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "The borough of Manhattan, mostly an island at the mouth of the Hudson, adds about one point seven million.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 1694251.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MANHATTAN: 1.7 M",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Staten Island adds almost half a million more.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 495747.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "STATEN ISLAND: 0.5 M",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Of the city's five boroughs, only the Bronx lies almost entirely on the mainland.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BRONX: THE MAINLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Together, Long Island, Manhattan and Staten Island hold over ten million of the state's twenty point two million people.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "10 OF 20 MILLION",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Even taking out Manhattan's one mainland corner, Marble Hill, more than half of New York still lives on islands.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MINUS MARBLE HILL: STILL > HALF",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "id": "04-every-map-is-wrong",
+ "title": "Why every world map is wrong",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Greenland looks as big as Africa on this map, so which one is really larger?",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [
+     {
+      "id": "GRL",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "GREENLAND = AFRICA? · ON THIS MAP, THEY LOOK THE SAME.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "This is Mercator's projection, and nearly every major online map uses a version of it.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MERCATOR, ONLINE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It became the web standard after Google Maps adopted it in two thousand five.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WEB STANDARD, 2005",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Gerardus Mercator first presented it in fifteen sixty-nine.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "onscreen": "MERCATOR, 1569",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "And no flat map of the world can be fully right.",
+   "scene": {
+    "type": "map",
+    "plate": "globe",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "onscreen": "NO PERFECT MAP",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Every projection of a sphere onto a flat sheet distorts it in some way.",
+   "scene": {
+    "type": "map",
+    "plate": "globe",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SPHERE → FLAT: DISTORTION",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "So Mercator chose what to give up.",
+   "scene": {
+    "type": "map",
+    "plate": "globe",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PICK A SACRIFICE",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "He kept compass bearings true: a ship holding one compass course follows a straight line on his map.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CONSTANT COURSE = STRAIGHT",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "By the eighteenth century, that made it the standard map for navigation.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "SAILORS' STANDARD",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The price was size: the further from the equator, the larger land appears.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PRICE: SIZE",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "At the poles, the stretch becomes infinite, so they never fit on the map.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "POLES: OFF THE MAP",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "So how wrong are the sizes we grew up with?",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.3,
+     1.0
+    ],
+    "onscreen": "HOW WRONG?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Alaska looks as big as Australia, but Australia is four and a half times as large.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AUSTRALIA: 4.5 × ALASKA",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Africa looks the size of South America, yet it is over one and a half times as large.",
+   "scene": {
+    "type": "map",
+    "plate": "world-equal-area",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AFRICA: OVER 1.5 × S. AMERICA",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "And Greenland, drawn as big as Africa, is really one fourteenth of its size.",
+   "scene": {
+    "type": "map",
+    "plate": "world-mercator",
+    "regions": [],
+    "pins": [],
+    "stamp": "1/14",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "GREENLAND: 1·14",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

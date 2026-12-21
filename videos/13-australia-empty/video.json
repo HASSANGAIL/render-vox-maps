@@ -1,0 +1,313 @@
+{
+ "id": "13-australia-empty",
+ "title": "Why Australia is empty",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Half of Australia gets under three hundred millimetres of rain a year, so where do people live?",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "50 % OF AUSTRALIA: < 300 MM",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Eighty percent of the land gets less than six hundred millimetres.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 50.0,
+     "to": 80.0,
+     "unit": "%",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "80 %: < 600 MM",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "It is the driest inhabited continent on Earth.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DRIEST INHABITED",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "That dryness comes mostly from the subtropical high pressure belt.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HIGH PRESSURE BELT",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "The country covers almost seven point seven million square kilometres.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 7.7,
+     "unit": "M km²",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "7.7 M KM²",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Australia's statistics bureau puts the average at three point six people per square kilometre.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "3.6 PER KM² (ABS, 2025)",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But that average hides how unevenly people are spread.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT SPREAD EVENLY",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Most of the population lives in the temperate coastal zones of the east, the southeast and the southwest.",
+   "scene": {
+    "type": "map",
+    "plate": "australia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "E, SE, SW COASTS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In June two thousand twenty-five, Sydney and Melbourne together held more than eleven million people.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Sydney",
+      "at": [
+       151.1832,
+       -33.9181
+      ],
+      "hot": false
+     },
+     {
+      "name": "Melbourne",
+      "at": [
+       144.9731,
+       -37.8181
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 11.0,
+     "unit": "M+",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SYDNEY + MELBOURNE: 11 M+",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The dry middle, the Outback, is sparse but not empty.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SPARSE, NOT EMPTY",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Its population is estimated at six hundred seven thousand people.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 607000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "OUTBACK: ≈ 607,000",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Seventeen percent of them are Indigenous.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "17 % INDIGENOUS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Across the desert, there are about one thousand two hundred small Indigenous communities.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 1200.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈ 1,200 COMMUNITIES",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Almost half have fewer than one hundred people.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HALF UNDER 100 PEOPLE",
+    "sfx": null
+   }
+  },
+  {
+   "text": "The Outback's borders vary by definition, so no single count is certain.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO SINGLE COUNT",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Of nearly twenty-eight million Australians, almost nine in ten live in a handful of urban areas.",
+   "scene": {
+    "type": "map",
+    "plate": "australia-se",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "9 IN 10: URBAN",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

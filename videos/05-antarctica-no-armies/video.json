@@ -1,0 +1,297 @@
+{
+ "id": "05-antarctica-no-armies",
+ "title": "Why armies are banned in Antarctica",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Antarctica bans military bases, yet America once sent four thousand seven hundred men there.",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [
+     {
+      "id": "ATA",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 4700.0,
+     "unit": "",
+     "approx": false
+    },
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ANTARCTICA BANS MILITARY BASES. · YET THE US ONCE SENT 4,700 MEN.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In nineteen forty-six, the United States sent thirteen ships and those men south.",
+   "scene": {
+    "type": "map",
+    "plate": "americas-pole",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 13.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1946: 13 SHIPS",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "It was the largest military force the country had ever sent to Antarctica.",
+   "scene": {
+    "type": "map",
+    "plate": "americas-pole",
+    "regions": [],
+    "pins": [],
+    "stamp": "LARGEST",
+    "zoom": [
+     1.0,
+     1.6
+    ],
+    "onscreen": "LARGEST FORCE SENT",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "One goal was to test equipment for a possible war in the Antarctic cold.",
+   "scene": {
+    "type": "map",
+    "plate": "americas-pole",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.6,
+     2.0
+    ],
+    "onscreen": "TESTING FOR WAR",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "So how did that same continent end up with bases banned?",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HOW BANNED?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Science came first: the International Geophysical Year of nineteen fifty-seven and fifty-eight.",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "onscreen": "SCIENCE YEAR, 1957–58",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Twelve countries had scientists working in Antarctica, the United States and the Soviet Union among them.",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 12.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "12 COUNTRIES",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The danger of the Cold War spreading there led President Eisenhower to call a conference.",
+   "scene": {
+    "type": "map",
+    "plate": "globe-south",
+    "regions": [
+     {
+      "id": "USA",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.2,
+     1.0
+    ],
+    "onscreen": "FEAR: THE COLD WAR",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "He invited the twelve countries active during that science year.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Washington",
+      "at": [
+       -77.0369,
+       38.9072
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "EISENHOWER'S CONFERENCE",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "In nineteen fifty-nine, they signed the Antarctic Treaty in Washington.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "stamp": "WASHINGTON",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1959: THE TREATY",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Its first article says Antarctica shall be used for peaceful purposes only.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PEACEFUL PURPOSES ONLY",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Military bases, manoeuvres and weapons tests are banned, and so are nuclear explosions.",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO BASES, TESTS, BLASTS",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Soldiers may still come, but only for science or other peaceful work.",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SOLDIERS: SCIENCE ONLY",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Every station is open to inspection at any time, and fifty-eight countries are now parties.",
+   "scene": {
+    "type": "map",
+    "plate": "globe-south",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 12.0,
+     "to": 58.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "INSPECTION · 58 PARTIES",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "And it became the first arms control agreement of the Cold War.",
+   "scene": {
+    "type": "map",
+    "plate": "antarctica",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FIRST ARMS DEAL",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

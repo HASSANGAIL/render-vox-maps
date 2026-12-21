@@ -1,0 +1,300 @@
+{
+ "id": "19-longyearbyen-dying",
+ "title": "Is it illegal to die in Longyearbyen?",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Longyearbyen, Norway, has stopped burying bodies, though ashes can still be buried with permission.",
+   "scene": {
+    "type": "map",
+    "plate": "norway-svalbard",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ASHES YES, BODIES NO",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It is the capital of Svalbard, at seventy-eight degrees north.",
+   "scene": {
+    "type": "map",
+    "plate": "svalbard",
+    "regions": [],
+    "pins": [],
+    "label": "78° N",
+    "latline": true,
+    "route": true,
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "SVALBARD, 78° N",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It is the world's second northernmost town, with about two thousand eight hundred people.",
+   "scene": {
+    "type": "map",
+    "plate": "svalbard",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 2800.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2ND NORTHERNMOST · ≈2,800",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "You may have heard it is illegal to die here, but that claim is misleading.",
+   "scene": {
+    "type": "map",
+    "plate": "svalbard",
+    "regions": [],
+    "pins": [],
+    "stamp": "MISLEADING",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"ILLEGAL TO DIE\"? MISLEADING",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "The town has a hospital clinic, but no care or nursing services.",
+   "scene": {
+    "type": "map",
+    "plate": "longyearbyen",
+    "regions": [],
+    "pins": [
+     {
+      "name": "CLINIC",
+      "at": [
+       15.633,
+       78.223
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO CARE SERVICES",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Residents who are terminally ill are typically required to move to the mainland.",
+   "scene": {
+    "type": "map",
+    "plate": "norway-svalbard",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "TERMINALLY ILL: MAINLAND",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "But why would a town stop burying its dead?",
+   "scene": {
+    "type": "map",
+    "plate": "norway-svalbard",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "onscreen": "WHY NO BURIALS?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "The decision came in nineteen fifty.",
+   "scene": {
+    "type": "map",
+    "plate": "norway-svalbard",
+    "regions": [],
+    "pins": [],
+    "stamp": "1950",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1950",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Bodies of residents who died in the nineteen eighteen flu pandemic had not begun to decompose.",
+   "scene": {
+    "type": "map",
+    "plate": "norway-svalbard",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1918 FLU: NOT DECOMPOSED",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The cause given was the permafrost.",
+   "scene": {
+    "type": "map",
+    "plate": "ground-section",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BLAMED: PERMAFROST",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Some feared the bodies might still carry live strains of the virus.",
+   "scene": {
+    "type": "map",
+    "plate": "ground-section",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LIVE VIRUS?",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In the late nineteen nineties, a research team led by Kirsty Duncan dug into the flu grave.",
+   "scene": {
+    "type": "map",
+    "plate": "longyearbyen",
+    "regions": [],
+    "pins": [
+     {
+      "name": "FLU GRAVE",
+      "at": [
+       15.585,
+       78.219
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LATE 1990s: THE DIG",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The first casket lay only thirty centimetres down.",
+   "scene": {
+    "type": "map",
+    "plate": "ground-section",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 30.0,
+     "unit": "cm",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "onscreen": "CASKET AT 30 cm",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The bodies had not been buried in permafrost, but in the active layer closer to the surface.",
+   "scene": {
+    "type": "map",
+    "plate": "ground-section",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT PERMAFROST: ACTIVE LAYER",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "They had not stayed frozen since nineteen eighteen.",
+   "scene": {
+    "type": "map",
+    "plate": "ground-section",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT FROZEN SINCE 1918",
+    "sfx": null
+   }
+  },
+  {
+   "text": "So the chance of retrieving viable samples was very limited.",
+   "scene": {
+    "type": "map",
+    "plate": "ground-section",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "VIABLE SAMPLES: VERY LIMITED",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

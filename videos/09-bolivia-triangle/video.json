@@ -1,0 +1,266 @@
+{
+ "id": "09-bolivia-triangle",
+ "title": "Bolivia's strange border triangle",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "What is this tiny spike where Bolivia meets Brazil and Paraguay?",
+   "scene": {
+    "type": "map",
+    "plate": "south-america",
+    "regions": [
+     {
+      "id": "BOL",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHAT IS THIS SPIKE?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It has a name: the Dionisio Foianini Triangle.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FOIANINI TRIANGLE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Bolivia has no coast, and with Paraguay, it is one of only two landlocked countries in the Americas.",
+   "scene": {
+    "type": "map",
+    "plate": "south-america",
+    "regions": [
+     {
+      "id": "BOL",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LANDLOCKED: 1 OF 2",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But part of this triangle's border is the Paraguay River, a water route to the Atlantic.",
+   "scene": {
+    "type": "map",
+    "plate": "south-america",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "TOUCHES THE RIVER",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Ships from Bolivia's other ports nearby must pass through Brazil, along an eleven-kilometre canal.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 11.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "OTHERS: VIA BRAZIL · 11 km",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "So how much is a stretch of this river worth to Bolivia?",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WORTH A WAR?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "From nineteen thirty-two to nineteen thirty-five, Bolivia and Paraguay fought over the Chaco region.",
+   "scene": {
+    "type": "map",
+    "plate": "chaco",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CHACO WAR, 1932–35",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Both were landlocked, and control of the Paraguay River meant a way to the Atlantic.",
+   "scene": {
+    "type": "map",
+    "plate": "chaco",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "RIVER = ATLANTIC",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "It was the bloodiest South American war of the twentieth century, and Bolivia lost most of the Chaco.",
+   "scene": {
+    "type": "map",
+    "plate": "chaco",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BLOODIEST. BOLIVIA LOST.",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "This triangle was older: Brazil had awarded it to Bolivia in nineteen oh three, by treaty.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "stamp": "1903",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1903: BRAZIL TO BOLIVIA",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Inside it sits Puerto Busch, a river port with fewer than a hundred residents.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [
+     {
+      "name": "PUERTO BUSCH",
+      "at": [
+       -57.88,
+       -19.88
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PUERTO BUSCH · < 100 PEOPLE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Unlike Bolivia's other ports, it reaches the Paraguay River directly, without the canal through Brazil.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DIRECT, NO CANAL",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "It was founded in nineteen fifty-two, when an army officer built cabins on the bank to claim it.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1952: CABINS ON THE BANK",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Today a state mining company ships ore through it, and there are plans to expand it.",
+   "scene": {
+    "type": "map",
+    "plate": "triangle",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ORE OUT · BIGGER PORT PLANNED",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

@@ -1,0 +1,403 @@
+{
+ "id": "03-south-america-further-east",
+ "title": "South America is further east than you think",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Mainland South America lies entirely east of Jacksonville, Florida.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Jacksonville",
+      "at": [
+       -81.6719,
+       30.332
+      ],
+      "hot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ALL OF MAINLAND SOUTH AMERICA · LIES EAST OF JACKSONVILLE, FL.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "To see why, start at the continent's western edge.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.8
+    ],
+    "onscreen": "THE WESTERN EDGE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Punta Parinas, in Peru, is the westernmost point of mainland South America.",
+   "scene": {
+    "type": "map",
+    "plate": "peru-coast",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Punta Pariñas",
+      "at": [
+       -81.33,
+       -4.68
+      ],
+      "hot": true
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.5
+    ],
+    "onscreen": "PUNTA PARIÑAS, PERU",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It sits at about eighty-one degrees, twenty minutes west.",
+   "scene": {
+    "type": "map",
+    "plate": "peru-coast",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "81°20′ W",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Draw a line due north from it, and it passes about five degrees east of Mexico's easternmost point.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Isla Mujeres",
+      "at": [
+       -86.7115,
+       21.2084
+      ],
+      "hot": false
+     },
+     {
+      "name": "Mexico's easternmost point",
+      "at": [
+       -86.71,
+       21.21
+      ],
+      "hot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MEXICO: 5° WEST",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "So the whole of Mexico lies west of mainland South America.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [
+     {
+      "id": "MEX",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.5,
+     1.0
+    ],
+    "onscreen": "ALL OF MEXICO: WEST",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Keep the line going north into Florida.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "INTO FLORIDA",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Miami, near the bottom of Florida, stays east of it.",
+   "scene": {
+    "type": "map",
+    "plate": "florida",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Miami",
+      "at": [
+       -80.2261,
+       25.7896
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "onscreen": "MIAMI: EAST",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But Jacksonville, near the top of Florida, sits about a third of a degree west.",
+   "scene": {
+    "type": "map",
+    "plate": "florida",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Jacksonville",
+      "at": [
+       -81.6719,
+       30.332
+      ],
+      "hot": true
+     }
+    ],
+    "zoom": [
+     1.2,
+     2.0
+    ],
+    "onscreen": "JACKSONVILLE: WEST",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Atlanta, Georgia, is west of the line too. So are Detroit and Cleveland, Ohio.",
+   "scene": {
+    "type": "map",
+    "plate": "us-east",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Atlanta",
+      "at": [
+       -84.4019,
+       33.832
+      ],
+      "hot": false
+     },
+     {
+      "name": "Detroit",
+      "at": [
+       -83.082,
+       42.3319
+      ],
+      "hot": false
+     },
+     {
+      "name": "Cleveland",
+      "at": [
+       -81.6969,
+       41.4719
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ATLANTA. DETROIT. CLEVELAND.",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "So if Florida lines up with Peru, where do South America's capitals land?",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE CAPITALS?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Lima, the capital of Peru, sits at almost the same longitude as Washington DC.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Lima",
+      "at": [
+       -77.052,
+       -12.0461
+      ],
+      "hot": false
+     },
+     {
+      "name": "Washington",
+      "at": [
+       -77.0369,
+       38.9072
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LIMA ≈ WASHINGTON",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Bogota, the capital of Colombia, lines up almost exactly with New York City.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Bogotá",
+      "at": [
+       -74.0721,
+       4.711
+      ],
+      "hot": false
+     },
+     {
+      "name": "New York",
+      "at": [
+       -73.982,
+       40.7519
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BOGOTÁ ≈ NEW YORK",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Now go further south, to Chile.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [
+     {
+      "id": "CHL",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CHILE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Santiago, the capital of Chile, lies further east than Boston.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Santiago",
+      "at": [
+       -70.669,
+       -33.4481
+      ],
+      "hot": true
+     }
+    ],
+    "zoom": [
+     1.0,
+     2.0
+    ],
+    "onscreen": "SANTIAGO: EAST OF BOSTON",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Its centre sits about four tenths of a degree of longitude east of Boston's centre.",
+   "scene": {
+    "type": "map",
+    "plate": "americas",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 0.4,
+     "unit": "°",
+     "approx": false
+    },
+    "zoom": [
+     2.0,
+     3.0
+    ],
+    "onscreen": "0.4° EAST",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

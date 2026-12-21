@@ -1,0 +1,318 @@
+{
+ "id": "08-france-longest-border",
+ "title": "France's longest border is with Brazil",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "France's longest border is not with Spain, and it is not even in Europe.",
+   "scene": {
+    "type": "map",
+    "plate": "europe",
+    "regions": [
+     {
+      "id": "FRA",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "stamp": "✕",
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FRANCE'S LONGEST BORDER? · NOT SPAIN. NOT IN EUROPE.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Spain is the obvious guess, and its border with France runs six hundred twenty-three kilometres.",
+   "scene": {
+    "type": "map",
+    "plate": "europe",
+    "regions": [
+     {
+      "id": "ESP",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 623.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "onscreen": "623 km",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "But that is only second place.",
+   "scene": {
+    "type": "map",
+    "plate": "europe",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONLY 2ND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "To find first place, cross the Atlantic to the north coast of South America.",
+   "scene": {
+    "type": "map",
+    "plate": "atlantic",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ACROSS THE ATLANTIC",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "This is French Guiana.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana",
+    "regions": [
+     {
+      "id": "GUF",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "onscreen": "FRENCH GUIANA",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It has been fully part of the French Republic since nineteen forty-six.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SINCE 1946",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "And its border with Brazil runs seven hundred thirty kilometres through the Amazon rainforest.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 730.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "730 km",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "So how did France end up with a border in the Amazon, and why does it sit exactly here?",
+   "scene": {
+    "type": "map",
+    "plate": "guiana",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHY HERE?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In seventeen thirteen, France and Portugal signed a treaty that set the line at a river called the Japoc.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana-1713",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1713: \"THE JAPOC\"",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Brazil later inherited Portugal's side, and nobody agreed which river that was.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana-1713",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHICH RIVER?",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "France said it was the Araguari, deep inside what is now Brazil.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana-1713",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Araguari",
+      "at": [
+       -48.2,
+       -18.64
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FRANCE: ARAGUARI",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Brazil said it was the Oyapock.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana-1713",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BRAZIL: OYAPOCK",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "The quarrel lasted two centuries, and at one point French troops occupied about two hundred sixty thousand square kilometres.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana-1713",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 260000.0,
+     "unit": "km²",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈260,000 km²",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "In nineteen hundred, an arbitration in Switzerland settled it in Brazil's favour, and the Oyapock became the border.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana-1713",
+    "regions": [],
+    "pins": [],
+    "stamp": "BRAZIL",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1900: BRAZIL WINS",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "That river is still part of the line today.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "STILL THE LINE",
+    "sfx": null
+   }
+  },
+  {
+   "text": "So France's longest border, an ocean away from Paris, is crossed by exactly one bridge.",
+   "scene": {
+    "type": "map",
+    "plate": "guiana",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 BRIDGE",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

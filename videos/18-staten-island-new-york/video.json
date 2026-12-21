@@ -1,0 +1,297 @@
+{
+ "id": "18-staten-island-new-york",
+ "title": "Why Staten Island is in New York",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Why does Staten Island belong to New York, when this map tucks it against New Jersey?",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-harbor",
+    "regions": [],
+    "pins": [
+     {
+      "name": "New York",
+      "at": [
+       -73.982,
+       40.7519
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEXT TO NJ, PART OF NY?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Only two channels, the Arthur Kill and the Kill Van Kull, separate it from New Jersey.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-harbor",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ARTHUR KILL · KILL VAN KULL",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Yet it is a borough of New York City, home to nearly half a million people.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-harbor",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 496000.0,
+     "unit": "",
+     "approx": true
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NYC: ~0.5 M PEOPLE",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "An old story explains it with a boat.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-paper",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE STORY",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The island would belong to New York if Captain Christopher Billopp could sail around it in one day.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-paper",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ROUND IT IN A DAY",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "He did, and the island went to New York.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-paper",
+    "regions": [],
+    "pins": [
+     {
+      "name": "New York",
+      "at": [
+       -73.982,
+       40.7519
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEW YORK WINS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Mayor Michael Bloomberg repeated it at a news conference in two thousand seven.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-paper",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BLOOMBERG, 2007",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "But one historian found no real evidence that the race ever happened.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-paper",
+    "regions": [],
+    "pins": [],
+    "stamp": "NO EVIDENCE",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO REAL EVIDENCE",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "A New York Times article called it almost certainly apocryphal.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-paper",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"ALMOST CERTAINLY APOCRYPHAL\"",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "The real answer is a fight over water.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-harbor",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "A FIGHT OVER WATER",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "In the early eighteen hundreds, New Jersey and New York disputed their maritime boundary.",
+   "scene": {
+    "type": "map",
+    "plate": "nyc-harbor",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "EARLY 1800s DISPUTE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "New Jersey wanted the line down the middle of the Hudson and out to the ocean.",
+   "scene": {
+    "type": "map",
+    "plate": "hudson",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NJ: MID-HUDSON TO THE SEA",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "That would have given it the docks, and Staten Island too.",
+   "scene": {
+    "type": "map",
+    "plate": "hudson",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DOCKS + STATEN ISLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Vice President Martin Van Buren negotiated a compromise.",
+   "scene": {
+    "type": "map",
+    "plate": "hudson",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "VAN BUREN'S COMPROMISE",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The boundary would run down the middle of the Hudson River.",
+   "scene": {
+    "type": "map",
+    "plate": "hudson",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MID-HUDSON LINE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "New Jersey got its river line, but Staten Island went to New York.",
+   "scene": {
+    "type": "map",
+    "plate": "hudson",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ISLAND → NEW YORK",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

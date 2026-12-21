@@ -1,0 +1,300 @@
+{
+ "id": "17-pope-who-would-not-leave",
+ "title": "The pope who would not leave home",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "In eighteen seventy, the pope lost his state when the Italian army took Rome.",
+   "scene": {
+    "type": "map",
+    "plate": "italy-1870",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "20 SEP 1870",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "The papal lands were seized by the newly created Kingdom of Italy.",
+   "scene": {
+    "type": "map",
+    "plate": "italy-1870",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PAPAL LANDS SEIZED",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Eight months later, Italy passed a law to settle the pope's position.",
+   "scene": {
+    "type": "map",
+    "plate": "italy-1870",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "8 MONTHS LATER: A LAW",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "It aimed to make him a subject of the Italian kingdom, not an independent sovereign.",
+   "scene": {
+    "type": "map",
+    "plate": "italy-1870",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AIM: SUBJECT, NOT SOVEREIGN",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "To avoid any sign of accepting Italy's authority over Rome, the popes refused to leave the Vatican.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [
+     {
+      "id": "VAT",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THEY STAY INSIDE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "They described themselves as prisoners of the new Italian state.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"PRISONERS\"",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "They would not even appear on the balcony of Saint Peter's facing the square.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT EVEN THE BALCONY",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "The protest passed from Pius the Ninth through several popes to Pius the Eleventh.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PIUS IX → PIUS XI",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It lasted nearly fifty-nine years.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 59.0,
+     "unit": "",
+     "approx": true
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEARLY 59 YEARS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "But how could popes who would not leave ever get a state back?",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "A STATE BACK?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "On eleven February, nineteen twenty-nine, the Lateran Treaty was signed.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "11 FEB 1929",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Benito Mussolini signed for Italy, and Cardinal Pietro Gasparri for the pope.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MUSSOLINI · GASPARRI",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The treaty established a new sovereign state: Vatican City.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [
+     {
+      "id": "VAT",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [
+     {
+      "name": "Vatican City",
+      "at": [
+       12.4534,
+       41.9033
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "VATICAN CITY",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "It is an enclave inside the city of Rome, less than half a square kilometre in size.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "< 0.5 KM², INSIDE ROME",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Vatican City is the smallest country on Earth by area.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SMALLEST BY AREA",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It is also the least populous, with about eight hundred eighty-two people in a two thousand twenty-four estimate.",
+   "scene": {
+    "type": "map",
+    "plate": "rome",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 882.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈ 882 PEOPLE (2024)",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}
