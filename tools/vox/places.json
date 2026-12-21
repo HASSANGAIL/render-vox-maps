@@ -1,0 +1,131 @@
+{
+ "_note": "Places the Natural Earth gazetteer lacks. [lon, lat]. Add a line when script2data warns 'unknown place'.",
+ "Quebec City": [
+  -71.21,
+  46.81
+ ],
+ "Point Pelee": [
+  -82.51,
+  41.91
+ ],
+ "Pelee Island": [
+  -82.66,
+  41.77
+ ],
+ "Middle Island": [
+  -82.68,
+  41.685
+ ],
+ "Cape Columbia": [
+  -69.95,
+  83.11
+ ],
+ "Ellesmere Island": [
+  -78.0,
+  79.5
+ ],
+ "Fort Erie": [
+  -78.93,
+  42.9
+ ],
+ "Niagara County, NY": [
+  -78.8,
+  43.15
+ ],
+ "Lake Erie": [
+  -81.2,
+  42.2
+ ],
+ "Puerto Rico": [
+  -66.106,
+  18.466
+ ],
+ "US Virgin Islands": [
+  -64.93,
+  18.34
+ ],
+ "Northern Mariana Is": [
+  145.75,
+  15.19
+ ],
+ "Guam": [
+  144.79,
+  13.44
+ ],
+ "American Samoa": [
+  -170.7,
+  -14.28
+ ],
+ "Wake Island": [
+  166.63,
+  19.29
+ ],
+ "Little Diomede": [
+  -168.93,
+  65.75
+ ],
+ "Big Diomede": [
+  -169.06,
+  65.78
+ ],
+ "Punta Pariñas": [
+  -81.33,
+  -4.68
+ ],
+ "Mexico's easternmost point": [
+  -86.71,
+  21.21
+ ],
+ "Washington": [
+  -77.0369,
+  38.9072
+ ],
+ "Bogotá": [
+  -74.0721,
+  4.711
+ ],
+ "Saint Helena": [
+  -5.716,
+  -15.965
+ ],
+ "PUERTO BUSCH": [
+  -57.88,
+  -19.88
+ ],
+ "Puerto Busch": [
+  -57.88,
+  -19.88
+ ],
+ "Lucerne": [
+  8.3093,
+  47.0502
+ ],
+ "Zuidplaspolder": [
+  4.62,
+  52.02
+ ],
+ "CLINIC": [
+  15.633,
+  78.223
+ ],
+ "Clinic": [
+  15.633,
+  78.223
+ ],
+ "FLU GRAVE": [
+  15.585,
+  78.219
+ ],
+ "Flu Grave": [
+  15.585,
+  78.219
+ ],
+ "Samoa": [
+  -171.76,
+  -13.83
+ ],
+ "SUEZ": [
+  32.55,
+  29.97
+ ]
+}

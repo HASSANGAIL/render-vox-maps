@@ -5,7 +5,7 @@ import type {GeoPermissibleObjects, GeoProjection} from 'd3-geo';
 import {feature, mesh, neighbors} from 'topojson-client';
 import countries10 from 'world-atlas/countries-10m.json';
 import countries50 from 'world-atlas/countries-50m.json';
-import {ANCHOR, FIT_BOX, H, MAP_FILLS, W} from '../theme.ts';
+import {ANCHOR, FIT_BOX, H, MAP_FILLS, W, WIDE_FIT_BOX} from '../theme.ts';
 import admin1Raw from './admin1.json';
 import type {LonLat} from '../types.ts';
 import {EXTRA_WATER} from './extra-water.ts';
@@ -230,7 +230,9 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     x1: ANCHOR.x + (W - ANCHOR.x) / zMin + m,
     y1: ANCHOR.y + (H - ANCHOR.y) / zMin + m,
   };
-  const projection: GeoProjection = makeProjection(frame, FIT_BOX, clip);
+  // A world-wide frame fitted into FIT_BOX is a thin band in a 9:16 frame: give it the full width.
+  const wide = frame.bbox[2] - frame.bbox[0] >= 150 && frame.kind !== 'orthographic' && frame.kind !== 'azimuthal';
+  const projection: GeoProjection = makeProjection(frame, wide ? WIDE_FIT_BOX : FIT_BOX, clip);
   const path = geoPath(projection).digits(1);
   const ppd = pxPerDegree(projection, frame.center);
   const reach = ppd * zMax;

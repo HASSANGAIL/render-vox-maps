@@ -1,4 +1,4 @@
-/** Classic Vox paper look (v1). Kept for reference; replaced 21 Dec 2026. */
+/** Classic Vox paper look (v1). Kept for reference; Hassan found it washed out (21 Dec 2026). */
 export const COLORS_PAPER = {
   land: '#e9e2cf',
   sea: '#cfd8d6',
@@ -41,6 +41,8 @@ export const SAFE = {x0: 90, x1: 990, y0: 220, y1: 1450} as const;
 
 /** The plate's geographic frame is fitted into this box at zoom 1. */
 export const FIT_BOX = {x0: 150, y0: 520, x1: 930, y1: 1110} as const;
+/** World-wide plates: full width, so the map is not a thin band. */
+export const WIDE_FIT_BOX = {x0: 20, y0: 470, x1: 1060, y1: 1160} as const;
 
 /** Screen point the camera focus is held at. */
 export const ANCHOR = {x: 540, y: 815} as const;
@@ -83,7 +85,7 @@ export const resolveSfx = (name: string | null | undefined): string | null => {
   return (SFX_FILES as readonly string[]).includes(key) ? key : null;
 };
 
-/** Engraved paper map (v3, approved 21 Dec 2026). Source of truth: docs/vox-template/STYLE-paper-map.md */
+/** Engraved paper map (v3, approved by Hassan 21 Dec 2026). Source of truth: docs/vox-template/STYLE-paper-map.md */
 export const PAPER = {
   paper: '#E9E6DE',
   ink: '#2E2A26',

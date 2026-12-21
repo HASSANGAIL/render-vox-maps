@@ -99,20 +99,35 @@ const tileStyle = (i: number, seed: string, scale: number) => {
  * rotated. A tile with `roll` shows its digit sliding up to `next` (odometer), so a count
  * moves every frame instead of jumping. Hidden tiles keep their place (fixed layout).
  */
+/** Widest a row of tiles may be, in px of the 1080 frame. */
+export const TILE_MAX_W = 1000;
+
 export const RansomTiles: React.FC<{tiles: Tile[]; cx: number; cy: number; seed: string; scale?: number; appear?: number[]}> = ({
   tiles,
   cx,
   cy,
   seed,
-  scale = 1,
+  scale: wanted = 1,
   appear,
 }) => {
+  const measure = (sc: number) => {
+    const st = tiles.map((_, i) => tileStyle(i, seed, sc));
+    const wd = tiles.map((t, i) =>
+      t.ch === ' ' ? 40 * sc : Math.max(60 * sc, measureText({text: t.ch === '' ? '0' : t.ch, fontFamily: st[i].font, fontSize: st[i].size, fontWeight: '700'}).width + 26 * sc),
+    );
+    return {st, wd, tot: wd.reduce((a, b) => a + b - 6 * sc, 6 * sc)};
+  };
+  // Never wider than the frame: long words shrink to fit (they used to run off screen).
+  let scale = wanted;
+  let m = measure(scale);
+  if (m.tot > TILE_MAX_W) {
+    scale = (wanted * TILE_MAX_W) / m.tot;
+    m = measure(scale);
+  }
   const H = Math.round(130 * scale);
-  const styles = tiles.map((_, i) => tileStyle(i, seed, scale));
-  const widths = tiles.map((t, i) =>
-    t.ch === ' ' ? 40 * scale : Math.max(60 * scale, measureText({text: t.ch === '' ? '0' : t.ch, fontFamily: styles[i].font, fontSize: styles[i].size, fontWeight: '700'}).width + 26 * scale),
-  );
-  const total = widths.reduce((a, b) => a + b - 6 * scale, 6 * scale);
+  const styles = m.st;
+  const widths = m.wd;
+  const total = m.tot;
   let x = cx - total / 2;
   return (
     <>

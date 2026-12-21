@@ -104,11 +104,18 @@ def paint(path):
     dl = nd.distance_transform_edt(landm > 0.5)
     img = over(img, INK, ((dl > 0) & (dl <= 2.6 * k)).astype(np.float32), 0.95)
     out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); dr = ImageDraw.Draw(out)
-    for txt, q in P["labels"]:
+    placed = []  # label boxes already drawn: a label that touches one, or sits on land, is dropped
+    for txt, q in sorted(P["labels"], key=lambda l: -len(l[0]) if "OCEAN" in l[0].upper() else len(l[0])):
         if not q: continue
         ital = txt.isupper() is False or "OCEAN" in txt or "SEA" in txt.upper()
         f = ImageFont.truetype(f"{FONTS}/LibreCaslonText-Italic.woff", int(38 * k)); sp = 6 * k
         x, y = (q[0] - c["x0"]) * S, (q[1] - c["y0"]) * S; tw = sum(dr.textlength(ch, font=f) + sp for ch in txt) - sp; cx = x - tw / 2
+        bx = (cx - 14 * k, y - 30 * k, cx + tw + 14 * k, y + 30 * k)
+        if bx[0] < 0 or bx[2] > W or bx[1] < 0 or bx[3] > H: continue
+        if any(not (bx[2] < b[0] or bx[0] > b[2] or bx[3] < b[1] or bx[1] > b[3]) for b in placed): continue
+        sub = landm[int(bx[1]):int(bx[3]), int(bx[0]):int(bx[2])]
+        if sub.size and float(sub.mean()) > 0.25: continue
+        placed.append(bx)
         for ch in txt: dr.text((cx, y), ch, font=f, fill=tuple(int(v) for v in INK), anchor="lm"); cx += dr.textlength(ch, font=f) + sp
     dst = path[:-5] + ".jpg"; out.save(dst, quality=88, optimize=True)
     print(f"{os.path.basename(dst)} {W}x{H} S={S:.2f} k={k:.2f}")

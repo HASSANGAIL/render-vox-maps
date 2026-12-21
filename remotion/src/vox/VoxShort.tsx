@@ -10,11 +10,24 @@ import {PAPER, resolveSfx} from './theme.ts';
 import {totalFrames} from './timeline.ts';
 import type {VoxShortProps} from './types.ts';
 
+const GENERIC_PLATES = new Set(['world', 'globe', 'plains', 'triangle', 'arctic', 'antarctica']);
+
 export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, plateImages}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const fontsReady = useVoxFonts();
   const model = useMemo(() => buildModel(video, timing, fps), [video, timing, fps]);
-  const narration = useMemo(() => (video?.lines ?? []).map((l) => (typeof l?.text === 'string' ? l.text : '')).join(' '), [video]);
+  // Narration plus every pin's name, written as sentences: names the script spells (Wales, Long Island) keep their capitals on the FIG card.
+  const narration = useMemo(() => {
+    const lines = video?.lines ?? [];
+    const text = lines.map((l) => (typeof l?.text === 'string' ? l.text : '')).join(' ');
+    const names = lines.flatMap((l) => ((l?.scene as any)?.pins ?? []).map((p: any) => (typeof p?.name === 'string' ? p.name : ''))).filter(Boolean);
+    // Single-word plate names are places too ("wales" -> Wales), except the generic ones.
+    for (const l of lines) {
+      const pl = (l?.scene as any)?.plate;
+      if (typeof pl === 'string' && /^[a-z]{4,}$/.test(pl) && !GENERIC_PLATES.has(pl)) names.push(pl.charAt(0).toUpperCase() + pl.slice(1));
+    }
+    return names.length ? text + ' On ' + names.join(', on ') + '.' : text;
+  }, [video]);
   if (!fontsReady) return <AbsoluteFill style={{backgroundColor: PAPER.paper}} />;
   return (
     <AbsoluteFill style={{backgroundColor: PAPER.paper}}>

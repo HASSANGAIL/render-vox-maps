@@ -45,3 +45,41 @@ test('degree tag', () => {
   assert.equal(degTag(41.685), '41\u00b041\u2032 N');
   assert.equal(degTag(-33.999), '34\u00b000\u2032 S');
 });
+
+test('title casing keeps abbreviations, numerals, months, compass letters', () => {
+  assert.equal(sentenceCase('JUNE 1660: LOUIS XIV', 'Louis the Fourteenth met there.'), 'June 1660: Louis XIV.');
+  assert.equal(sentenceCase('1 FEB–31 JUL: SPAIN', 'Spain holds it.'), '1 Feb–31 Jul: Spain.');
+  assert.equal(sentenceCase('2002: 38° N, 97° W', ''), '2002: 38° N, 97° W.');
+  assert.equal(sentenceCase('SAMOA, TONGA, NZ', 'Samoa and Tonga.'), 'Samoa, Tonga, NZ.');
+  assert.equal(sentenceCase('≈200,000 VISITORS A YEAR', 'About 200,000 visitors a year come.'), '≈200,000 visitors a year.');
+  assert.equal(sentenceCase("SAID TO BE EUROPE'S LONGEST", 'It is said to be the longest in Europe.'), "Said to be Europe's longest.");
+  assert.equal(sentenceCase('NOT MOST. YET.', ''), 'Not most. Yet.');
+  assert.equal(sentenceCase('RECORD: 53 S', ''), 'Record: 53 s.');
+  assert.equal(sentenceCase('1889: AROUND THE RIVER', 'The River Gambia. Ships went up the river.'), '1889: around the river.');
+});
+
+test('every plate a script names has a frame (no silent world fallback)', async () => {
+  const {PLATE_PRESETS} = await import('../geo/plates.ts');
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const root = path.resolve(import.meta.dirname, '../../../../videos');
+  if (!fs.existsSync(root)) return;
+  const missing: string[] = [];
+  for (const d of fs.readdirSync(root)) {
+    const f = path.join(root, d, 'video.json');
+    if (!fs.existsSync(f) || d.startsWith('01-')) continue;
+    const v = JSON.parse(fs.readFileSync(f, 'utf8'));
+    for (const l of v.lines ?? []) {
+      const s = l.scene;
+      if (!s || s.type !== 'map' || !s.plate) continue;
+      const pins = (s.pins ?? []).length;
+      if (!(s.plate in PLATE_PRESETS) && pins < 2 && !(s.regions ?? []).length) missing.push(`${d}:${s.plate}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
+test('tile rows never run wider than the frame', async () => {
+  const {TILE_MAX_W} = await import('../paper.tsx');
+  assert.ok(TILE_MAX_W <= 1040);
+});
