@@ -27,6 +27,8 @@ const focusIds = [...new Set(video.lines.flatMap((l) => (l.scene?.regions ?? [])
 const OCEANS = [['ATLANTIC OCEAN', -42, 33], ['PACIFIC OCEAN', -140, 30], ['ARCTIC OCEAN', -100, 80], ['INDIAN OCEAN', 78, -20],
   ['Hudson Bay', -86, 59], ['Gulf of Mexico', -90, 25], ['Caribbean Sea', -75, 15], ['Mediterranean Sea', 18, 35], ['North Sea', 3, 56]];
 const plates = [...new Set(model.plans.filter((p) => p.kind === 'map').map((p) => p.plate))];
+// no region named anywhere: the story plate's own country is the focus (geo/plates.ts PLATE_FOCUS)
+if (!focusIds.length) focusIds.push(...m.plateFocusIds(plates));
 for (const name of plates) {
   const plans = model.plans.filter((p) => p.kind === 'map' && p.plate === name);
   const g = model.getGeom(name);

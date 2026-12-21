@@ -6,3 +6,4 @@ export {ANCHOR, COLORS, LABEL_ZONE} from './theme.ts';
 export {calloutArrow} from './arrow.ts';
 export {COLORS_PAPER} from './theme.ts';
 export {regionPolygons} from './geo/build.ts';
+export {plateFocusIds} from './geo/plates.ts';
