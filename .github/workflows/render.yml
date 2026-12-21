@@ -63,9 +63,12 @@ jobs:
           node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
           echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Frame check sheets
+        continue-on-error: true
         env:
           ID: ${{ steps.pick.outputs.id }}
-        run: python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+          python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.pick.outputs.id }}
