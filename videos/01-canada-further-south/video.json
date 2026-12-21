@@ -1,0 +1,477 @@
+{
+ "id": "01-canada-further-south",
+ "title": "Canada is further south than you think",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Part of Canada lies south of Detroit, though the country stretches north into the Arctic.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [
+     {
+      "id": "CAN",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [
+     {
+      "name": "Detroit",
+      "at": [
+       -83.082,
+       42.3319
+      ],
+      "hot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LOOK SOUTH FROM DETROIT. · THAT'S CANADA.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "But look at where Canadians actually live.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [
+     {
+      "id": "CAN",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     0.9
+    ],
+    "onscreen": "WHERE THEY LIVE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "About half of them live in one strip, from Quebec City to Windsor.",
+   "scene": {
+    "type": "map",
+    "plate": "great-lakes",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Quebec City",
+      "at": [
+       -71.21,
+       46.81
+      ],
+      "hot": false
+     },
+     {
+      "name": "Windsor",
+      "at": [
+       -83.0369,
+       42.3155
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 50.0,
+     "unit": "%",
+     "approx": true
+    },
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "HALF IN ONE STRIP",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "That corridor runs about eleven hundred fifty kilometres, along the Saint Lawrence River and the Great Lakes.",
+   "scene": {
+    "type": "map",
+    "plate": "great-lakes",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 1150.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1,150 km CORRIDOR",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Canada's biggest city, Toronto, sits further south than Seattle, Portland or Minneapolis.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Toronto",
+      "at": [
+       -79.422,
+       43.7019
+      ],
+      "hot": true
+     },
+     {
+      "name": "Seattle",
+      "at": [
+       -122.3419,
+       47.5719
+      ],
+      "hot": false
+     },
+     {
+      "name": "Portland",
+      "at": [
+       -122.6819,
+       45.522
+      ],
+      "hot": false
+     },
+     {
+      "name": "Minneapolis",
+      "at": [
+       -93.2537,
+       44.9819
+      ],
+      "hot": false
+     }
+    ],
+    "label": "43.7° N",
+    "latline": true,
+    "zoom": [
+     1.3,
+     1.0
+    ],
+    "onscreen": "TORONTO: FURTHER SOUTH",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "And the country keeps going south.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "latline": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "KEEPS GOING SOUTH",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Point Pelee, the tip of mainland Canada, lies at about the latitude of Rome and Barcelona.",
+   "scene": {
+    "type": "map",
+    "plate": "atlantic-42n",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Point Pelee",
+      "at": [
+       -82.51,
+       41.91
+      ],
+      "hot": false
+     },
+     {
+      "name": "Barcelona",
+      "at": [
+       2.1814,
+       41.3852
+      ],
+      "hot": false
+     },
+     {
+      "name": "Rome",
+      "at": [
+       12.4813,
+       41.8979
+      ],
+      "hot": false
+     }
+    ],
+    "latline": true,
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LEVEL WITH ROME",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Just south of Pelee Island, in Lake Erie, is Middle Island, the southernmost land in Canada.",
+   "scene": {
+    "type": "map",
+    "plate": "great-lakes",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Middle Island",
+      "at": [
+       -82.68,
+       41.685
+      ],
+      "hot": true,
+      "shape": "island"
+     },
+     {
+      "name": "Pelee Island",
+      "at": [
+       -82.66,
+       41.77
+      ],
+      "hot": false,
+      "dot": false,
+      "shape": "island"
+     }
+    ],
+    "label": "41°41′ N",
+    "zoom": [
+     1.0,
+     3.0
+    ],
+    "onscreen": "MIDDLE ISLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Its southern edge is only about one hundred fifty metres from the US border.",
+   "scene": {
+    "type": "map",
+    "plate": "great-lakes",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 150.0,
+     "unit": "m",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     3.0,
+     4.0
+    ],
+    "onscreen": "150 m: US",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "From there to Canada's northernmost point is four thousand six hundred forty kilometres.",
+   "scene": {
+    "type": "map",
+    "plate": "canada-meridian",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Middle Island",
+      "at": [
+       -82.68,
+       41.685
+      ],
+      "hot": true,
+      "shape": "island"
+     },
+     {
+      "name": "Cape Columbia",
+      "at": [
+       -69.95,
+       83.11
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 4640.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "4,640 km NORTH",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "So how often does a Canadian city lie south of an American one?",
+   "scene": {
+    "type": "map",
+    "plate": "detroit-river",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CANADA SOUTH OF THE US?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Go to Windsor, the southernmost major city in Canada.",
+   "scene": {
+    "type": "map",
+    "plate": "detroit-river",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Windsor",
+      "at": [
+       -83.0369,
+       42.3155
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "onscreen": "WINDSOR, ONTARIO",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It sits on the south bank of the Detroit River, directly across from Detroit.",
+   "scene": {
+    "type": "map",
+    "plate": "detroit-river",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Detroit",
+      "at": [
+       -83.082,
+       42.3319
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ACROSS FROM DETROIT",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "By the map, Windsor's centre lies about two kilometres south of Detroit's.",
+   "scene": {
+    "type": "map",
+    "plate": "detroit-river",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 2.0,
+     "unit": "km",
+     "approx": true
+    },
+    "zoom": [
+     1.4,
+     2.0
+    ],
+    "onscreen": "≈2 km FURTHER SOUTH",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "That river is one of only two places where a Canadian city lies directly south of an American one.",
+   "scene": {
+    "type": "map",
+    "plate": "detroit-river",
+    "regions": [],
+    "pins": [],
+    "stamp": "1 OF 2",
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONE OF 2 PLACES",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "The other is Fort Erie, Ontario, south of cities in New York.",
+   "scene": {
+    "type": "map",
+    "plate": "great-lakes",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Fort Erie",
+      "at": [
+       -78.93,
+       42.9
+      ],
+      "hot": true
+     },
+     {
+      "name": "Niagara County, NY",
+      "at": [
+       -78.8,
+       43.15
+      ],
+      "hot": false,
+      "dot": false
+     }
+    ],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.5
+    ],
+    "onscreen": "FORT ERIE, ONTARIO",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}
