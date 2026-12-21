@@ -1,6 +1,6 @@
 # Vox map Short: the Remotion template
 
-One fixed composition, `VoxShort`, turns a small data file and a narration into a 1080 × 1920, 30 fps map explainer. A new video needs no code and no AI call: write `video.json`, run the narrator, render.
+One fixed composition, `VoxShort`, turns a small data file and a narration into a 1080 × 1920, 60 fps map explainer (motion is authored in 30 fps beats, so any fps keeps the same timing). A new video needs no code and no AI call: write `video.json`, run the narrator, render.
 
 ## Render
 
