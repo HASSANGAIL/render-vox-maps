@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import type {CalculateMetadataFunction} from 'remotion';
 import {AbsoluteFill, Html5Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {Captions} from './Captions.tsx';
-import {EndCard, WHIP_FRAMES} from './EndCard.tsx';
+import {EndCard} from './EndCard.tsx';
 import {useVoxFonts} from './fonts.ts';
 import {MapSceneView} from './MapScene.tsx';
 import {buildModel} from './model.ts';
@@ -33,8 +33,8 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
     <AbsoluteFill style={{backgroundColor: PAPER.paper}}>
       {model.plans.map((plan, i) => {
         const next = model.plans[i + 1];
-        // hard cuts everywhere; the one whip is the end card sliding over the last map frame
-        const extra = plan.kind === 'map' && next?.kind === 'end' ? Math.min(Math.round((WHIP_FRAMES * fps) / 30), next.span.duration) : 0;
+        // hard cuts everywhere; the last map shot keeps playing under the end card (same screen)
+        const extra = plan.kind === 'map' && next?.kind === 'end' ? next.span.duration : 0;
         const duration = Math.max(1, Math.min(plan.span.duration + extra, durationInFrames - plan.span.from));
         return (
           <Sequence key={plan.span.index} name={`${plan.span.index + 1} ${plan.kind}`} from={plan.span.from} durationInFrames={duration}>

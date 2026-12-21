@@ -41,7 +41,19 @@ export type MapScene = {
   sfx?: string | null;
   /** Optional: set false to stop pins of earlier scenes on this plate from staying. */
   carry?: boolean;
+  /** Dikes, dams and sea walls, drawn on as the engraved-map dike symbol (thick ink line with teeth). */
+  walls?: WallSpec[];
+  /** Hatched areas (a flood, a polder), red or mustard. */
+  areas?: AreaSpec[];
+  /** A cross-section card under the map: sea, dike, land below sea level. */
+  section?: SectionSpec;
 };
+
+/** `drawn`: already standing (the scene before drew it), so it does not draw on again. */
+export type WallSpec = {line: LonLat[]; drawn?: boolean};
+export type AreaSpec = {poly: LonLat[]; fill?: 'red' | 'yellow'};
+/** `depth`: the tag on the land (e.g. "−7 m"); `breach`: the sea pours over a broken dike. */
+export type SectionSpec = {depth?: string; breach?: boolean};
 
 export type EndScene = {type: 'end'; onscreen?: string; sfx?: string | null};
 export type Scene = MapScene | EndScene;

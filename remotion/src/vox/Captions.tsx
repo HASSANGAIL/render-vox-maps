@@ -2,14 +2,14 @@ import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CaptionPage} from './captions.ts';
 import {activeWordIndex, pageAt} from './captions.ts';
-import {CAPTION_CY, COLORS, FONT_SANS, SAFE, W} from './theme.ts';
+import {CAPTION_CY, FONT_SERIF, PAPER, SAFE, W} from './theme.ts';
 
-const SIZE = 50;
+const SIZE = 52;
 const LINE = 68;
 
 /**
- * Word-level captions: white Inter, 1–2 lines, with a yellow chip on the word
- * being spoken. The map is pale, so the words sit on a black bar to stay readable.
+ * Word-level captions in the paper look: ink Caslon on a pale paper strip, 1–2 lines, the spoken word on a
+ * mustard tile (same yellow as the FIG tab). Turned on per video with "captions": true.
  */
 export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
   const frame = useCurrentFrame();
@@ -37,11 +37,11 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          backgroundColor: 'rgba(11,11,11,0.9)',
-          padding: '8px 14px',
-          boxShadow: '0 6px 18px rgba(0,0,0,0.22)',
-          fontFamily: FONT_SANS,
-          fontWeight: 650,
+          backgroundColor: 'rgba(244,241,233,0.93)',
+          padding: '6px 12px',
+          boxShadow: '0 6px 16px rgba(30,25,15,0.28)',
+          fontFamily: FONT_SERIF,
+          fontWeight: 400,
           fontSize: SIZE,
           lineHeight: `${LINE}px`,
           maxHeight: LINE * 2,
@@ -56,9 +56,8 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
               margin: '4px 1px',
               lineHeight: `${LINE - 8}px`,
               whiteSpace: 'nowrap',
-              color: i === active ? COLORS.black : COLORS.white,
-              backgroundColor: i === active ? COLORS.yellow : 'transparent',
-              textShadow: i === active ? 'none' : '0 2px 6px rgba(0,0,0,0.45)',
+              color: PAPER.inkDeep,
+              backgroundColor: i === active ? PAPER.tag : 'transparent',
             }}
           >
             {w.text}

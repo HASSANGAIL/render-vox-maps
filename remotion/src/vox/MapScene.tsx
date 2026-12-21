@@ -6,6 +6,7 @@ import {cameraAt, toScreen} from './camera.ts';
 import {calloutArrow} from './arrow.ts';
 import {useTempoFrame, useTempoFrames} from './tempo.ts';
 import {Counter} from './Counter.tsx';
+import {Area, SectionCard, Wall} from './Illustrations.tsx';
 import type {PlateGeom} from './geo/build.ts';
 import {figParts} from './headline.ts';
 import type {Offset, Rect} from './labels.ts';
@@ -274,6 +275,23 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom; image?: Pla
     }
   }
 
+  // walls (dikes) draw on after the pins; areas fade in; both in plate px through the camera
+  const toScr = (ll: unknown): [number, number] | null => {
+    const q = geom.project(ll);
+    return q ? toScreen(cam, q) : null;
+  };
+  const w0 = Math.min(8, Math.max(0, dur - 4));
+  const wallT = easeInOut(interpolate(frame, [w0, Math.max(w0 + 2, Math.min(w0 + 30, dur - 2))], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
+  const wallEls = (scene.walls ?? []).map((wl, i) => {
+    const pts = (wl?.line ?? []).map(toScr).filter((p): p is [number, number] => p !== null);
+    return pts.length >= 2 ? <Wall key={'w' + i} pts={pts} t={wl?.drawn ? 1 : wallT} /> : null;
+  });
+  const areaA = clamp01((frame - 3) / 10);
+  const areaEls = (scene.areas ?? []).map((ar, i) => {
+    const pts = (ar?.poly ?? []).map(toScr).filter((p): p is [number, number] => p !== null);
+    return <Area key={'a' + i} pts={pts} fill={ar?.fill === 'yellow' ? 'yellow' : 'red'} a={areaA} id={plan.span.index + '-' + i} />;
+  });
+
   const clipId = 'lat-' + plan.span.index;
   const islandSize = (hot: boolean) => (hot ? Math.max(44, 44 * Math.sqrt(cam.z)) : Math.max(28, 26 * Math.sqrt(cam.z)));
   return (
@@ -315,6 +333,8 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom; image?: Pla
               </g>
             </g>
           ) : null}
+          {areaEls}
+          {wallEls}
           {routeEl}
           {pins.map(({p, x, y, cx, cy, vis, chip, labelIn}) =>
             vis > 0 && chip.text !== '' && (p.dot || p.shape) && Math.hypot(cx - x, cy - y) > chip.h / 2 + 34 ? (
@@ -394,6 +414,7 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom; image?: Pla
         ) : null}
         {note}
       </AbsoluteFill>
+      {scene.section && typeof scene.section === 'object' ? <SectionCard frame={frame} depth={scene.section.depth} breach={scene.section.breach === true} /> : null}
       {scene.counter && typeof scene.counter === 'object' ? <Counter spec={scene.counter} duration={dur} /> : null}
       {typeof scene.stamp === 'string' && scene.stamp.trim() !== '' ? <Stamp text={scene.stamp} duration={dur} /> : null}
       <FigCard title={fig.title} fig={plan.span.index + 1} frame={frame} />
