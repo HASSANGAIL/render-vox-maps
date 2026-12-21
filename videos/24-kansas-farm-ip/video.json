@@ -1,0 +1,280 @@
+{
+ "id": "24-kansas-farm-ip",
+ "title": "The Kansas farm where lost IP addresses went",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Why did six hundred million internet addresses once point at this one farm in Kansas?",
+   "scene": {
+    "type": "map",
+    "plate": "usa",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 600000000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     2.2
+    ],
+    "onscreen": "600 MILLION ADDRESSES · 1 FARM IN KANSAS?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It lies near Potwin.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEAR POTWIN, KANSAS",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "MaxMind, a company that matches IP addresses to places, had mapped them here.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MAXMIND'S MAP",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "So when one of those addresses was tied to fraud or a missing person, the trail often led here.",
+   "scene": {
+    "type": "map",
+    "plate": "usa",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     2.2,
+     1.0
+    ],
+    "onscreen": "THE TRAIL LED HERE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Police and angry business owners kept turning up at the door.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.8
+    ],
+    "onscreen": "KNOCK, KNOCK",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "One couple got deputies in their first week, looking for a stolen truck.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WEEK ONE: A TRUCK",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Officers told them there was a server on their property.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"A SERVER HERE\"",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "There was no such server, and earlier tenants had been affected too.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "stamp": "✕",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO SERVER",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "For five years, the couple had no idea why.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 5.0,
+     "unit": "years",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "5 YEARS, NO IDEA",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "So why this farm, out of the whole country?",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHY THIS FARM?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "IP mapping is not exact, and sometimes the true location is unknown.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LOCATION UNKNOWN",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "For those addresses, MaxMind gave a default point near the middle of America.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DEFAULT: MID-AMERICA",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "In two thousand two, that point was changed to a round number: thirty-eight north, ninety-seven west.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     2.5
+    ],
+    "onscreen": "2002: 38° N, 97° W",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "And that round number fell on this farm.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THIS FARM",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In April twenty sixteen, a reporter traced the visits back to that default point.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "APRIL 2016: TRACED",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "MaxMind has since moved that default to the middle of a lake, Cheney Reservoir.",
+   "scene": {
+    "type": "map",
+    "plate": "kansas",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOW: A LAKE",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

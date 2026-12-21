@@ -1,0 +1,317 @@
+{
+ "id": "26-why-the-gambia-exists",
+ "title": "Why the Gambia exists",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Why is the Gambia just a thin strip along one river, wrapped inside Senegal?",
+   "scene": {
+    "type": "map",
+    "plate": "west-africa",
+    "regions": [
+     {
+      "id": "SEN",
+      "fill": "grey"
+     },
+     {
+      "id": "GMB",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.8
+    ],
+    "onscreen": "A STRIP IN SENEGAL · WHY?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It is the smallest country on mainland Africa.",
+   "scene": {
+    "type": "map",
+    "plate": "africa",
+    "regions": [
+     {
+      "id": "GMB",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SMALLEST ON THE MAINLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Senegal surrounds it on every side but its Atlantic coast.",
+   "scene": {
+    "type": "map",
+    "plate": "west-africa",
+    "regions": [
+     {
+      "id": "SEN",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SENEGAL ALL ROUND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "And at its widest point, it is less than fifty kilometres across.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 50.0,
+     "unit": "km",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "UNDER 50 KM WIDE",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The shape follows the Gambia River, which runs through its middle.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE GAMBIA RIVER",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "That river was the prize, because ships could sail it deep into the continent.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SHIPS GO DEEP INLAND",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "In seventeen eighty-three, a treaty gave Britain possession of the river.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1783: BRITAIN'S RIVER",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Then, from the eighteen fifties, French Senegal expanded until it nearly engulfed it.",
+   "scene": {
+    "type": "map",
+    "plate": "west-africa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "FRANCE CLOSES IN",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "But Britain almost traded the Gambia away.",
+   "scene": {
+    "type": "map",
+    "plate": "west-africa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ALMOST TRADED AWAY",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In eighteen seventy and eighteen seventy-six, it negotiated to trade the Gambia to France for other land.",
+   "scene": {
+    "type": "map",
+    "plate": "west-africa",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1870, 1876: A SWAP",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Parliament, merchants and Gambians themselves opposed it, and the deal never went through.",
+   "scene": {
+    "type": "map",
+    "plate": "west-africa",
+    "regions": [],
+    "pins": [],
+    "stamp": "BLOCKED",
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BLOCKED",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "In eighteen eighty-nine, Britain and France drew a border around the river.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1889: AROUND THE RIVER",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "It ran about ten kilometres either side of the river, some four hundred and seventy kilometres inland.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 10.0,
+     "unit": "km",
+     "approx": true
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈10 KM EACH SIDE, 470 KM IN",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "That kept the river British as far as sea-going ships could sail.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SHIPS' FULL REACH",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "At the time, the border was widely seen as temporary.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "stamp": "TEMPORARY",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"TEMPORARY\"",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "In nineteen sixty-five, the strip became an independent country.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1965: INDEPENDENT",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "That temporary line still holds, changed only slightly in the east in nineteen seventy-six.",
+   "scene": {
+    "type": "map",
+    "plate": "gambia",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1976: A SMALL CHANGE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

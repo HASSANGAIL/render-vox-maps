@@ -1,0 +1,257 @@
+{
+ "id": "28-pig-war",
+ "title": "The Pig War",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Two nations edged toward war over a pig, shot by an American farmer, owned by a British company.",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.5
+    ],
+    "onscreen": "2 NATIONS, 1 PIG · NEAR WAR",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It was June eighteen fifty-nine, on San Juan Island, and the pig was eating his tubers.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1859, SAN JUAN ISLAND",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Its owner ran a sheep ranch on the island for the Hudson's Bay Company.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HUDSON'S BAY PIG",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But the real fight, older than the pig, was over who owned the island at all.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHOSE ISLAND?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "An eighteen forty-six treaty ran the border down the middle of the channel.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1846: \"THE CHANNEL\"",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "But two straits could count as that channel, one on each side of the San Juan Islands.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "TWO STRAITS",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "So Britain and the US both claimed them.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BOTH CLAIM IT",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "By August, four hundred sixty-one American troops faced five British warships carrying over two thousand men.",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 461.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "461 VS 5 WARSHIPS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The British admiral refused to start a war between two great nations over a squabble about a pig.",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"A SQUABBLE\"",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "No one died on either side; the only casualty was the pig.",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CASUALTIES: ONE PIG",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Both sides agreed to a joint military occupation, with only token forces.",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "JOINT OCCUPATION",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "So who ended up with the islands?",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHO GETS IT?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "The German emperor referred it to a commission, which in eighteen seventy-two chose the western channel.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1872: WESTERN CHANNEL",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "The islands went to the United States.",
+   "scene": {
+    "type": "map",
+    "plate": "salish-sea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "TO THE US",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Yet American park rangers still raise the Union Jack over the old British camp every day.",
+   "scene": {
+    "type": "map",
+    "plate": "san-juan",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "UNION JACK, DAILY",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

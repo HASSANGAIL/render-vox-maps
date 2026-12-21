@@ -1,0 +1,299 @@
+{
+ "id": "23-longest-place-name",
+ "title": "The longest place name, invented for tourists",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "A Welsh village's famous name has fifty-eight characters, but its station's official name is short.",
+   "scene": {
+    "type": "map",
+    "plate": "wales",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 58.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     2.0
+    ],
+    "onscreen": "58 CHARACTERS, SHORT STATION NAME",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "The village sits on the Isle of Anglesey, beside the Menai Strait.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "onscreen": "ANGLESEY, WALES",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Its old name was Pwllgwyngyll, which means the pool of the white hazels.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey-old",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "POOL OF WHITE HAZELS",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Add Saint Mary's church, and it became Llanfairpwllgwyngyll.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey-old",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "+ ST MARY'S CHURCH",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The famous long form goes much further.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE LONG FORM",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "It adds a fierce whirlpool, the church of Saint Tysilio, and a red cave.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHIRLPOOL, CHURCH, RED CAVE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "the full name, on the sign",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "That is fifty-eight characters, or fifty-one letters in Welsh.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 58.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "58 CHARACTERS, 51 LETTERS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The usual story says it was a stunt in eighteen sixty-nine, to give the station the longest name in Britain.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1869 STUNT?",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Sir John Morris-Jones credited a local tailor, but kept the tailor's name to himself.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "A TAILOR, UNNAMED",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But was the long name really invented in eighteen sixty-nine?",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "REALLY 1869?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "A paper on place names from eighteen forty-nine already printed a long version.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1849: ALREADY LONG",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Its author noted that local people usually shortened it.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LOCALS SHORTENED IT",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Even today, the station's official name is just Llanfairpwll.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.5
+    ],
+    "onscreen": "OFFICIALLY: LLANFAIRPWLL",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Still, the long form is said to be the longest place name in Europe.",
+   "scene": {
+    "type": "map",
+    "plate": "europe",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SAID TO BE EUROPE'S LONGEST",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "A few thousand residents welcome about two hundred thousand visitors a year.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 200000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈ 200,000 VISITORS A YEAR",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The most popular stop is the railway station, with the full name on its plate.",
+   "scene": {
+    "type": "map",
+    "plate": "anglesey",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE STATION PLATE",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

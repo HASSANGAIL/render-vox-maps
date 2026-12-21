@@ -1,0 +1,259 @@
+{
+ "id": "25-null-island",
+ "title": "Null Island",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "An empty patch of ocean has a name in mapping software, six hundred kilometres off West Africa.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 600.0,
+     "unit": "km",
+     "approx": true
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.6
+    ],
+    "onscreen": "AN EMPTY OCEAN WITH A NAME · ≈600 KM OFF WEST AFRICA",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It sits at zero latitude and zero longitude, where the equator crosses the prime meridian.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "0° N, 0° E",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "There is no land there, only open Atlantic.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "OPEN SEA",
+    "sfx": null
+   }
+  },
+  {
+   "text": "But in mapping software, this spot is called Null Island.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NULL ISLAND",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "When software cannot tell where something is, it may record zero, zero.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "UNKNOWN → 0, 0",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "So stray images end up at this one point in the sea.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "STRAY IMAGES",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "Some Strava users apparently typed zero, zero to hide where they really were.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "STRAVA: HIDING AT 0, 0",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The name began as a joke in two thousand eight.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2008: A JOKE",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Around twenty ten, a public map dataset, Natural Earth, added the island.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NATURAL EARTH ADDS IT",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "It lists Null Island as one square metre, and marks it never to be shown.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "stamp": "NEVER SHOWN",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 M², NEVER SHOWN",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Mappers use the spot to trap errors, so bad entries can be found and fixed.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AN ERROR TRAP",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But was anything real ever moored at zero, zero?",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ANYTHING REAL?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Yes: a weather buoy named Soul, after the music.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BUOY \"SOUL\"",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "It was part of a buoy network set up by the United States, France and Brazil.",
+   "scene": {
+    "type": "map",
+    "plate": "tropical-atlantic",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "US, FRANCE, BRAZIL",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In March twenty twenty-one, it was moved three degrees west, because the piracy high-risk area had grown.",
+   "scene": {
+    "type": "map",
+    "plate": "gulf-guinea",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2021: 3° WEST, PIRACY",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

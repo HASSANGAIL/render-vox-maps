@@ -1,0 +1,264 @@
+{
+ "id": "20-pheasant-island",
+ "title": "The island that changes hands",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Spain and France take turns governing Pheasant Island, which is only about two hundred metres long.",
+   "scene": {
+    "type": "map",
+    "plate": "biscay",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     4.0
+    ],
+    "onscreen": "SPAIN 6 MONTHS, FRANCE 6 MONTHS",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "It sits in the Bidasoa River, between France and Spain.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE BIDASOA",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "It is about forty metres wide, with no one living on it.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 40.0,
+     "unit": "m",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈40 m WIDE, EMPTY",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "It is a condominium, the world's smallest, under the joint sovereignty of both countries.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SMALLEST CONDOMINIUM",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "From the first of February to the thirty-first of July, Spain governs it.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 FEB–31 JUL: SPAIN",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "From the first of August to the thirty-first of January, France does.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 AUG–31 JAN: FRANCE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "France even gives one official the title viceroy of Pheasant Island.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"VICEROY\"",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "The writer Pierre Loti once held it.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "PIERRE LOTI",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "But how did two countries end up sharing an island this small?",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "WHY SHARE IT?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In sixteen fifty-nine, it hosted the peace talks between France and Spain.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa-1659",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1659: PEACE TALKS",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "After twenty-four conferences, the Treaty of the Pyrenees was signed.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa-1659",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 24.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "24 CONFERENCES → TREATY",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "During those talks, the island was divided into a French part and a Spanish part.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa-1659",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "onscreen": "SPLIT IN TWO",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "In early June sixteen sixty, the two kings met again on the island, and Louis the Fourteenth first met his bride.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa-1659",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "JUNE 1660: LOUIS XIV",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Then, in eighteen fifty-six, the Treaty of Bayonne made it undivided between the two crowns.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa-1659",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1856: UNDIVIDED",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "An agreement in nineteen oh one set today's rule: sovereign powers alternate every six months.",
+   "scene": {
+    "type": "map",
+    "plate": "bidasoa",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1901: 6 MONTHS EACH",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

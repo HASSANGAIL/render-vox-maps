@@ -1,0 +1,258 @@
+{
+ "id": "29-mansa-musa-gold",
+ "title": "The king who crashed the price of gold",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "The man often called history's richest went broke on pilgrimage: Mansa Musa of Mali.",
+   "scene": {
+    "type": "map",
+    "plate": "world",
+    "regions": [],
+    "pins": [],
+    "stamp": "BROKE",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "RICHEST? BROKE.",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "His West African empire grew rich by taxing the trade in salt and gold.",
+   "scene": {
+    "type": "map",
+    "plate": "sahel-to-mecca",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SALT AND GOLD",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "His pilgrimage to Mecca ran from thirteen twenty-four to thirteen twenty-five.",
+   "scene": {
+    "type": "map",
+    "plate": "sahel-to-mecca",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1324–1325: MECCA",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Later Arabic accounts describe upwards of twelve thousand enslaved people, each said to carry gold bars.",
+   "scene": {
+    "type": "map",
+    "plate": "sahel-to-mecca",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 12000.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "12,000+ CARRIERS?",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Modern historians treat those numbers as rhetoric, not statistics.",
+   "scene": {
+    "type": "map",
+    "plate": "sahel-to-mecca",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "RHETORIC, NOT DATA",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "In July, he reached Cairo, where he and his entourage gave and spent freely.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CAIRO: GAVE FREELY",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The writer al-Umari says a gold mithqal fell from twenty-five silver dirhams to under twenty-two.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 25.0,
+     "to": 22.0,
+     "unit": "dirhams",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "25 → UNDER 22 DIRHAMS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "He adds that it did not go above twenty-two for at least twelve years.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NOT ABOVE 22, 12+ YEARS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "The historian Warren Schultz argues that drop was within normal swings for Mamluk Egypt.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NORMAL SWINGS?",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But the real cost showed up on the way home.",
+   "scene": {
+    "type": "map",
+    "plate": "sahel-to-mecca",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE WAY HOME",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Before Suez, many of his pilgrims had died of cold, hunger or raids.",
+   "scene": {
+    "type": "map",
+    "plate": "sahel-to-mecca",
+    "regions": [],
+    "pins": [
+     {
+      "name": "SUEZ",
+      "at": [
+       32.55,
+       29.97
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LOSSES BEFORE SUEZ",
+    "sfx": null
+   }
+  },
+  {
+   "text": "He had to sell property and borrow from Egyptian merchants at high interest.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BORROWED, HIGH INTEREST",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Sources disagree on whether those merchants were ever paid back in full.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "REPAID? SOURCES DIFFER",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "But al-Umari and Ibn Khaldun both say the lenders were never fully repaid.",
+   "scene": {
+    "type": "map",
+    "plate": "cairo",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NEVER FULLY REPAID",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

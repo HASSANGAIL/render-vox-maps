@@ -1,0 +1,289 @@
+{
+ "id": "27-russia-sells-alaska",
+ "title": "Russia sells Alaska",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "Russia sold Alaska for about two cents an acre, though it is over twice the size of Texas.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.4
+    ],
+    "onscreen": "≈2¢ AN ACRE · OVER 2× TEXAS",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "In eighteen sixty-seven, the price was seven point two million dollars.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1867: $7.2 MILLION",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "It added roughly one and a half million square kilometres to the United States.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 1.5,
+     "unit": "million km²",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "+1.5 MILLION KM²",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Only about seven hundred Russians had held a territory that size.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 700.0,
+     "unit": "",
+     "approx": true
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "≈700 RUSSIANS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "By the eighteen fifties, the sea otters they hunted for fur were almost gone.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "OTTERS ALMOST GONE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "And Russia had lost the Crimean War to Britain and France, so it needed money.",
+   "scene": {
+    "type": "map",
+    "plate": "world",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "CRIMEAN WAR: BROKE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "But the main reason to sell was the neighbour next door.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "THE NEIGHBOUR",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "British forces sat in Canada, right beside Alaska.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [
+     {
+      "id": "CAN",
+      "fill": "grey"
+     }
+    ],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BRITISH CANADA",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "In any future war, they could take the colony easily.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "EASY TO TAKE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "So Russia chose to sell to the United States rather than face its archrival there.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SELL TO THE US",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "Critics called it Seward's Folly, after the secretary of state who made the deal.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"SEWARD'S FOLLY\"",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "Others called it Seward's Icebox.",
+   "scene": {
+    "type": "map",
+    "plate": "north-america",
+    "regions": [],
+    "pins": [],
+    "stamp": "ICEBOX",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "\"SEWARD'S ICEBOX\"",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "But one resource soon brought money back.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ONE RESOURCE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The United States leased out the right to hunt seals.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "SEAL LEASE",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "From eighteen seventy to eighteen ninety, that hunt took a hundred thousand skins a year.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 100000.0,
+     "unit": "skins / year",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "100,000 SKINS A YEAR",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "In the end, the money from those seal leases came to more than the whole price of Alaska.",
+   "scene": {
+    "type": "map",
+    "plate": "bering",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "LEASES > THE PRICE",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}

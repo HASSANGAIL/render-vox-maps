@@ -1,0 +1,286 @@
+{
+ "id": "21-samoa-skipped-a-day",
+ "title": "The day Samoa skipped",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "In twenty eleven Samoa deleted a Friday, and the story starts with American traders over a century earlier.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Samoa",
+      "at": [
+       -171.76,
+       -13.83
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "2011: A FRIDAY DELETED",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Samoa sits in the South Pacific, right next to the International Date Line.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     2.5
+    ],
+    "onscreen": "THE DATE LINE",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "Until the end of twenty eleven, it sat on the line's east side, on the American date.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "EAST SIDE, US DATE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "That left it twenty-one hours behind Sydney.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 21.0,
+     "unit": "h",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "21 h BEHIND SYDNEY",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "But its biggest trading partners had become Australia and New Zealand.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [
+     {
+      "id": "AUS",
+      "fill": "yellow"
+     }
+    ],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AUSTRALIA, NEW ZEALAND",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "With weekends on different days, they shared only four working days a week.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 4.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "4 SHARED WORKDAYS",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "So at the end of Thursday, the twenty-ninth of December, Samoa went straight to Saturday.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.5
+    ],
+    "onscreen": "THURSDAY → SATURDAY",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Friday, the thirtieth, never happened there.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "NO FRIDAY 30TH",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "But why was Samoa on the American date in the first place?",
+   "scene": {
+    "type": "map",
+    "plate": "pacific",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "WHY THE US DATE?",
+    "sfx": "sub_hit"
+   }
+  },
+  {
+   "text": "Until eighteen ninety-two, the Samoan Islands sat on the Asian side of the line.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-1892",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "BEFORE 1892: ASIAN DATE",
+    "sfx": "paper_slide"
+   }
+  },
+  {
+   "text": "That year, American traders persuaded the king to switch to the American date.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-1892",
+    "regions": [],
+    "pins": [],
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "TRADERS PERSUADE THE KING",
+    "sfx": "whoosh"
+   }
+  },
+  {
+   "text": "To cross over, the islands lived one day twice: Monday, the fourth of July.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-1892",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.3
+    ],
+    "onscreen": "MONDAY, TWICE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "American Independence Day, repeated two days in a row.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-1892",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "4 JULY, AGAIN",
+    "sfx": "stamp"
+   }
+  },
+  {
+   "text": "So Samoa, which once lived a Monday twice for those traders, later deleted a Friday to leave their date.",
+   "scene": {
+    "type": "map",
+    "plate": "pacific-1892",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1892 DOUBLED · 2011 DELETED",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "But American Samoa, sixty-four kilometres east, never made the second switch, and still keeps the American date, a day behind.",
+   "scene": {
+    "type": "map",
+    "plate": "samoa",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 64.0,
+     "unit": "km",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AMERICAN SAMOA: 64 km, A DAY BEHIND",
+    "sfx": "tick"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ]
+}
