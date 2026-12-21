@@ -365,8 +365,8 @@ export const PropView: React.FC<{prop: Prop; local: number; t: number; fps: numb
             <circle cx={-120} cy={45} r={34} fill={INK} />
             <circle cx={120} cy={45} r={34} fill={INK} />
           </g>
-          <rect x={-260} y={120 - lvl * 300} width={520} height={160 + lvl * 300} fill={BLUE} opacity={0.55} />
-          <path d={`M -260 ${120 - lvl * 300} Q -195 ${105 - lvl * 300 + Math.sin(local / 5) * 8} -130 ${120 - lvl * 300} T 0 ${120 - lvl * 300} T 130 ${120 - lvl * 300} T 260 ${120 - lvl * 300}`} fill="none" stroke={BLUE} strokeWidth={8} />
+          {lvl > 0.01 ? <rect x={-260} y={120 - lvl * 300} width={520} height={160 + lvl * 300} fill={BLUE} opacity={0.55} /> : <path d="M -260 82 L 260 82" stroke={INK} strokeWidth={8} opacity={0.4} />}
+{lvl > 0.01 ?           <path d={`M -260 ${120 - lvl * 300} Q -195 ${105 - lvl * 300 + Math.sin(local / 5) * 8} -130 ${120 - lvl * 300} T 0 ${120 - lvl * 300} T 130 ${120 - lvl * 300} T 260 ${120 - lvl * 300}`} fill="none" stroke={BLUE} strokeWidth={8} /> : null}
         </g>
       );
     }
