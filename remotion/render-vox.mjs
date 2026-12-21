@@ -64,8 +64,14 @@ if (!noVoice) {
   voiceFile = `videos/${id}/voice.wav`;
 }
 
+// painted plates (tools/vox/plates.py) -> public/videos/<id>/plates/index.json
+let plateImages = null;
+const platesIndex = join(here, 'public', 'videos', id, 'plates', 'index.json');
+if (existsSync(platesIndex)) plateImages = JSON.parse(readFileSync(platesIndex, 'utf8'));
+else console.warn('render-vox: warning: no painted plates; run tools/vox/make.sh (plates step) for the paper-map look');
+
 const propsFile = join(tmpdir(), `vox-props-${id}-${process.pid}.json`);
-writeFileSync(propsFile, JSON.stringify({video: {...video, id}, timing, voiceFile}));
+writeFileSync(propsFile, JSON.stringify({video: {...video, id}, timing, voiceFile, plateImages}));
 
 const common = [`--props=${propsFile}`];
 if (process.env.CHROME) common.push(`--browser-executable=${process.env.CHROME}`);

@@ -5,7 +5,8 @@ export type Fill = 'yellow' | 'grey' | 'red';
 export type LonLat = [number, number];
 
 export type RegionSpec = {id: string; fill?: Fill | string};
-export type PinSpec = {name?: string; at?: LonLat; hot?: boolean; dot?: boolean};
+/** shape 'island': drawn as a small land shape (too small for the map data), at least ~40 px on screen. */
+export type PinSpec = {name?: string; at?: LonLat; hot?: boolean; dot?: boolean; shape?: 'island'; tag?: string};
 export type CounterSpec = {from?: number; to?: number; unit?: string; approx?: boolean};
 
 export type ProjectionKind =
@@ -56,7 +57,12 @@ export type VideoData = {
   voice?: unknown;
   lines: VideoLine[];
   plates?: Record<string, PlateOverride>;
+  /** Word captions. Off unless true (the approved paper-map look has none). */
+  captions?: boolean;
 };
+
+/** A plate painted by tools/vox/plates.py, in plate pixels (= screen px at zoom 1). */
+export type PlateImage = {href: string; x: number; y: number; w: number; h: number};
 
 export type TimingWord = {w: string; start: number; end: number};
 export type TimingLine = {i?: number; start: number; end: number; words?: TimingWord[]};
@@ -67,4 +73,6 @@ export type VoxShortProps = {
   timing: TimingData;
   /** Path under public/ of the narration. null = no voice (preview without audio). */
   voiceFile?: string | null;
+  /** Painted plates by plate name (render-vox reads public/videos/<id>/plates/index.json). */
+  plateImages?: Record<string, PlateImage>;
 };

@@ -2,10 +2,11 @@
 // The camera is then just an SVG transform on these paths.
 import {geoArea, geoBounds, geoDistance, geoGraticule10, geoPath} from 'd3-geo';
 import type {GeoPermissibleObjects, GeoProjection} from 'd3-geo';
-import {feature, mesh} from 'topojson-client';
+import {feature, mesh, neighbors} from 'topojson-client';
 import countries10 from 'world-atlas/countries-10m.json';
 import countries50 from 'world-atlas/countries-50m.json';
-import {ANCHOR, FIT_BOX, H, W} from '../theme.ts';
+import {ANCHOR, FIT_BOX, H, MAP_FILLS, W} from '../theme.ts';
+import admin1Raw from './admin1.json';
 import type {LonLat} from '../types.ts';
 import {EXTRA_WATER} from './extra-water.ts';
 import iso3Raw from './iso3.json';
@@ -174,7 +175,10 @@ export type PlateGeom = {
   centerPx: [number, number];
   sphere: string | null;
   graticule: string | null;
+  clip: {x0: number; y0: number; x1: number; y1: number};
   land: string;
+  fills: {d: string; fill: string}[];
+  admin: string;
   borders: string;
   lakes: string;
   rivers: string;
@@ -189,6 +193,27 @@ export type PlateGeom = {
 const plateCache = new Map<string, PlateGeom>();
 
 export type PlateBuildOpts = {zMin: number; zMax: number};
+
+const ADMIN1 = admin1Raw as Position[][];
+const colourCache = new Map<Res, number[]>();
+/** Greedy neighbour colouring of the atlas countries (most-connected first), so no two neighbours share a fill. */
+const countryColours = (res: Res): number[] => {
+  let c = colourCache.get(res);
+  if (c) return c;
+  const t = topo(res);
+  const geoms = (t.objects.countries as any).geometries as unknown[];
+  const nb = neighbors(geoms as any) as number[][];
+  const order = geoms.map((_, i) => i).sort((a, b) => nb[b].length - nb[a].length || a - b);
+  c = new Array(geoms.length).fill(-1);
+  for (const i of order) {
+    const used = new Set(nb[i].map((j) => c![j]));
+    let k = 0;
+    while (used.has(k) && k < MAP_FILLS.length - 1) k++;
+    c[i] = k;
+  }
+  colourCache.set(res, c);
+  return c;
+};
 
 export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom => {
   const zMin = Math.min(1, Math.max(0.4, opts.zMin || 1));
@@ -222,6 +247,13 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
 
   const land = d(landFeature(res));
   const borders = d(mesh(t, t.objects.countries, (a: unknown, b: unknown) => a !== b));
+  const colours = countryColours(res);
+  const feats = countryFeatures(res);
+  const fills = MAP_FILLS.map((fill, k) => ({
+    fill,
+    d: d({type: 'FeatureCollection', features: feats.filter((_, i) => colours[i] === k)}),
+  })).filter((f) => f.d !== '');
+  const admin = reach >= 4 ? d({type: 'MultiLineString', coordinates: ADMIN1}) : '';
 
   // Lakes: only those big enough to read on this plate.
   const lakePolys: PolygonCoords[] = [];
@@ -298,7 +330,10 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     centerPx: [centre[0], centre[1]],
     sphere: whole ? d({type: 'Sphere'}) : null,
     graticule: whole ? d(geoGraticule10()) : null,
+    clip,
     land,
+    fills,
+    admin,
     borders,
     lakes,
     rivers,

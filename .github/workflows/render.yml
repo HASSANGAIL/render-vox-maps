@@ -1,6 +1,7 @@
 name: render
 # Renders one video from videos/<id>/{video.json,timing.json,voice.wav} on a render/** branch.
-# No AI calls. The MP4 is kept as a 1-day artifact only; it is never committed.
+# No AI calls. Plates are painted, the video rendered, and frame-check sheets made.
+# The MP4 and sheets are kept as a 1-day artifact only; they are never committed.
 on:
   push:
     branches: ['render/**']
@@ -31,6 +32,11 @@ jobs:
       - name: Browser
         working-directory: remotion
         run: npx remotion browser ensure
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python libraries for the painted plates
+        run: python -m pip install --quiet numpy pillow scipy
       - name: Pick video
         id: pick
         env:
@@ -40,6 +46,14 @@ jobs:
           [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad id"; exit 1; }
           test -f "videos/$ID/video.json" && test -f "videos/$ID/timing.json" && test -f "videos/$ID/voice.wav"
           echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Paint plates (engraved paper-map look)
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          start=$(date +%s)
+          (cd remotion && node scripts/export-plates.mjs "$ID")
+          python -I tools/vox/plates.py "$ID"
+          echo "plates_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Render
         working-directory: remotion
         env:
@@ -48,9 +62,15 @@ jobs:
           start=$(date +%s)
           node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
           echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Frame check sheets
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.pick.outputs.id }}
-          path: out/*.mp4
+          path: |
+            out/*.mp4
+            out/check/*.png
           retention-days: 1
           if-no-files-found: error

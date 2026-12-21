@@ -6,17 +6,18 @@ import {EndCard, WHIP_FRAMES} from './EndCard.tsx';
 import {useVoxFonts} from './fonts.ts';
 import {MapSceneView} from './MapScene.tsx';
 import {buildModel} from './model.ts';
-import {COLORS, resolveSfx} from './theme.ts';
+import {PAPER, resolveSfx} from './theme.ts';
 import {totalFrames} from './timeline.ts';
 import type {VoxShortProps} from './types.ts';
 
-export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile}) => {
+export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, plateImages}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const fontsReady = useVoxFonts();
   const model = useMemo(() => buildModel(video, timing, fps), [video, timing, fps]);
-  if (!fontsReady) return <AbsoluteFill style={{backgroundColor: COLORS.sea}} />;
+  const narration = useMemo(() => (video?.lines ?? []).map((l) => (typeof l?.text === 'string' ? l.text : '')).join(' '), [video]);
+  if (!fontsReady) return <AbsoluteFill style={{backgroundColor: PAPER.paper}} />;
   return (
-    <AbsoluteFill style={{backgroundColor: COLORS.sea}}>
+    <AbsoluteFill style={{backgroundColor: PAPER.paper}}>
       {model.plans.map((plan, i) => {
         const next = model.plans[i + 1];
         // hard cuts everywhere; the one whip is the end card sliding over the last map frame
@@ -25,14 +26,14 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile}) =>
         return (
           <Sequence key={plan.span.index} name={`${plan.span.index + 1} ${plan.kind}`} from={plan.span.from} durationInFrames={duration}>
             {plan.kind === 'map' ? (
-              <MapSceneView plan={plan} geom={model.getGeom(plan.plate)} />
+              <MapSceneView plan={plan} geom={model.getGeom(plan.plate)} image={plateImages?.[plan.plate] ?? null} narration={narration} />
             ) : (
               <EndCard text={plan.scene.onscreen} />
             )}
           </Sequence>
         );
       })}
-      <Captions pages={model.pages} />
+      {video?.captions === true ? <Captions pages={model.pages} /> : null}
       {voiceFile ? <Html5Audio name="Voice" src={staticFile(voiceFile)} volume={1} /> : null}
       {model.plans.map((plan) => {
         const sfx = resolveSfx(plan.scene.sfx);

@@ -76,3 +76,16 @@ export const layoutLabels = (items: LabelIn[], zone: Rect, obstacles: Rect[] = [
 /** Width of a mono chip: JetBrains Mono advances 0.6 em per character. */
 export const monoChipWidth = (text: string, fontSize: number, padX: number, tracking = 0): number =>
   Math.ceil([...text].length * (fontSize * 0.6 + tracking) + padX * 2);
+
+/** "41°41′ N" for a latitude. */
+export const degTag = (lat: number): string => {
+  const a = Math.abs(lat);
+  let d = Math.floor(a);
+  let m = Math.round((a - d) * 60);
+  if (m === 60) {
+    d += 1;
+    m = 0;
+  }
+  return `${d}\u00b0${String(m).padStart(2, '0')}\u2032 ${lat >= 0 ? 'N' : 'S'}`;
+};
+

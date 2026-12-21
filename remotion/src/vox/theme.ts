@@ -1,4 +1,5 @@
-export const COLORS = {
+/** Classic Vox paper look (v1). Kept for reference; replaced 21 Dec 2026. */
+export const COLORS_PAPER = {
   land: '#e9e2cf',
   sea: '#cfd8d6',
   border: '#8a8170',
@@ -10,6 +11,27 @@ export const COLORS = {
   white: '#ffffff',
   space: '#f1ecdf',
 } as const;
+
+/** "Political atlas" (proposal v2, 21 Dec 2026): drawn like a real map. Each country gets its own
+ *  fill from MAP_FILLS (neighbours never share one), states and provinces get thin lines, water is a
+ *  rich blue with a lighter coastal halo. The story highlight stays Vox yellow with a navy edge. */
+export const COLORS = {
+  land: '#F3E9D2',
+  sea: '#2F80D8',
+  halo: '#7DB9F2',
+  border: '#22304F',
+  admin: '#22304F',
+  coast: '#174A86',
+  yellow: '#FFD60A',
+  red: '#E8344E',
+  grey: '#D6D3CC',
+  black: '#0A1B3F',
+  white: '#ffffff',
+  space: '#0D2A63',
+} as const;
+
+/** Country fills, assigned by neighbour colouring so two neighbours never match. */
+export const MAP_FILLS = ['#F5BE93', '#B3DCA9', '#F3B2C0', '#CABDEB', '#F6E0A4'] as const;
 
 export const W = 1080;
 export const H = 1920;
@@ -60,3 +82,23 @@ export const resolveSfx = (name: string | null | undefined): string | null => {
   const key = SFX_ALIASES[name] ?? name;
   return (SFX_FILES as readonly string[]).includes(key) ? key : null;
 };
+
+/** Engraved paper map (v3, approved 21 Dec 2026). Source of truth: docs/vox-template/STYLE-paper-map.md */
+export const PAPER = {
+  paper: '#E9E6DE',
+  ink: '#2E2A26',
+  inkDeep: '#1C1A17',
+  mustard: '#D6A02A',
+  hatch: '#78500A',
+  tag: '#ECB730',
+  card: '#F4F1E9',
+  shadow: 'rgba(30,25,15,0.42)',
+} as const;
+
+export const FONT_SERIF = 'VoxCaslon';
+export const FONT_MARKER = 'VoxMarker';
+export const FONT_TYPE = 'VoxTypewriter';
+
+/** FIG card: torn paper at the top left, Caslon title, yellow FIG tab, marker underline. */
+export const FIG = {x: 90, y: 230, w: 680, size: 74, line: 86} as const;
+export const COMPASS = {x: 880, y: 1480} as const;

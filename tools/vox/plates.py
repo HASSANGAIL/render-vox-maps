@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Paint each plate of a video in the approved engraved paper-map look (docs/vox-template/STYLE-paper-map.md).
+No AI calls. Reads remotion/public/videos/<id>/plates/<plate>.json (from remotion/scripts/export-plates.mjs) and
+writes <plate>.jpg next to it, covering the plate's clip box at S image pixels per plate pixel.
+  python3 tools/vox/plates.py <video-id>
+Needs numpy, pillow, scipy and the fonts in remotion/public/fonts."""
+import glob, json, math, os, re, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage as nd
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FONTS = f"{ROOT}/remotion/public/fonts"
+PAPER = np.array([233, 230, 222], np.float32); INK = np.array([46, 42, 38], np.float32)
+MUSTARD = np.array([214, 160, 42], np.float32); HATCH = np.array([120, 80, 10], np.float32)
+Image.MAX_IMAGE_PIXELS = None
+
+def rings(d):
+    out = []
+    for sub in re.split(r"(?=M)", d or ""):
+        nums = re.findall(r"-?\d+(?:\.\d+)?(?:e-?\d+)?", sub)
+        if len(nums) >= 4:
+            v = np.array(nums, np.float64).reshape(-1, 2); out.append((v, sub.rstrip().endswith("Z")))
+    return out
+
+def noise(h, w, scale, octaves, seed):
+    r = np.random.default_rng(seed); out = np.zeros((h, w), np.float32); amp = 1
+    for _ in range(octaves):
+        s = max(1, int(scale)); g = r.random((h // s + 2, w // s + 2)).astype(np.float32)
+        out += amp * np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((w + 2 * s, h + 2 * s), Image.BICUBIC), np.float32)[:h, :w] / 255
+        amp *= .5; scale /= 2
+    return (out - out.min()) / (out.max() - out.min() + 1e-6)
+
+def paint(path):
+    P = json.load(open(path)); c = P["clip"]
+    zmax = max(1.0, P["zMax"]); S = min(3.0, max(1.2, zmax * 1.05))
+    k = S / max(0.5, P["zRef"])            # image px per screen px at the plate's typical zoom
+    W = int((c["x1"] - c["x0"]) * S); H = int((c["y1"] - c["y0"]) * S)
+    tf = lambda v: [((x - c["x0"]) * S, (y - c["y0"]) * S) for x, y in v]
+    def fill(d):
+        im = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(im)
+        for v, _ in rings(d):
+            if len(v) > 2: dr.polygon(tf(v), fill=255)
+        return np.asarray(im, np.float32) / 255
+    def stroke(d, w, closed=True):
+        im = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(im)
+        for v, z in rings(d):
+            pts = tf(v)
+            if z and closed: pts = pts + [pts[0]]
+            if len(pts) > 1: dr.line(pts, fill=255, width=max(1, int(round(w))), joint="curve")
+        return np.asarray(im, np.float32) / 255
+    land = fill(P["land"]); lakes = fill(P["lakes"])
+    river = np.zeros((H, W), np.float32)
+    if P["water"]:
+        im = Image.new("L", (W, H), 0); dr = ImageDraw.Draw(im)
+        for wv in P["water"]:
+            for v, _ in rings(wv["d"]): dr.line(tf(v), fill=255, width=max(2, int(wv["width"] * S * (1.6 if wv["width"] > 8 else 1))), joint="curve")
+        river = np.asarray(im, np.float32) / 255
+    city = bool(P["seeds"]) and any(wv["width"] > 8 for wv in P["water"])                        # city scale: coarse coasts lie, so all land but the river
+    if land.mean() < 0.01 and river.sum() > 0: land = np.ones_like(land)
+    landm = np.clip(land - lakes - river, 0, 1)
+    focus = np.zeros((H, W), np.float32)
+    for d in P["focus"]: focus = np.maximum(focus, fill(d))
+    if (city or focus.sum() < 1) and P["seeds"]:
+        focus = np.zeros((H, W), np.float32)                                    # region too big for this plate: flood from pins inside it
+        lab, _ = nd.label(landm > 0.5)
+        for x, y in P["seeds"]:
+            xi, yi = int((x - c["x0"]) * S), int((y - c["y0"]) * S)
+            if 0 <= xi < W and 0 <= yi < H and lab[yi, xi]: focus = np.maximum(focus, (lab == lab[yi, xi]).astype(np.float32))
+    focus *= landm
+    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    img = np.broadcast_to(PAPER, (H, W, 3)).copy()
+    img *= (0.955 + 0.07 * noise(H, W, 30 * k, 4, 1))[..., None]
+    img *= (0.985 + 0.03 * noise(H, W, 3 * k, 1, 2))[..., None]
+    water = landm < 0.5
+    dw = nd.distance_transform_edt(water)
+    wgt = np.exp(-dw / (24 * k))
+    F = ys * (1 - wgt) + (dw * 1.15 + ys * 0.25) * wgt + 1.6 * k * np.sin(xs / (67 * k) + ys / (233 * k)) * (1 - wgt)
+    F = nd.gaussian_filter(F, 1.2 * k)
+    ph = np.abs(((F / (12 * k)) % 1) - 0.5) * 2
+    over = lambda img, col, m, a: img * (1 - np.clip(m * a, 0, 1)[..., None]) + col * np.clip(m * a, 0, 1)[..., None]
+    img = over(img, INK, np.clip((ph - 0.84) / 0.16, 0, 1) * water * (dw > 3 * k), 0.55)
+    rings_ = sum(np.exp(-((dw - r * k) ** 2) / (1.1 * k * k)) for r in (5, 10))
+    img = over(img, INK, np.clip(rings_, 0, 1) * water, 0.45)
+    mus = np.broadcast_to(MUSTARD, (H, W, 3)) * (0.93 + 0.1 * noise(H, W, 20 * k, 3, 5))[..., None]
+    img = img * (1 - focus[..., None]) + mus * focus[..., None]
+    hatch = ((np.sin((xs + ys) * 0.9 / k) > 0.86) | (np.sin((xs - ys) * 0.9 / k) > 0.86)).astype(np.float32)
+    img = over(img, HATCH, hatch * focus, 0.28)
+    # graticule, dashed
+    gl = Image.new("L", (W, H), 0); gd = ImageDraw.Draw(gl); dash = 9 * k
+    for ln in P["grat"]:
+        pts = tf(ln); acc = 0.0
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, y1 - y0); t = 0.0
+            while t < L:
+                seg = max(0.5, min(dash - (acc % dash), L - t)); on = int(acc // dash) % 2 == 0
+                if on: gd.line([(x0 + (x1 - x0) * t / L, y0 + (y1 - y0) * t / L), (x0 + (x1 - x0) * (t + seg) / L, y0 + (y1 - y0) * (t + seg) / L)], fill=255, width=max(1, int(2 * k)))
+                t += seg; acc += seg
+    img = over(img, INK, np.asarray(gl, np.float32) / 255, 0.32)
+    adm = stroke(P["admin"], 1.6 * k, closed=False)
+    img = over(img, INK, adm * focus * (np.sin(xs * 0.6 / k) * np.sin(ys * 0.6 / k) > 0.2), 0.8)
+    bor = stroke(P["borders"], 2 * k, closed=False)
+    img = over(img, INK, bor * (np.sin((xs + ys * 0.7) * 0.32 / k) > -0.1) * landm, 0.85)
+    dl = nd.distance_transform_edt(landm > 0.5)
+    img = over(img, INK, ((dl > 0) & (dl <= 2.6 * k)).astype(np.float32), 0.95)
+    out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); dr = ImageDraw.Draw(out)
+    for txt, q in P["labels"]:
+        if not q: continue
+        ital = txt.isupper() is False or "OCEAN" in txt or "SEA" in txt.upper()
+        f = ImageFont.truetype(f"{FONTS}/LibreCaslonText-Italic.woff", int(38 * k)); sp = 6 * k
+        x, y = (q[0] - c["x0"]) * S, (q[1] - c["y0"]) * S; tw = sum(dr.textlength(ch, font=f) + sp for ch in txt) - sp; cx = x - tw / 2
+        for ch in txt: dr.text((cx, y), ch, font=f, fill=tuple(int(v) for v in INK), anchor="lm"); cx += dr.textlength(ch, font=f) + sp
+    dst = path[:-5] + ".jpg"; out.save(dst, quality=88, optimize=True)
+    print(f"{os.path.basename(dst)} {W}x{H} S={S:.2f} k={k:.2f}")
+    return {"href": os.path.relpath(dst, f"{ROOT}/remotion/public"), "x": c["x0"], "y": c["y0"], "w": c["x1"] - c["x0"], "h": c["y1"] - c["y0"]}
+
+if __name__ == "__main__":
+    vid = sys.argv[1]
+    index = {}
+    for p in sorted(glob.glob(f"{ROOT}/remotion/public/videos/{vid}/plates/*.json")):
+        if p.endswith("index.json"): continue
+        index[os.path.basename(p)[:-5]] = paint(p)
+    json.dump(index, open(f"{ROOT}/remotion/public/videos/{vid}/plates/index.json", "w"), indent=1)

@@ -58,3 +58,36 @@ export const odometerCells = (value: number, decimals: number): OdoCell[] => {
   }
   return cells;
 };
+
+/** One ransom tile (see paper.tsx). */
+export type Tile = {ch: string; roll?: number; next?: string; hidden?: boolean};
+
+/**
+ * Number tiles for a counter value. The layout is the final number's: slots the
+ * running value has not reached yet stay empty, so nothing shifts while it counts.
+ * Digits roll like an odometer, so the count moves on every frame.
+ */
+export const counterTiles = (value: number, spec: CounterSpec): Tile[] => {
+  const to = isFin(spec.to) ? spec.to : 0;
+  const decimals = counterDecimals(to);
+  const fin = odometerCells(Math.max(Math.abs(to), Math.abs(isFin(spec.from) ? spec.from : 0)), decimals);
+  const cur = odometerCells(value, decimals);
+  const pad = fin.length - cur.length;
+  const tiles: Tile[] = [];
+  if (spec.approx) tiles.push({ch: '\u2248'});
+  fin.forEach((_, i) => {
+    const c = cur[i - pad];
+    if (!c) tiles.push({ch: '0', hidden: true});
+    else if (c.kind === 'digit') tiles.push({ch: String(c.digit), next: String((c.digit + 1) % 10), roll: c.roll});
+    else tiles.push({ch: c.char});
+  });
+  const unit = (spec.unit ?? '').trim();
+  if (unit) {
+    if (unit !== '%' && unit !== '\u00b0') tiles.push({ch: ' '});
+    for (const ch of unit.toUpperCase()) tiles.push({ch});
+  }
+  return tiles;
+};
+
+
+const isFin = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);

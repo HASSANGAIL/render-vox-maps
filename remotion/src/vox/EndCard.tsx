@@ -1,110 +1,62 @@
-import {fitText} from '@remotion/layout-utils';
+import {measureText} from '@remotion/layout-utils';
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Easing, interpolate} from 'remotion';
 import {useTempoFrame} from './tempo.ts';
-import {BASE_FPS} from './math.ts';
-import {balanceSplit, splitHeadline} from './headline.ts';
-import {COLORS, FONT_SANS, SAFE, W} from './theme.ts';
+import {sentenceCase} from './headline.ts';
+import {Compass, tornPath} from './paper.tsx';
+import {FONT_SERIF, PAPER, W} from './theme.ts';
 
 export const WHIP_FRAMES = 8;
 
-/** Our own mark: a black disc with a meridian, a parallel and one yellow pin. No real logos. */
-const Mark: React.FC = () => (
-  <svg width={220} height={220} viewBox="-110 -110 220 220">
-    <circle r={104} fill={COLORS.black} />
-    <ellipse rx={46} ry={104} fill="none" stroke={COLORS.yellow} strokeWidth={7} />
-    <path d="M -104 0 H 104" stroke={COLORS.yellow} strokeWidth={7} />
-    <path d="M -90 -52 Q 0 -28 90 -52" fill="none" stroke={COLORS.yellow} strokeWidth={7} />
-    <circle cx={34} cy={30} r={19} fill={COLORS.yellow} stroke={COLORS.black} strokeWidth={8} />
-  </svg>
-);
+const CARD_W = 800;
+const CARD_H = 230;
 
-/** Full yellow card that whips in over the last map frame. */
+/** Paper end card that whips in over the last map frame: compass rose, torn card, "Follow for more." */
 export const EndCard: React.FC<{text: unknown}> = ({text}) => {
   const frame = useTempoFrame();
-  const fps = BASE_FPS;
-  const lines = useMemo(() => {
-    let l = splitHeadline(typeof text === 'string' && text.trim() !== '' ? text : 'FOLLOW FOR MORE');
-    if (l.length === 1 && l[0].length > 9) l = balanceSplit(l[0]);
-    return l;
-  }, [text]);
-  const fontSize = useMemo(() => {
-    const inner = SAFE.x1 - SAFE.x0 - 40;
-    return Math.floor(
-      Math.min(190, ...lines.map((l) => fitText({text: l, withinWidth: inner, fontFamily: FONT_SANS, fontWeight: '900'}).fontSize)),
-    );
-  }, [lines]);
+  const title = useMemo(() => sentenceCase(typeof text === 'string' && text.trim() !== '' ? text : 'FOLLOW FOR MORE'), [text]);
+  const size = useMemo(() => {
+    const w = measureText({text: title, fontFamily: FONT_SERIF, fontSize: 100, fontWeight: '400'}).width;
+    return Math.min(100, Math.floor((100 * (CARD_W - 90)) / Math.max(1, w)));
+  }, [title]);
+  const textW = useMemo(() => measureText({text: title, fontFamily: FONT_SERIF, fontSize: size, fontWeight: '400'}).width, [title, size]);
   const whip = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.1, 0.9, 0.2, 1)} as const;
+  const clampI = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+  const draw = interpolate(frame, [12, 26], [0, 1], clampI);
+  const x0 = (W - CARD_W) / 2;
+  const y0 = 880;
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: COLORS.yellow,
-        translate: interpolate(frame, [0, WHIP_FRAMES], [`${W}px 0px`, '0px 0px'], whip),
-      }}
-    >
-      {/* streak that trails the whip */}
-      <div
-        style={{
-          position: 'absolute',
-          left: -260,
-          top: 0,
-          width: 260,
-          height: '100%',
-          background: `linear-gradient(90deg, rgba(250,238,0,0), ${COLORS.yellow})`,
-          opacity: interpolate(frame, [0, WHIP_FRAMES], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
-        }}
-      />
-      <AbsoluteFill
-        style={{
-          alignItems: 'center',
-          justifyContent: 'flex-start',
-          paddingTop: 500,
-          // the card never sits perfectly still (CARD_DRIFT)
-          translate: interpolate(frame, [0, 4 * fps], ['0px 14px', '0px -14px'], {extrapolateRight: 'clamp'}),
-        }}
-      >
-        <div
-          style={{
-            scale: interpolate(frame, [4, 14], [0.6, 1], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-              easing: Easing.bezier(0.2, 1.4, 0.4, 1),
-            }),
-            opacity: interpolate(frame, [4, 8], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
-          }}
-        >
-          <Mark />
+    <AbsoluteFill style={{backgroundColor: PAPER.paper, translate: interpolate(frame, [0, WHIP_FRAMES], [`${W}px 0px`, '0px 0px'], whip)}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 72% 66% at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,45,20,0.16) 100%)'}} />
+      <div style={{position: 'absolute', inset: 0, scale: String(interpolate(frame, [4, 14], [0.7, 1], {...clampI, easing: Easing.bezier(0.2, 1.4, 0.4, 1)})), opacity: interpolate(frame, [4, 8], [0, 1], clampI), rotate: `${interpolate(frame, [4, 40], [-30, 0], clampI)}deg`, transformOrigin: '540px 640px'}}>
+        <Compass x={540} y={640} r={2} />
+      </div>
+      <div style={{position: 'absolute', left: x0, top: y0, width: CARD_W, height: CARD_H, translate: interpolate(frame, [3, 12], ['0px 60px', '0px 0px'], whip), opacity: interpolate(frame, [3, 7], [0, 1], clampI)}}>
+        <svg width={CARD_W + 60} height={CARD_H + 60} style={{position: 'absolute', left: -20, top: -20, overflow: 'visible'}}>
+          <defs>
+            <filter id="endsh" x="-20%" y="-20%" width="140%" height="160%">
+              <feGaussianBlur stdDeviation={10} />
+            </filter>
+          </defs>
+          <path d={tornPath(CARD_W, CARD_H, 'end')} transform="translate(20 26)" fill="rgba(30,25,15,0.43)" filter="url(#endsh)" />
+          <path d={tornPath(CARD_W, CARD_H, 'end')} transform="translate(20 20)" fill={PAPER.card} />
+        </svg>
+        <div style={{position: 'absolute', left: 0, width: CARD_W, top: (CARD_H - size * 1.2) / 2, textAlign: 'center', fontFamily: FONT_SERIF, fontSize: size, lineHeight: 1.2, color: '#1C1A17', whiteSpace: 'nowrap'}}>
+          <span style={{position: 'relative', display: 'inline-block'}}>
+            <svg width={textW + 24} height={34} style={{position: 'absolute', left: -6, bottom: -16, overflow: 'visible'}}>
+              <clipPath id="endul">
+                <rect x={0} y={-10} width={(textW + 24) * draw} height={60} />
+              </clipPath>
+              <g clipPath="url(#endul)" stroke={PAPER.tag} strokeOpacity={0.65} strokeWidth={4} strokeLinecap="round">
+                {[0, 1, 2, 3, 4, 5, 6].map((k) => (
+                  <line key={k} x1={4} y1={10 + k * 2.5 + Math.sin(k) * 2} x2={textW + 16} y2={8 + k * 2.5} />
+                ))}
+              </g>
+            </svg>
+            <span style={{position: 'relative'}}>{title}</span>
+          </span>
         </div>
-        <div
-          style={{
-            marginTop: 70,
-            fontFamily: FONT_SANS,
-            fontWeight: 900,
-            fontSize,
-            lineHeight: 1.02,
-            color: COLORS.black,
-            textAlign: 'center',
-            whiteSpace: 'nowrap',
-            translate: interpolate(frame, [3, 12], ['120px 0px', '0px 0px'], whip),
-          }}
-        >
-          {lines.map((l, i) => (
-            <div key={i}>{l}</div>
-          ))}
-        </div>
-        <div
-          style={{
-            marginTop: 56,
-            width: interpolate(frame, [10, 22], [0, 420], {
-              extrapolateLeft: 'clamp',
-              extrapolateRight: 'clamp',
-              easing: Easing.bezier(0.2, 0.8, 0.2, 1),
-            }),
-            height: 16,
-            backgroundColor: COLORS.black,
-          }}
-        />
-      </AbsoluteFill>
+      </div>
     </AbsoluteFill>
   );
 };

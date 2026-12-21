@@ -65,6 +65,10 @@ export type PinView = {
   lat: number;
   hot: boolean;
   dot: boolean;
+  /** 'island': drawn as a land shape, not a dot. */
+  shape: 'island' | null;
+  /** Lon/lat as given (for the degree tag). */
+  at: [number, number];
   /** true = introduced by this scene (animates in); false = carried over from an earlier scene. */
   own: boolean;
   /** Position among this scene's own pins, for the stagger. */
@@ -123,6 +127,8 @@ export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomL
         lat: p.at[1],
         hot: p.hot === true,
         dot: p.dot !== false,
+        shape: p.shape === 'island' ? 'island' : null,
+        at: [p.at[0], p.at[1]],
         own: true,
         order: own.length,
       });

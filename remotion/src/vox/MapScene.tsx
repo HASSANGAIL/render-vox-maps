@@ -1,110 +1,56 @@
+import {measureText} from '@remotion/layout-utils';
 import React, {useMemo} from 'react';
-import {AbsoluteFill, interpolate, spring} from 'remotion';
+import {AbsoluteFill, Img, interpolate, spring, staticFile} from 'remotion';
 import type {Cam} from './camera.ts';
 import {cameraAt, toScreen} from './camera.ts';
+import {calloutArrow} from './arrow.ts';
 import {useTempoFrame, useTempoFrames} from './tempo.ts';
 import {Counter} from './Counter.tsx';
 import type {PlateGeom} from './geo/build.ts';
-import {Grain} from './Grain.tsx';
-import {Headline} from './Headline.tsx';
+import {figParts} from './headline.ts';
 import type {Offset, Rect} from './labels.ts';
-import {DOT_R, clampChip, layoutLabels, monoChipWidth} from './labels.ts';
+import {DOT_R, clampChip, degTag, layoutLabels, monoChipWidth} from './labels.ts';
 import {BASE_FPS, clamp01, easeInOut, lerp} from './math.ts';
+import {Compass, FigCard, Island, MarkerNote} from './paper.tsx';
 import type {MapPlan, PinView} from './plan.ts';
 import {Stamp, stampShake} from './Stamp.tsx';
-import {ANCHOR, COLORS, COUNTER_CY, FONT_MONO, H, LABEL_ZONE, SAFE, W} from './theme.ts';
+import {ANCHOR, COMPASS, COUNTER_CY, FIG, FONT_MONO, FONT_SERIF, FONT_TYPE, H, LABEL_ZONE, PAPER, SAFE, W} from './theme.ts';
+import type {PlateImage} from './types.ts';
 
-const CHIP_FS = 26;
-const CHIP_H = 44;
-const CHIP_PAD = 13;
-const TRACK = 0.6;
-const TAG_H = 38;
-
-const FILL: Record<string, string> = {yellow: COLORS.yellow, grey: COLORS.grey, red: COLORS.red};
-
-/* ---------- static plate layers (projected once, never re-rendered) ---------- */
-
-const PlateBase: React.FC<{geom: PlateGeom}> = React.memo(({geom}) => (
-  <>
-    {geom.sphere ? <path d={geom.sphere} fill={COLORS.sea} /> : null}
-    {geom.graticule ? (
-      <path
-        d={geom.graticule}
-        fill="none"
-        stroke="#ffffff"
-        strokeOpacity={0.45}
-        strokeWidth={1.2}
-        vectorEffect="non-scaling-stroke"
-      />
-    ) : null}
-    <path d={geom.land} fill={COLORS.land} />
-  </>
-));
-
-const PlateTop: React.FC<{geom: PlateGeom}> = React.memo(({geom}) => (
-  <>
-    <path
-      d={geom.land}
-      fill="none"
-      stroke={COLORS.coast}
-      strokeWidth={1.6}
-      strokeLinejoin="round"
-      vectorEffect="non-scaling-stroke"
-    />
-    {geom.rivers ? (
-      <path
-        d={geom.rivers}
-        fill="none"
-        stroke={COLORS.sea}
-        strokeWidth={3}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    ) : null}
-    {geom.water.map((w, i) => (
-      <path
-        key={i}
-        d={w.d}
-        fill="none"
-        stroke={COLORS.sea}
-        strokeWidth={w.width}
-        strokeLinejoin="round"
-        strokeLinecap="round"
-      />
-    ))}
-    {geom.lakes ? (
-      <path
-        d={geom.lakes}
-        fill={COLORS.sea}
-        stroke={COLORS.coast}
-        strokeWidth={1.2}
-        strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    ) : null}
-    <path
-      d={geom.borders}
-      fill="none"
-      stroke={COLORS.border}
-      strokeWidth={2.4}
-      strokeLinejoin="round"
-      vectorEffect="non-scaling-stroke"
-    />
-    {geom.sphere ? (
-      <path d={geom.sphere} fill="none" stroke={COLORS.border} strokeWidth={2} vectorEffect="non-scaling-stroke" />
-    ) : null}
-  </>
-));
+const TAG_FS = 22;
+const INK = PAPER.ink;
 
 /* ---------- label layout (once per scene, at the start and end camera) ---------- */
 
-type ChipBox = {w: number; h: number; text: string; tag: string | null};
+type ChipKind = 'tag' | 'type' | 'label';
+type ChipBox = {w: number; h: number; text: string; tag: string | null; kind: ChipKind};
+
+/** How a pin is labelled: a yellow mono tag (plain pins, the key island), typewriter caps next to an
+ *  X (key places), or engraved Caslon caps with no box (named areas without a dot, small islands). */
+const chipKind = (p: PinView): ChipKind => (p.shape === 'island' ? (p.hot ? 'tag' : 'label') : !p.dot ? 'label' : p.hot ? 'type' : 'tag');
 
 const chipFor = (pin: PinView, tag: string | null): ChipBox => {
-  const text = pin.name.toUpperCase();
-  const w = Math.max(monoChipWidth(text, CHIP_FS, CHIP_PAD, TRACK), tag ? monoChipWidth(tag, 22, 10, 0.4) : 0);
-  return {w, h: CHIP_H + (tag ? TAG_H : 0), text, tag};
+  const kind = chipKind(pin);
+  const base = pin.name.toUpperCase();
+  const text = kind === 'tag' && pin.shape === 'island' && base ? base + '  ' + degTag(pin.lat) : base;
+  if (text === '') return {w: 0, h: 0, text, tag, kind};
+  let w: number;
+  let h: number;
+  if (kind === 'tag') {
+    w = monoChipWidth(text, TAG_FS, 8, 0.3);
+    h = 34;
+  } else if (kind === 'type') {
+    w = Math.ceil(measureText({text, fontFamily: FONT_TYPE, fontSize: 32, fontWeight: '400'}).width) + 16;
+    h = 42;
+  } else {
+    w = Math.ceil(measureText({text, fontFamily: FONT_SERIF, fontSize: 28, fontWeight: '400', letterSpacing: '6px'}).width) + 12;
+    h = 36;
+  }
+  if (tag) {
+    w = Math.max(w, monoChipWidth(tag, TAG_FS, 8, 0.3));
+    h += 36;
+  }
+  return {w, h, text, tag, kind};
 };
 
 const useLabelLayout = (plan: MapPlan, tagFor: number, tag: string | null, latLabelRect: Rect | null) =>
@@ -112,7 +58,9 @@ const useLabelLayout = (plan: MapPlan, tagFor: number, tag: string | null, latLa
     const dur = plan.span.duration;
     const chips = plan.pins.map((p, i) => chipFor(p, i === tagFor ? tag : null));
     const obstacles: Rect[] = [];
-    if (plan.scene.counter) obstacles.push({x0: 120, y0: COUNTER_CY - 100, x1: 960, y1: COUNTER_CY + 100});
+    if (plan.scene.counter) obstacles.push({x0: 120, y0: COUNTER_CY - 90, x1: 960, y1: COUNTER_CY + 90});
+    obstacles.push({x0: COMPASS.x - 70, y0: COMPASS.y - 70, x1: COMPASS.x + 70, y1: COMPASS.y + 70});
+    obstacles.push({x0: FIG.x, y0: FIG.y, x1: FIG.x + FIG.w, y1: FIG.y + 200});
     if (latLabelRect) obstacles.push(latLabelRect);
     const at = (frame: number): Offset[] => {
       const cam = cameraAt(plan.cam, frame, dur);
@@ -124,7 +72,7 @@ const useLabelLayout = (plan: MapPlan, tagFor: number, tag: string | null, latLa
       return layoutLabels(
         plan.pins.map((p, i) => {
           const [x, y] = toScreen(cam, p.px);
-          return {x, y, w: chips[i].w, h: chips[i].h, dot: p.dot};
+          return {x, y, w: chips[i].w, h: chips[i].h, dot: p.dot || p.shape === 'island'};
         }),
         LABEL_ZONE,
         obs,
@@ -190,7 +138,32 @@ const arrowHead = (tip: [number, number], angle: number, size: number): string =
 
 /* ---------- the scene ---------- */
 
-export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, geom}) => {
+const Tag: React.FC<{text: string; style?: React.CSSProperties}> = ({text, style}) => (
+  <div
+    style={{
+      display: 'inline-block',
+      background: PAPER.tag,
+      color: INK,
+      fontFamily: FONT_MONO,
+      fontWeight: 700,
+      fontSize: TAG_FS,
+      letterSpacing: 0.3,
+      lineHeight: '34px',
+      padding: '0 8px',
+      whiteSpace: 'nowrap',
+      ...style,
+    }}
+  >
+    {text}
+  </div>
+);
+
+export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom; image?: PlateImage | null; narration?: string}> = ({
+  plan,
+  geom,
+  image,
+  narration = '',
+}) => {
   const frame = useTempoFrame();
   const fps = BASE_FPS;
   const dur = useTempoFrames(plan.span.duration);
@@ -198,6 +171,7 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
   const cam: Cam = cameraAt(plan.cam, frame, dur);
   const tz = easeInOut(frame / Math.max(1, dur - 1));
   const [shx, shy] = scene.stamp ? stampShake(frame, dur) : [0, 0];
+  const fig = useMemo(() => figParts(scene.onscreen, narration), [scene.onscreen, narration]);
 
   // secondary tag: at the end of the latitude line if there is one, else under the first pin's name
   const tagText = typeof scene.label === 'string' && scene.label.trim() !== '' ? scene.label.trim() : null;
@@ -207,7 +181,7 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
   // latitude line in screen space
   const lat = plan.latline;
   const latPts = lat ? lat.pts.map((p) => toScreen(cam, p)) : [];
-  const latW = tagText ? monoChipWidth(tagText, CHIP_FS, CHIP_PAD, TRACK) : 0;
+  const latW = tagText ? monoChipWidth(tagText, TAG_FS, 8, 0.3) : 0;
   const latLabelX = SAFE.x1 - latW / 2;
   let latLabelY: number | null = null;
   if (lat && tagText && latPts.length) {
@@ -234,7 +208,7 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
         y = p[1];
       }
     }
-    return {x0: latLabelX - latW / 2, y0: y - CHIP_H / 2, x1: latLabelX + latW / 2, y1: y + CHIP_H / 2};
+    return {x0: latLabelX - latW / 2, y0: y - 17, x1: latLabelX + latW / 2, y1: y + 17};
   }, [lat, tagText, plan.cam, dur, latLabelX, latW]);
   const latDraw = lat ? (lat.fresh ? clamp01((frame - 5) / Math.max(1, Math.min(22, dur - 6))) : 1) : 0;
 
@@ -245,7 +219,9 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
   const stagger = ownCount > 1 ? Math.min(5, Math.max(1, Math.floor((dur * 0.35) / ownCount))) : 0;
   const pins = plan.pins.map((p, i) => {
     const [x, y] = toScreen(cam, p.px);
-    const delay = Math.min(3 + p.order * stagger, Math.max(0, dur - 3));
+    let delay = Math.min(3 + p.order * stagger, Math.max(0, dur - 3));
+    // the key island lands once the camera has pushed in most of the way
+    if (p.own && p.hot && p.shape === 'island') delay = Math.max(delay, Math.min(Math.round(dur * 0.35), Math.max(0, dur - 12)));
     const pop = p.own
       ? spring({frame: frame - delay, fps, config: {damping: 11, stiffness: 190, mass: 0.7}, durationInFrames: 14})
       : 1;
@@ -253,72 +229,81 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
     const off = {dx: lerp(start[i].dx, end[i].dx, tz), dy: lerp(start[i].dy, end[i].dy, tz)};
     const [cx, cy] = clampChip(x + off.dx, y + off.dy, chips[i].w, chips[i].h, LABEL_ZONE);
     const vis = onScreen(x, y) * shown;
-    return {p, x, y, pop, vis, cx, cy, chip: chips[i], delay};
+    const labelIn = p.shape === 'island' && p.hot && p.own ? clamp01((frame - delay - 6) / 4) : 1;
+    return {p, x, y, pop, vis, cx, cy, chip: chips[i], delay, labelIn};
   });
 
-  // route
+  // route: dashed ink line with an ink head
   let routeEl: React.ReactNode = null;
+  let routeTip: [number, number] | null = null;
+  let routeDone = -1;
   if (plan.route) {
     const r0 = Math.min(3 + ownCount * stagger + 6, Math.max(0, dur - 4));
     const r1 = Math.max(r0 + 2, Math.min(r0 + 40, Math.round(dur * 0.75)));
+    routeDone = r1;
     const prog = easeInOut(interpolate(frame, [r0, r1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
     let pts = plan.route.map((p) => toScreen(cam, p));
-    let endGap = DOT_R + 8;
-    if (pts.length === 1) {
-      pts = [
-        [pts[0][0], pts[0][1] - 205],
-        [pts[0][0], pts[0][1]],
-      ];
-      endGap = DOT_R + 12;
+    let endGap = 14;
+    const callout = pts.length === 1;
+    if (callout) {
+      pts = calloutArrow(pts[0]);
+      endGap = 22;
     }
-    const trimmed = shorten(pts, pts.length === 2 && plan.route.length === 1 ? 0 : DOT_R + 4, endGap + 20);
+    const trimmed = shorten(pts, pts.length === 2 && plan.route.length === 1 ? 0 : 14, endGap + 14);
+    if (trimmed.length >= 2) routeTip = trimmed[trimmed.length - 1];
     if (prog > 0.01 && trimmed.length >= 2) {
       const part = partialLine(trimmed, prog);
       const tip = part.pts[part.pts.length - 1];
-      const headTip: [number, number] = [tip[0] + Math.cos(part.angle) * 20, tip[1] + Math.sin(part.angle) * 20];
+      const headTip: [number, number] = [tip[0] + Math.cos(part.angle) * 14, tip[1] + Math.sin(part.angle) * 14];
       routeEl = (
         <g>
-          <polyline points={poly(part.pts)} fill="none" stroke={COLORS.white} strokeWidth={14} strokeLinejoin="round" strokeLinecap="round" opacity={0.9} />
-          <polygon points={arrowHead(headTip, part.angle, 40)} fill={COLORS.white} stroke={COLORS.white} strokeWidth={7} strokeLinejoin="round" opacity={0.9} />
-          <polyline points={poly(part.pts)} fill="none" stroke={COLORS.black} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
-          <polygon points={arrowHead(headTip, part.angle, 40)} fill={COLORS.black} />
+          <polyline points={poly(part.pts)} fill="none" stroke={INK} strokeWidth={6} strokeDasharray="13 10" strokeLinejoin="round" />
+          <polygon points={arrowHead(headTip, part.angle, 30)} fill={INK} stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         </g>
       );
     }
   }
 
+  // the handwritten note (text after "·") sits by the route tip, else by the first pin
+  let note: React.ReactNode = null;
+  if (fig.note) {
+    const anchor = routeTip ?? (pins[0] ? ([pins[0].x, pins[0].y] as [number, number]) : null);
+    if (anchor) {
+      const from = routeDone >= 0 ? routeDone + 2 : 8;
+      note = <MarkerNote text={fig.note} x={anchor[0] + 30} y={Math.min(SAFE.y1 - 60, anchor[1] + 50)} draw={(frame - from) / 10} />;
+    }
+  }
+
   const clipId = 'lat-' + plan.span.index;
+  const islandSize = (hot: boolean) => (hot ? Math.max(44, 44 * Math.sqrt(cam.z)) : Math.max(28, 26 * Math.sqrt(cam.z)));
   return (
-    <AbsoluteFill style={{backgroundColor: geom.sphere ? COLORS.space : COLORS.sea}}>
+    <AbsoluteFill style={{backgroundColor: PAPER.paper}}>
       <AbsoluteFill style={{translate: `${shx * 0.6}px ${shy * 0.6}px`}}>
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
-          <g
-            transform={`translate(${(ANCHOR.x - cam.z * cam.fx).toFixed(2)} ${(ANCHOR.y - cam.z * cam.fy).toFixed(2)}) scale(${cam.z.toFixed(5)})`}
-          >
-            <PlateBase geom={geom} />
-            {plan.regions.map((r) => {
-              const d = geom.regionPath(r.id);
-              if (!d) return null;
-              return (
-                <path
-                  key={r.id}
-                  d={d}
-                  fill={FILL[r.fill] ?? COLORS.yellow}
-                  opacity={
-                    r.fresh
-                      ? interpolate(frame, [0, Math.min(6, Math.max(1, dur - 1))], [0, 1], {
-                          extrapolateLeft: 'clamp',
-                          extrapolateRight: 'clamp',
-                        })
-                      : 1
-                  }
-                />
-              );
-            })}
-            <PlateTop geom={geom} />
-          </g>
-        </svg>
-        <Grain />
+        <AbsoluteFill style={{overflow: 'hidden'}}>
+          {image ? (
+            <Img
+              src={staticFile(image.href)}
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: image.w,
+                height: image.h,
+                transformOrigin: '0 0',
+                transform: `translate(${(ANCHOR.x - cam.z * cam.fx + cam.z * image.x).toFixed(2)}px, ${(ANCHOR.y - cam.z * cam.fy + cam.z * image.y).toFixed(2)}px) scale(${cam.z.toFixed(5)})`,
+              }}
+            />
+          ) : (
+            <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
+              <g transform={`translate(${(ANCHOR.x - cam.z * cam.fx).toFixed(2)} ${(ANCHOR.y - cam.z * cam.fy).toFixed(2)}) scale(${cam.z.toFixed(5)})`}>
+                <path d={geom.land} fill={PAPER.card} stroke={INK} strokeWidth={2} vectorEffect="non-scaling-stroke" />
+              </g>
+            </svg>
+          )}
+          {/* the paper darkens a little towards the edges, as in the approved stills */}
+          <AbsoluteFill style={{background: 'radial-gradient(ellipse 72% 66% at 50% 50%, rgba(0,0,0,0) 55%, rgba(60,45,20,0.16) 100%)'}} />
+        </AbsoluteFill>
+        <Compass x={COMPASS.x} y={COMPASS.y} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
           {lat && latPts.length >= 2 ? (
             <g>
@@ -326,37 +311,64 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
                 <rect x={0} y={0} width={W * latDraw} height={H} />
               </clipPath>
               <g clipPath={`url(#${clipId})`}>
-                <polyline points={poly(latPts)} fill="none" stroke={COLORS.black} strokeWidth={10} opacity={0.85} />
-                <polyline points={poly(latPts)} fill="none" stroke={COLORS.yellow} strokeWidth={6} />
+                <polyline points={poly(latPts)} fill="none" stroke={INK} strokeWidth={3.5} strokeDasharray="18 11" opacity={0.9} />
               </g>
             </g>
           ) : null}
           {routeEl}
-          {pins.map(({p, x, y, cx, cy, vis, chip}) =>
-            vis > 0 && chip.text !== '' && p.dot && Math.hypot(cx - x, cy - y) > chip.h / 2 + DOT_R + 12 ? (
-              <line key={'l' + p.key} x1={x} y1={y} x2={cx} y2={cy} stroke={COLORS.black} strokeWidth={2.5} opacity={vis} />
+          {pins.map(({p, x, y, cx, cy, vis, chip, labelIn}) =>
+            vis > 0 && chip.text !== '' && (p.dot || p.shape) && Math.hypot(cx - x, cy - y) > chip.h / 2 + 34 ? (
+              <line key={'l' + p.key} x1={x} y1={y} x2={cx} y2={cy} stroke={INK} strokeWidth={2} opacity={vis * labelIn * 0.8} />
             ) : null,
           )}
           {pins.map(({p, x, y, pop, vis, delay}) => {
-            if (!p.dot || vis <= 0) return null;
-            const ping = p.hot && p.own ? clamp01((frame - delay - 4) / 16) : 0;
-            const drop = (1 - Math.min(1, pop)) * -46;
-            return (
-              <g key={'d' + p.key} opacity={vis} transform={`translate(${x.toFixed(2)} ${(y + drop).toFixed(2)})`}>
-                {ping > 0 && ping < 1 ? (
-                  <circle r={DOT_R + ping * 46} fill="none" stroke={COLORS.black} strokeWidth={3} opacity={1 - ping} />
-                ) : null}
-                <g transform={`scale(${Math.max(0.01, pop).toFixed(4)})`}>
-                  <circle r={DOT_R} fill={COLORS.black} />
-                  <circle r={DOT_R - 2} fill={COLORS.white} />
-                  <circle r={DOT_R - 7} fill={p.hot ? COLORS.yellow : COLORS.black} stroke={COLORS.black} strokeWidth={p.hot ? 2.5 : 0} />
+            if (vis <= 0) return null;
+            if (p.shape === 'island') {
+              const ping = p.hot && p.own ? clamp01((frame - delay - 3) / 18) : 0;
+              return (
+                <g key={'d' + p.key} opacity={vis}>
+                  {ping > 0 && ping < 1 ? (
+                    <circle cx={x} cy={y} r={islandSize(true) * 0.6 + ping * 70} fill="none" stroke={INK} strokeWidth={3} opacity={1 - ping} />
+                  ) : null}
+                  <Island x={x} y={y} size={islandSize(p.hot)} hot={p.hot} seed={p.name} pop={pop} id={String(plan.span.index) + p.order + (p.hot ? 'h' : 'n')} />
                 </g>
+              );
+            }
+            if (!p.dot) return null;
+            const drop = (1 - Math.min(1, pop)) * -30;
+            if (p.hot) {
+              const ping = p.own ? clamp01((frame - delay - 4) / 16) : 0;
+              const s = 13;
+              return (
+                <g key={'d' + p.key} opacity={vis} transform={`translate(${x.toFixed(2)} ${(y + drop).toFixed(2)})`}>
+                  {ping > 0 && ping < 1 ? <circle r={18 + ping * 46} fill="none" stroke={INK} strokeWidth={3} opacity={1 - ping} /> : null}
+                  <g transform={`scale(${Math.max(0.01, pop).toFixed(4)})`} stroke={INK} strokeWidth={5} strokeLinecap="round">
+                    <line x1={-s} y1={-s} x2={s} y2={s} />
+                    <line x1={-s} y1={s} x2={s} y2={-s} />
+                  </g>
+                </g>
+              );
+            }
+            return (
+              <g key={'d' + p.key} opacity={vis} transform={`translate(${x.toFixed(2)} ${(y + drop).toFixed(2)}) scale(${Math.max(0.01, pop).toFixed(4)})`}>
+                <circle r={7} fill={INK} />
               </g>
             );
           })}
         </svg>
-        {pins.map(({p, cx, cy, vis, pop, chip}) =>
-          vis > 0 && (chip.text !== '' || chip.tag) ? (
+        {pins.map(({p, cx, cy, vis, pop, chip, labelIn}) => {
+          if (vis <= 0 || (chip.text === '' && !chip.tag)) return null;
+          const a = vis * labelIn;
+          if (a <= 0) return null;
+          const body =
+            chip.text === '' ? null : chip.kind === 'tag' ? (
+              <Tag text={chip.text} />
+            ) : chip.kind === 'type' ? (
+              <div style={{display: 'inline-block', fontFamily: FONT_TYPE, fontSize: 32, color: INK, lineHeight: '42px', padding: '0 8px', background: 'rgba(233,230,222,0.82)'}}>{chip.text}</div>
+            ) : (
+              <div style={{fontFamily: FONT_SERIF, fontSize: 28, letterSpacing: 6, color: INK, lineHeight: '36px', textShadow: `0 0 6px ${PAPER.paper}, 0 0 3px ${PAPER.paper}`}}>{chip.text}</div>
+            );
+          return (
             <div
               key={'c' + p.key}
               style={{
@@ -364,75 +376,27 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, 
                 left: cx - chip.w / 2,
                 top: cy - chip.h / 2,
                 width: chip.w,
-                opacity: vis,
-                scale: String(0.7 + 0.3 * Math.min(1.08, pop)),
-                fontFamily: FONT_MONO,
-                fontWeight: 700,
+                opacity: a,
+                scale: String(0.85 + 0.15 * Math.min(1.05, pop)),
                 textAlign: 'center',
                 whiteSpace: 'nowrap',
               }}
             >
-              {chip.text !== '' ? (
-                <div
-                  style={{
-                    height: CHIP_H,
-                    lineHeight: `${CHIP_H - 6}px`,
-                    boxSizing: 'border-box',
-                    border: `3px solid ${COLORS.black}`,
-                    backgroundColor: p.hot ? COLORS.yellow : COLORS.white,
-                    color: COLORS.black,
-                    fontSize: CHIP_FS,
-                    letterSpacing: TRACK,
-                  }}
-                >
-                  {chip.text}
-                </div>
-              ) : null}
-              {chip.tag ? (
-                <div
-                  style={{
-                    height: TAG_H,
-                    lineHeight: `${TAG_H}px`,
-                    backgroundColor: COLORS.black,
-                    color: COLORS.yellow,
-                    fontSize: 22,
-                    letterSpacing: 0.4,
-                  }}
-                >
-                  {chip.tag}
-                </div>
-              ) : null}
+              {body}
+              {chip.tag ? <Tag text={chip.tag} style={{display: 'block', background: INK, color: PAPER.tag}} /> : null}
             </div>
-          ) : null,
-        )}
+          );
+        })}
         {lat && tagText && latLabelY !== null && latDraw > 0.9 ? (
-          <div
-            style={{
-              position: 'absolute',
-              left: latLabelX - latW / 2,
-              top: latLabelY - CHIP_H / 2,
-              width: latW,
-              height: CHIP_H,
-              lineHeight: `${CHIP_H - 6}px`,
-              boxSizing: 'border-box',
-              border: `3px solid ${COLORS.black}`,
-              backgroundColor: COLORS.yellow,
-              color: COLORS.black,
-              fontFamily: FONT_MONO,
-              fontWeight: 700,
-              fontSize: CHIP_FS,
-              letterSpacing: TRACK,
-              textAlign: 'center',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tagText}
+          <div style={{position: 'absolute', left: latLabelX - latW / 2, top: latLabelY - 17, width: latW, textAlign: 'center'}}>
+            <Tag text={tagText} />
           </div>
         ) : null}
+        {note}
       </AbsoluteFill>
       {scene.counter && typeof scene.counter === 'object' ? <Counter spec={scene.counter} duration={dur} /> : null}
       {typeof scene.stamp === 'string' && scene.stamp.trim() !== '' ? <Stamp text={scene.stamp} duration={dur} /> : null}
-      <Headline text={scene.onscreen} />
+      <FigCard title={fig.title} fig={plan.span.index + 1} frame={frame} />
     </AbsoluteFill>
   );
 };

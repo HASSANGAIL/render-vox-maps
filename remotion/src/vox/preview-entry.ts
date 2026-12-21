@@ -1,0 +1,8 @@
+// Entry for scripts/preview-svg.mjs (bundled with esbuild, run in Node).
+export {cameraAt, toScreen} from './camera.ts';
+export {layoutLabels, monoChipWidth} from './labels.ts';
+export {buildModel} from './model.ts';
+export {ANCHOR, COLORS, LABEL_ZONE} from './theme.ts';
+export {calloutArrow} from './arrow.ts';
+export {COLORS_PAPER} from './theme.ts';
+export {regionPolygons} from './geo/build.ts';

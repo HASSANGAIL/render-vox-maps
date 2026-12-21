@@ -1,8 +1,8 @@
-import {fitText} from '@remotion/layout-utils';
-import React, {useMemo} from 'react';
-import {interpolate} from 'remotion';
+import React from 'react';
 import {useTempoFrame} from './tempo.ts';
-import {COLORS, FONT_SANS, H, W} from './theme.ts';
+import {BASE_FPS} from './math.ts';
+import {RansomTiles, tileAppear} from './paper.tsx';
+import {W} from './theme.ts';
 
 const SHAKE: [number, number][] = [
   [9, -6],
@@ -21,51 +21,18 @@ export const stampShake = (frame: number, duration: number): [number, number] =>
   return k >= 0 && k < SHAKE.length ? SHAKE[k] : [0, 0];
 };
 
-/** A word or symbol slammed on: 3 frames down to size, then a short shake. */
+/** A word or symbol slapped on as big ransom-note tiles, then a short shake. */
 export const Stamp: React.FC<{text: string; duration: number}> = ({text, duration}) => {
   const frame = useTempoFrame();
   const at = stampFrame(duration);
-  const word = text.trim();
-  const isWord = [...word].length > 1;
-  const fontSize = useMemo(() => {
-    const f = fitText({text: word, withinWidth: isWord ? 560 : 400, fontFamily: FONT_SANS, fontWeight: '900'}).fontSize;
-    return Math.min(isWord ? 190 : 430, f);
-  }, [word, isWord]);
+  const word = text.trim().toUpperCase();
   if (frame < at || word === '') return null;
+  const tiles = [...word].map((ch) => ({ch}));
+  const big = tiles.length === 1 ? 2.4 : tiles.length <= 4 ? 1.5 : 1.15;
   const [sx, sy] = stampShake(frame, duration);
   return (
-    <div
-      style={{
-        position: 'absolute',
-        left: 0,
-        top: 0,
-        width: W,
-        height: H,
-        display: 'flex',
-        justifyContent: 'center',
-        alignItems: 'flex-start',
-        translate: `${sx}px ${sy}px`,
-      }}
-    >
-      <div
-        style={{
-          marginTop: isWord ? 690 : 560,
-          rotate: '-6deg',
-          scale: interpolate(frame, [at, at + 3], [2.1, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
-          opacity: interpolate(frame, [at, at + 2], [0.4, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
-          fontFamily: FONT_SANS,
-          fontWeight: 900,
-          fontSize,
-          lineHeight: 1,
-          color: COLORS.black,
-          whiteSpace: 'nowrap',
-          ...(isWord
-            ? {backgroundColor: COLORS.yellow, border: `12px solid ${COLORS.black}`, padding: '18px 40px 22px'}
-            : {WebkitTextStroke: `22px ${COLORS.yellow}`, paintOrder: 'stroke fill'}),
-        }}
-      >
-        {word}
-      </div>
+    <div style={{position: 'absolute', inset: 0, translate: `${sx}px ${sy}px`}}>
+      <RansomTiles tiles={tiles} cx={W / 2} cy={820} seed={'stamp' + word} scale={big} appear={tileAppear(tiles.length, frame, at, BASE_FPS)} />
     </div>
   );
 };
