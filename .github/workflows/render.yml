@@ -46,6 +46,10 @@ jobs:
           [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad id"; exit 1; }
           test -f "videos/$ID/video.json" && test -f "videos/$ID/timing.json" && test -f "videos/$ID/voice.wav"
           echo "id=$ID" >> "$GITHUB_OUTPUT"
+          # optional videos/<id>/quality containing "4k": 2160x3840 at a fixed 40 Mb/s, plates painted at twice the size
+          if grep -qx '4k' "videos/$ID/quality" 2>/dev/null; then
+            { echo "PLATE_SCALE=2"; echo "RENDER_ARGS=--scale 2 --bitrate 40M"; } >> "$GITHUB_ENV"
+          fi
       - name: Paint plates (engraved paper-map look)
         env:
           ID: ${{ steps.pick.outputs.id }}
@@ -60,7 +64,8 @@ jobs:
           ID: ${{ steps.pick.outputs.id }}
         run: |
           start=$(date +%s)
-          node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
+          node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4" $RENDER_ARGS
+          ls -l "$GITHUB_WORKSPACE/out/$ID.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: ffmpeg
         run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
@@ -69,6 +74,7 @@ jobs:
           ID: ${{ steps.pick.outputs.id }}
         run: |
           mkdir -p out/review
+          echo "full file: $(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,bit_rate -of csv=p=0 "out/$ID.mp4")" | tee -a "$GITHUB_STEP_SUMMARY"
           ffmpeg -v error -y -i "out/$ID.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2200k -bufsize 4400k \
             -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/review/$ID-review.mp4"
           ls -l out/review | tee -a "$GITHUB_STEP_SUMMARY"

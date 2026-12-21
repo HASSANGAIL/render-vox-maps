@@ -33,7 +33,7 @@ def noise(h, w, scale, octaves, seed):
 
 def paint(path):
     P = json.load(open(path)); c = P["clip"]
-    zmax = max(1.0, P["zMax"]); S = min(3.0, max(1.2, zmax * 1.05))
+    zmax = max(1.0, P["zMax"]); S = min(3.0, max(1.2, zmax * 1.05)) * float(os.environ.get("PLATE_SCALE", "1"))  # 2 for 4K renders
     k = S / max(0.5, P["zRef"])            # image px per screen px at the plate's typical zoom
     W = int((c["x1"] - c["x0"]) * S); H = int((c["y1"] - c["y0"]) * S)
     tf = lambda v: [((x - c["x0"]) * S, (y - c["y0"]) * S) for x, y in v]
