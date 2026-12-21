@@ -1,14 +1,15 @@
 import React, {useMemo} from 'react';
-import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, interpolate, spring} from 'remotion';
 import type {Cam} from './camera.ts';
 import {cameraAt, toScreen} from './camera.ts';
+import {useTempoFrame, useTempoFrames} from './tempo.ts';
 import {Counter} from './Counter.tsx';
 import type {PlateGeom} from './geo/build.ts';
 import {Grain} from './Grain.tsx';
 import {Headline} from './Headline.tsx';
 import type {Offset, Rect} from './labels.ts';
 import {DOT_R, clampChip, layoutLabels, monoChipWidth} from './labels.ts';
-import {clamp01, easeInOut, lerp} from './math.ts';
+import {BASE_FPS, clamp01, easeInOut, lerp} from './math.ts';
 import type {MapPlan, PinView} from './plan.ts';
 import {Stamp, stampShake} from './Stamp.tsx';
 import {ANCHOR, COLORS, COUNTER_CY, FONT_MONO, H, LABEL_ZONE, SAFE, W} from './theme.ts';
@@ -190,9 +191,9 @@ const arrowHead = (tip: [number, number], angle: number, size: number): string =
 /* ---------- the scene ---------- */
 
 export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom}> = ({plan, geom}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const dur = plan.span.duration;
+  const frame = useTempoFrame();
+  const fps = BASE_FPS;
+  const dur = useTempoFrames(plan.span.duration);
   const scene = plan.scene;
   const cam: Cam = cameraAt(plan.cam, frame, dur);
   const tz = easeInOut(frame / Math.max(1, dur - 1));

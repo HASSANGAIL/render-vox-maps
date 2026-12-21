@@ -20,7 +20,7 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile}) =>
       {model.plans.map((plan, i) => {
         const next = model.plans[i + 1];
         // hard cuts everywhere; the one whip is the end card sliding over the last map frame
-        const extra = plan.kind === 'map' && next?.kind === 'end' ? Math.min(WHIP_FRAMES, next.span.duration) : 0;
+        const extra = plan.kind === 'map' && next?.kind === 'end' ? Math.min(Math.round((WHIP_FRAMES * fps) / 30), next.span.duration) : 0;
         const duration = Math.max(1, Math.min(plan.span.duration + extra, durationInFrames - plan.span.from));
         return (
           <Sequence key={plan.span.index} name={`${plan.span.index + 1} ${plan.kind}`} from={plan.span.from} durationInFrames={duration}>

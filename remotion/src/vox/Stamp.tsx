@@ -1,6 +1,7 @@
 import {fitText} from '@remotion/layout-utils';
 import React, {useMemo} from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {interpolate} from 'remotion';
+import {useTempoFrame} from './tempo.ts';
 import {COLORS, FONT_SANS, H, W} from './theme.ts';
 
 const SHAKE: [number, number][] = [
@@ -16,13 +17,13 @@ export const stampFrame = (duration: number): number => Math.max(1, Math.min(dur
 
 /** Offset of the shake that follows the stamp landing (also used to rattle the map). */
 export const stampShake = (frame: number, duration: number): [number, number] => {
-  const k = frame - (stampFrame(duration) + 3);
+  const k = Math.floor(frame - (stampFrame(duration) + 3));
   return k >= 0 && k < SHAKE.length ? SHAKE[k] : [0, 0];
 };
 
 /** A word or symbol slammed on: 3 frames down to size, then a short shake. */
 export const Stamp: React.FC<{text: string; duration: number}> = ({text, duration}) => {
-  const frame = useCurrentFrame();
+  const frame = useTempoFrame();
   const at = stampFrame(duration);
   const word = text.trim();
   const isWord = [...word].length > 1;

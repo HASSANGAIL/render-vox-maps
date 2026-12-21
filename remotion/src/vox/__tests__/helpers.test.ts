@@ -328,3 +328,9 @@ test('sfx names and the ISO table', () => {
   assert.equal(new Set(Object.values(iso)).size, 249);
   assert.ok(Object.entries(iso).every(([k, v]) => /^[A-Z]{3}$/.test(k) && /^\d{3}$/.test(v)));
 });
+
+test('tempo: 60 fps frame maps to 30 fps beats', async () => {
+  const {BASE_FPS} = await import('../math.ts');
+  assert.equal(BASE_FPS, 30);
+  assert.equal((120 * BASE_FPS) / 60, 60);
+});

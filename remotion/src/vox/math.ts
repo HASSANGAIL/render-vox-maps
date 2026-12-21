@@ -14,3 +14,8 @@ export const easeInOut = (t: number): number => {
 export const easeOut = (t: number): number => 1 - Math.pow(1 - clamp01(t), 3);
 
 export const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** Motion is authored in 30 fps "beats": every frame literal in the scenes means 1/30 s.
+ *  useTempoFrame() returns the current frame in those beats (fractional at 60 fps), so a
+ *  video renders at any fps with the same timing and smoother motion. */
+export const BASE_FPS = 30;

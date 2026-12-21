@@ -1,5 +1,6 @@
 import React from 'react';
-import {interpolate, useCurrentFrame} from 'remotion';
+import {interpolate} from 'remotion';
+import {useTempoFrame} from './tempo.ts';
 import {counterDecimals, odometerCells} from './format.ts';
 import {easeOut, isNum} from './math.ts';
 import {COLORS, COUNTER_CY, FONT_SANS, W} from './theme.ts';
@@ -22,7 +23,7 @@ const Digit: React.FC<{digit: number; roll: number}> = ({digit, roll}) => (
 
 /** Odometer number on a yellow box, rolling from → to over ~70 % of the scene. */
 export const Counter: React.FC<{spec: CounterSpec; duration: number}> = ({spec, duration}) => {
-  const frame = useCurrentFrame();
+  const frame = useTempoFrame();
   const to = isNum(spec.to) ? spec.to : 0;
   const from = isNum(spec.from) ? spec.from : 0;
   const decimals = counterDecimals(to);

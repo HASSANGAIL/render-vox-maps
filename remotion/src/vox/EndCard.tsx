@@ -1,6 +1,8 @@
 import {fitText} from '@remotion/layout-utils';
 import React, {useMemo} from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, interpolate} from 'remotion';
+import {useTempoFrame} from './tempo.ts';
+import {BASE_FPS} from './math.ts';
 import {balanceSplit, splitHeadline} from './headline.ts';
 import {COLORS, FONT_SANS, SAFE, W} from './theme.ts';
 
@@ -19,8 +21,8 @@ const Mark: React.FC = () => (
 
 /** Full yellow card that whips in over the last map frame. */
 export const EndCard: React.FC<{text: unknown}> = ({text}) => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const frame = useTempoFrame();
+  const fps = BASE_FPS;
   const lines = useMemo(() => {
     let l = splitHeadline(typeof text === 'string' && text.trim() !== '' ? text : 'FOLLOW FOR MORE');
     if (l.length === 1 && l[0].length > 9) l = balanceSplit(l[0]);

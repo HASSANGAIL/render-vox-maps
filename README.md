@@ -1,6 +1,6 @@
 # shorts-render
 
-A fixed Remotion template for vertical (1080×1920) Vox-style map explainer Shorts, plus a GitHub Actions workflow that renders one video per run.
+A fixed Remotion template for vertical (1080×1920, 60 fps) Vox-style map explainer Shorts, plus a GitHub Actions workflow that renders one video per run.
 
 Each video is data only: `videos/<id>/video.json` (scenes), `timing.json` (line and word times) and `voice.wav` (narration). Rendering makes no AI calls.
 
