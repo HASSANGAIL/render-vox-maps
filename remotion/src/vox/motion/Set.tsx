@@ -131,7 +131,7 @@ export const SetStage: React.FC<{f: number; len: number; shot: SetShot; cue: Cue
       const sq = e === 'drop' && k >= 8 && k < 18 ? 0.16 * Math.sin(((k - 8) / 10) * Math.PI) * (1 - (k - 8) / 10) : 0;
       return (
         <g key={i} opacity={o * eo}>
-          {e === 'drop' && k >= 7 && k < 20 ? <g fill="none" stroke={line} strokeWidth={6} strokeLinecap="round" opacity={1 - seg(k, 7, 20)}>{[-1, 1].map((d) => [0, 1, 2].map((j) => { const u = seg(k, 7, 20), R = 60 + (150 + j * 60) * out3(u); return <path key={d + ':' + j} d={`M${n1(x + d * R)} ${n1((it.base ?? y) - j * 26 * out3(u))}q${d * 20} -14 ${d * 40} 0`} />; }))}</g> : null}
+          {e === 'drop' && it.base !== undefined && k >= 7 && k < 20 ? <g fill="none" stroke={line} strokeWidth={6} strokeLinecap="round" opacity={1 - seg(k, 7, 20)}>{[-1, 1].map((d) => [0, 1, 2].map((j) => { const u = seg(k, 7, 20), R = 60 + (150 + j * 60) * out3(u); return <path key={d + ':' + j} d={`M${n1(x + d * R)} ${n1((it.base ?? y) - j * 26 * out3(u))}q${d * 20} -14 ${d * 40} 0`} />; }))}</g> : null}
           <g transform={`translate(${n1(x + dx + ex)} ${n1(y + dy + ey)}) rotate(${n1(rot + r)}) scale(${(s * sc * es * (1 + sq)).toFixed(4)} ${(s * sc * es * (1 - sq)).toFixed(4)})`}>{node}</g>
         </g>
       );
@@ -240,7 +240,7 @@ export const SetStage: React.FC<{f: number; len: number; shot: SetShot; cue: Cue
     if (it.do === 'tape') { // the years run under a fixed needle
       const m = it.marks, at = m.map((k, j) => cue(k.on, j * 22)); let v = it.from ?? m[0].at - 20;
       m.forEach((k, j) => { v = mix(v, k.at, smooth(seg(f, at[j] - 12, at[j] + 7))); }); v += 0.0022 * (it.span ?? 60) * Math.sin(t * 0.07);
-      const span = it.span ?? 60, per = 1080 / span, y = Y, step = span > 400 ? 100 : span > 150 ? 50 : span > 40 ? 10 : span > 14 ? 5 : 1, cur = at.reduce((k, a, j) => (f >= a - 3 ? j : k), -1);
+      const span = it.span ?? 60, per = 1080 / span, y = Y, step = span > 400 ? 100 : span > 150 ? 50 : span > 75 ? 20 : span > 40 ? 10 : span > 14 ? 5 : 1, cur = at.reduce((k, a, j) => (f >= a - 3 ? j : k), -1);
       const a0 = Math.floor((v - span) / step) * step;
       return (
         <g key={i} opacity={eo} transform={`translate(${n1((1 - out3(q / 12)) * (it.on === undefined ? 0 : 1100))} 0)`}>
@@ -271,8 +271,8 @@ export const SetStage: React.FC<{f: number; len: number; shot: SetShot; cue: Cue
     }
     if (it.do === 'clock') {
       const r = it.r ?? 300, a = it.move === undefined ? on : cue(it.move, 0), b = it.end === undefined ? a + (it.beats ?? 40) : cue(it.end, len), h = mix(it.from, it.hour, smooth(seg(f, a, b))), run = 0.004 * Math.sin(t * 0.5);
-      const sw = it.sweep === undefined ? 0 : smooth(seg(f, a, b)) * it.sweep, ea = sw * Math.PI * 2;
-      return wrap(X, Y + 4 * Math.sin(t * 0.08), <g><circle cx={12} cy={18} r={r} fill="#1F1C19" opacity={0.3} /><circle r={r} fill="#FBF9F3" stroke={PAPER.inkDeep} strokeWidth={16} />{sw > 0.002 ? <path d={`M0 0V${-r * 0.92}A${r * 0.92} ${r * 0.92} 0 ${sw > 0.5 ? 1 : 0} 1 ${n1(Math.sin(ea) * r * 0.92)} ${n1(-Math.cos(ea) * r * 0.92)}Z`} fill={PAPER.tag} /> : null}<g stroke={PAPER.inkDeep} strokeLinecap="round">{Array.from({length: 12}, (_, j) => <path key={j} transform={`rotate(${j * 30})`} d={`M0 ${-r * 0.9}V${-r * (j % 3 ? 0.82 : 0.74)}`} strokeWidth={j % 3 ? 8 : 15} />)}{it.sweep === undefined ? <path d={`M0 0V${-r * 0.5}`} transform={`rotate(${n1((h % 12) * 30)})`} strokeWidth={22} /> : null}<path d={`M0 ${r * 0.1}V${-r * 0.78}`} transform={`rotate(${n1((it.sweep === undefined ? (h % 1) * 360 : sw * 360) + run * 360)})`} strokeWidth={12} /></g><circle r={18} fill={PAPER.tag} stroke={PAPER.inkDeep} strokeWidth={7} /></g>);
+      const sw = it.sweep === undefined ? 0 : smooth(seg(f, a, b)) * it.sweep, lap = sw > 1.001 ? sw - 1 : sw, ea = lap * Math.PI * 2; // a second lap runs in ink over the first
+      return wrap(X, Y + 4 * Math.sin(t * 0.08), <g><circle cx={12} cy={18} r={r} fill="#1F1C19" opacity={0.3} /><circle r={r} fill="#FBF9F3" stroke={PAPER.inkDeep} strokeWidth={16} />{sw > 0.998 ? <circle r={r * 0.92} fill={PAPER.tag} /> : null}{lap > 0.002 && lap < 0.998 ? <path d={`M0 0V${-r * 0.92}A${r * 0.92} ${r * 0.92} 0 ${lap > 0.5 ? 1 : 0} 1 ${n1(Math.sin(ea) * r * 0.92)} ${n1(-Math.cos(ea) * r * 0.92)}Z`} fill={sw > 1.001 ? '#A9812F' : PAPER.tag} /> : null}<g stroke={PAPER.inkDeep} strokeLinecap="round">{Array.from({length: 12}, (_, j) => <path key={j} transform={`rotate(${j * 30})`} d={`M0 ${-r * 0.9}V${-r * (j % 3 ? 0.82 : 0.74)}`} strokeWidth={j % 3 ? 8 : 15} />)}{it.sweep === undefined ? <path d={`M0 0V${-r * 0.5}`} transform={`rotate(${n1((h % 12) * 30)})`} strokeWidth={22} /> : null}<path d={`M0 ${r * 0.1}V${-r * 0.78}`} transform={`rotate(${n1((it.sweep === undefined ? (h % 1) * 360 : sw * 360) + run * 360)})`} strokeWidth={12} /></g><circle r={18} fill={PAPER.tag} stroke={PAPER.inkDeep} strokeWidth={7} /></g>);
     }
     if (it.do === 'path') { // any drawing: a stroke that writes itself, or a filled shape that settles in
       const k = it.end === undefined ? out3(q / (it.beats ?? 18)) : smooth(seg(f, on, cue(it.end, len))), kk = it.k ?? 1;

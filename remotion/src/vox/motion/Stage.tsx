@@ -218,7 +218,8 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
         <defs><clipPath id={uid + 'land'}><path d={geom.land} /></clipPath><Hatch id={uid + 'h'} k={0.62} /></defs>
         {image && !night ? null : <g><rect width={W} height={H} fill={night ? NIGHT.sky : PAPER.paper} /><g transform={cam}><path d={geom.land} fill={night ? '#3A332B' : '#EFEBE1'} stroke={ink} strokeWidth={3 * px} /><path d={geom.borders} fill="none" stroke={ink} strokeWidth={2 * px} strokeDasharray={`${n1(9 * px)} ${n1(7 * px)}`} opacity={0.6} /></g></g>}
         <g transform={cam}>{shot.acts.map((a, i) => ground(a, acts[i], i))}</g>
-        {shot.acts.map((a, i) => glass(a, acts[i], i))}
+        {shot.acts.map((a, i) => (a.do === 'dots' ? glass(a, acts[i], i) : null))}
+        {shot.acts.map((a, i) => (a.do === 'dots' ? null : glass(a, acts[i], i)))}
         {fade > 0 ? <rect width={W} height={H} fill={NIGHT.sky} opacity={fade} /> : null}
         {shot.wash ? <Wash u={seg(f, 0, 12)} t={t} leaving /> : null}
       </svg>
