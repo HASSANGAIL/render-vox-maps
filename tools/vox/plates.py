@@ -114,7 +114,7 @@ def paint(path):
         if bx[0] < 0 or bx[2] > W or bx[1] < 0 or bx[3] > H: continue
         if any(not (bx[2] < b[0] or bx[0] > b[2] or bx[3] < b[1] or bx[1] > b[3]) for b in placed): continue
         sub = landm[int(bx[1]):int(bx[3]), int(bx[0]):int(bx[2])]
-        if sub.size and float(sub.mean()) > 0.25: continue
+        if sub.size and float(sub.mean()) > P.get("landMax", 0.25): continue
         placed.append(bx)
         for ch in txt: dr.text((cx, y), ch, font=f, fill=tuple(int(v) for v in INK), anchor="lm"); cx += dr.textlength(ch, font=f) + sp
     dst = path[:-5] + ".jpg"; out.save(dst, quality=88, optimize=True)

@@ -75,6 +75,7 @@ export const counterTiles = (value: number, spec: CounterSpec): Tile[] => {
   const pad = fin.length - cur.length;
   const tiles: Tile[] = [];
   if (spec.approx) tiles.push({ch: '\u2248'});
+  for (const ch of spec.prefix ?? '') tiles.push({ch});
   fin.forEach((_, i) => {
     const c = cur[i - pad];
     if (!c) tiles.push({ch: '0', hidden: true});
@@ -91,3 +92,6 @@ export const counterTiles = (value: number, spec: CounterSpec): Tile[] => {
 
 
 const isFin = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** Widest a row of ransom tiles may get, in px. */
+export const TILE_MAX_W = 1000;

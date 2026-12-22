@@ -1,8 +1,9 @@
+import {measureText} from '@remotion/layout-utils';
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import type {CaptionPage} from './captions.ts';
-import {activeWordIndex, pageAt} from './captions.ts';
-import {CAPTION_CY, FONT_SERIF, PAPER, SAFE, W} from './theme.ts';
+import {activeWordIndex, evenWidth, pageAt} from './captions.ts';
+import {CAPTION_CY, CAPTION_TOP, FONT_SERIF, PAPER, SAFE, W} from './theme.ts';
 
 const SIZE = 52;
 const LINE = 68;
@@ -18,22 +19,26 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
   const page = pageAt(pages, ms);
   if (!page) return null;
   const active = activeWordIndex(page, ms);
+  // a word longer than the strip (a 58-letter village) shrinks to fit instead of running off screen
+  const widest = Math.max(...page.words.map((w) => measureText({text: w.text, fontFamily: FONT_SERIF, fontSize: SIZE, fontWeight: '400'}).width));
+  const size = Math.min(SIZE, Math.floor((SIZE * (SAFE.x1 - SAFE.x0 - 50)) / Math.max(1, widest)));
+  const room = CAPTION_TOP.y === null ? SAFE.x1 - SAFE.x0 : evenWidth(page.words.map((w) => measureText({text: w.text, fontFamily: FONT_SERIF, fontSize: size, fontWeight: '400'}).width + 20), SAFE.x1 - SAFE.x0 - 24) + 26;
   return (
     <div
       style={{
         position: 'absolute',
         left: 0,
         width: W,
-        top: CAPTION_CY,
+        top: CAPTION_TOP.y ?? CAPTION_CY,
         height: 0,
         display: 'flex',
         justifyContent: 'center',
-        alignItems: 'center',
+        alignItems: CAPTION_TOP.y === null ? 'center' : 'flex-start',
       }}
     >
       <div
         style={{
-          maxWidth: SAFE.x1 - SAFE.x0,
+          maxWidth: room,
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
@@ -42,7 +47,7 @@ export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
           boxShadow: '0 6px 16px rgba(30,25,15,0.28)',
           fontFamily: FONT_SERIF,
           fontWeight: 400,
-          fontSize: SIZE,
+          fontSize: size,
           lineHeight: `${LINE}px`,
           maxHeight: LINE * 2,
           overflow: 'hidden',

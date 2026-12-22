@@ -1,13 +1,14 @@
 // Plate geometry: everything on a plate is projected ONCE here and cached.
 // The camera is then just an SVG transform on these paths.
-import {geoArea, geoBounds, geoDistance, geoGraticule10, geoPath} from 'd3-geo';
+import {geoArea, geoAzimuthalEqualArea, geoBounds, geoCentroid, geoDistance, geoGraticule10, geoPath} from 'd3-geo';
 import type {GeoPermissibleObjects, GeoProjection} from 'd3-geo';
 import {feature, mesh, neighbors} from 'topojson-client';
 import countries10 from 'world-atlas/countries-10m.json';
 import countries50 from 'world-atlas/countries-50m.json';
 import {ANCHOR, FIT_BOX, H, MAP_FILLS, W, WIDE_FIT_BOX} from '../theme.ts';
 import admin1Raw from './admin1.json';
-import type {LonLat} from '../types.ts';
+import extraRegionsRaw from './extra-regions.json';
+import type {LineSpec, LonLat} from '../types.ts';
 import {EXTRA_WATER} from './extra-water.ts';
 import iso3Raw from './iso3.json';
 import lakesRaw from './lakes.json';
@@ -32,6 +33,8 @@ type River = {r: number; n: string; b: Bbox; c: Position[][]};
 type Res = '10m' | '50m';
 
 const ISO3 = iso3Raw as Record<string, string>;
+/** States, provinces, UK countries, NYC boroughs... (built by tools/vox/build_regions.py). */
+const EXTRA = extraRegionsRaw as unknown as Record<string, {n: string; c: PolygonCoords[]}>;
 const LAKES = lakesRaw as Lake[];
 const RIVERS = riversRaw as River[];
 
@@ -114,6 +117,7 @@ export const regionPolygons = (id: unknown, res: Res): PolygonCoords[] => {
   const raw = String(id).trim();
   if (raw === '') return [];
   const key = raw.toUpperCase();
+  if (EXTRA[key]) return EXTRA[key].c;
   const tryRes = (r: Res): PolygonCoords[] => {
     const virt = VIRTUAL_REGIONS[key];
     if (virt) {
@@ -145,7 +149,8 @@ export const regionMainBox = (id: unknown): Bbox | null => {
   if (regionBoxCache.has(key)) return regionBoxCache.get(key) ?? null;
   let out: Bbox | null = null;
   try {
-    const polys = regionPolygons(id, '50m');
+    let polys = regionPolygons(id, '50m');
+    if (!polys.length) polys = regionPolygons(id, '10m');
     let best: PolygonCoords | null = null;
     let bestArea = -1;
     for (const p of polys) {
@@ -188,11 +193,13 @@ export type PlateGeom = {
   /** Plate-pixel points along a parallel, west to east. */
   parallel: (lat: number) => [number, number][];
   regionPath: (id: unknown) => string;
+  /** Plate-pixel polylines of a line spec (river, border, meridian, points). */
+  linePts: (spec: LineSpec) => [number, number][][];
 };
 
 const plateCache = new Map<string, PlateGeom>();
 
-export type PlateBuildOpts = {zMin: number; zMax: number};
+export type PlateBuildOpts = {zMin: number; zMax: number; cards?: boolean; land?: string[]};
 
 const ADMIN1 = admin1Raw as Position[][];
 const colourCache = new Map<Res, number[]>();
@@ -218,7 +225,7 @@ const countryColours = (res: Res): number[] => {
 export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom => {
   const zMin = Math.min(1, Math.max(0.4, opts.zMin || 1));
   const zMax = Math.max(1, opts.zMax || 1);
-  const key = JSON.stringify([frame.name, frame.bbox, frame.kind, frame.center, zMin, Math.round(zMax * 10)]);
+  const key = JSON.stringify([frame.name, frame.bbox, frame.kind, frame.center, zMin, Math.round(zMax * 10), opts.cards === true, opts.land ?? []]);
   const hit = plateCache.get(key);
   if (hit) return hit;
 
@@ -247,7 +254,13 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     }
   };
 
-  const land = d(landFeature(res));
+  // Mercator worlds: Antarctica would be a blank wall across the bottom; leave it out unless the plate is about it.
+  const landPolys = (): unknown => {
+    if (opts.land?.length) return {type: 'MultiPolygon', coordinates: opts.land.flatMap((id) => regionPolygons(id, '10m'))};
+    if (!opts.cards || frame.kind !== 'mercator' || frame.bbox[1] < -62) return landFeature(res);
+    return {type: 'FeatureCollection', features: countryFeatures(res).filter((f) => String(f.id) !== '010')};
+  };
+  const land = d(landPolys());
   const borders = d(mesh(t, t.objects.countries, (a: unknown, b: unknown) => a !== b));
   const colours = countryColours(res);
   const feats = countryFeatures(res);
@@ -324,6 +337,29 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     return out;
   };
 
+  const linePts = (spec: LineSpec): [number, number][][] => {
+    const seq = (pts: Position[]): [number, number][] => pts.map((p) => project(p)).filter((q): q is [number, number] => q !== null);
+    let out: [number, number][][] = [];
+    if (Array.isArray(spec.line)) out = [seq(spec.line)];
+    else if (spec.river) out = RIVERS.filter((r) => r.n.toLowerCase() === spec.river!.toLowerCase()).flatMap((r) => r.c).map(seq);
+    else if (spec.border) {
+      const [a, b] = spec.border.map((id) => (VIRTUAL_REGIONS[id.toUpperCase()]?.[0] ?? ISO3[id.toUpperCase()] ?? id));
+      const m = mesh(t, t.objects.countries, (x: any, y: any) => {
+        const i = String(x.id).padStart(3, '0'), j = String(y.id).padStart(3, '0');
+        return x !== y && ((i === a && j === b) || (i === b && j === a));
+      }) as any;
+      out = (m.coordinates as Position[][]).map(seq);
+    } else if (typeof spec.meridian === 'number') {
+      const [s, n] = spec.range ?? [-80, 84];
+      out = [seq(Array.from({length: 81}, (_, i) => [spec.meridian!, s + ((n - s) * i) / 80]))];
+    } else if (typeof spec.parallel === 'number') {
+      const [w, e] = spec.range ?? [frame.center[0] - 179, frame.center[0] + 179];
+      out = [seq(Array.from({length: 121}, (_, i) => [w + ((e - w) * i) / 120, spec.parallel!]))];
+    }
+    const near = (q: [number, number]) => q[0] > clip.x0 - 300 && q[0] < clip.x1 + 300 && q[1] > clip.y0 - 300 && q[1] < clip.y1 + 300;
+    return out.map((l) => l.filter(near)).filter((l) => l.length >= 2);
+  };
+
   const geom: PlateGeom = {
     key,
     frame,
@@ -343,7 +379,41 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     project,
     parallel,
     regionPath,
+    linePts,
   };
   plateCache.set(key, geom);
   return geom;
 };
+
+const silCache = new Map<string, {d: string; w: number; h: number} | null>();
+/** A region's outline in an equal-area projection centred on itself, 1 unit = 10 km for every region, so two outlines
+ *  on one card are true to scale. Far-off islands are left out (the parts that hold 98 % of the area stay). */
+export const silhouette = (id: string): {d: string; w: number; h: number} | null => {
+  const hit = silCache.get(id);
+  if (hit !== undefined) return hit;
+  let polys = regionPolygons(id, '50m');
+  if (!polys.length) polys = regionPolygons(id, '10m');
+  let out: {d: string; w: number; h: number} | null = null;
+  if (polys.length) {
+    const areas = polys.map((p) => ({p, a: geoArea({type: 'Polygon', coordinates: p} as GeoPermissibleObjects)})).sort((x, y) => y.a - x.a);
+    const total = areas.reduce((x, y) => x + y.a, 0);
+    const main = areas[0].p;
+    const c = geoCentroid({type: 'Polygon', coordinates: main} as GeoPermissibleObjects);
+    let acc = 0;
+    const keep: PolygonCoords[] = [];
+    for (const {p, a} of areas) {
+      if (acc > total * 0.995) break;
+      acc += a;
+      if (geoDistance(geoCentroid({type: 'Polygon', coordinates: p} as GeoPermissibleObjects), c) < 0.45) keep.push(p);
+    }
+    const proj = geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).scale(637.1).translate([0, 0]);
+    const g = {type: 'MultiPolygon', coordinates: keep} as GeoPermissibleObjects;
+    const [[x0, y0], [x1, y1]] = geoPath(proj).bounds(g);
+    proj.translate([-x0, -y0]);
+    out = {d: geoPath(proj).digits(1)(g) ?? '', w: x1 - x0, h: y1 - y0};
+  }
+  silCache.set(id, out);
+  return out;
+};
+
+export const isRegion = (id: unknown): boolean => regionPolygons(id, '50m').length > 0 || regionPolygons(id, '10m').length > 0;

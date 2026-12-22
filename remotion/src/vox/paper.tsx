@@ -100,7 +100,8 @@ const tileStyle = (i: number, seed: string, scale: number) => {
  * moves every frame instead of jumping. Hidden tiles keep their place (fixed layout).
  */
 /** Widest a row of tiles may be, in px of the 1080 frame. */
-export const TILE_MAX_W = 1000;
+import {TILE_MAX_W} from './format.ts';
+export {TILE_MAX_W};
 
 export const RansomTiles: React.FC<{tiles: Tile[]; cx: number; cy: number; seed: string; scale?: number; appear?: number[]}> = ({
   tiles,

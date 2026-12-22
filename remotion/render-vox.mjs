@@ -54,6 +54,12 @@ if (video.lines.length !== timing.lines.length) {
   console.warn(`render-vox: warning: ${video.lines.length} scenes but ${timing.lines.length} timed lines; re-run the narrator if the script changed`);
 }
 
+// a 'cards' video whose data breaks a known rule is not rendered (scripts/lint-video.mjs lists the rules)
+if (video.layout === 'cards') {
+  const lint = spawnSync(process.execPath, [join(here, 'scripts/lint-video.mjs'), id], {stdio: 'inherit'});
+  if (lint.status !== 0) fail('fix the lines marked ✗ first');
+}
+
 // voice -> public/videos/<id>/voice.wav (served by staticFile)
 let voiceFile = null;
 const voiceSrc = join(dir, 'voice.wav');
