@@ -1,0 +1,68 @@
+name: preview
+# Step 11.5: the whole film small (360x640) and moving, with its voice, before the big render. Stills do not show motion:
+# the Netherlands film passed them and came out still. Push videos/<id>/ on a preview/** branch. No AI calls, uploads nothing.
+# Waits for Hassan's yes on the motion style; not run yet.
+on:
+  push:
+    branches: ['preview/**']
+permissions:
+  contents: read
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - name: Install
+        working-directory: remotion
+        run: npm ci --no-audit --no-fund
+      - name: Browser
+        working-directory: remotion
+        run: npx remotion browser ensure
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python libraries for the painted plates
+        run: python -m pip install --quiet numpy pillow scipy
+      - name: Pick video
+        id: pick
+        env:
+          INPUT_ID: ${{ inputs.id }}
+        run: |
+          if [ -n "$INPUT_ID" ]; then ID="$INPUT_ID"; else ID="$(ls videos | head -1)"; fi
+          [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad id"; exit 1; }
+          for f in video.json timing.json voice.wav; do [ -f "videos/$ID/$f" ] || { echo "no videos/$ID/$f"; exit 1; }; done
+          python3 -I tools/vox/gatecheck.py "videos/$ID"
+          echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Paint plates (engraved paper-map look)
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          start=$(date +%s)
+          (cd remotion && node scripts/export-plates.mjs "$ID")
+          python -I tools/vox/plates.py "$ID"
+          echo "plates_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Preview, a third of the size, with the voice
+        working-directory: remotion
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          start=$(date +%s)
+          node render-vox.mjs "$ID" --scale 0.3333 --out "$GITHUB_WORKSPACE/out/$ID-preview.mp4"
+          ls -l "$GITHUB_WORKSPACE/out/$ID-preview.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "render_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ steps.pick.outputs.id }}
+          path: out/*-preview.mp4
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
