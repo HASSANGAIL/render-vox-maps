@@ -114,7 +114,7 @@ export type StormShot = {kind: 'storm'; at?: On; /** The word the dike breaks on
 export type FloodShot = {
   kind: 'flood'; at?: On; plate: string; /** Country id, to measure the outline against the number (lint-motion). */ country?: string; /** Outline of the flooded land (clipped to real land). */ area: LonLat[];
   /** Where the water comes in; each opens in turn. */ breaches: LonLat[]; look: LonLat; zoom?: [number, number];
-  /** Spread of the water from one breach, plate px. */ reach?: number; label?: {text: string; at: LonLat}; /** false = no nightfall at the end. */ dusk?: boolean;
+  /** Spread of the water from one breach, plate px. */ reach?: number; /** Names on the map: the sea, the neighbours. */ names?: {text: string; at: LonLat; sea?: boolean; size?: number}[]; label?: {text: string; at: LonLat}; /** false = no nightfall at the end. */ dusk?: boolean;
 };
 /** One light per person, exactly `total`; each goes out as the counter climbs. */
 export type LightsShot = {kind: 'lights'; at?: On; total: number; countOn?: On; countEnd?: On; unit?: string; source?: string};

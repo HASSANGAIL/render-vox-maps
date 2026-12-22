@@ -103,7 +103,8 @@ export const Flood: React.FC<{f: number; len: number; shot: FloodShot; geom: Pla
             </g>
           );
         })}
-        {label && shot.label ? (() => { const [x, y] = scr(label); return <text x={n1(x)} y={n1(y + (1 - la) * 24)} fontFamily={FONT_SERIF} fontSize={46} letterSpacing={9} textAnchor="middle" fill={PAPER.inkDeep} opacity={la * (1 - dusk)}>{shot.label.text}</text>; })() : null}
+        {(shot.names ?? []).map((q) => { const p0 = geom.project(q.at); if (!p0) return null; const [x, y] = scr(p0); return x > -200 && x < W + 200 ? <text key={q.text} x={n1(x)} y={n1(y)} fontFamily={FONT_SERIF} fontStyle={q.sea ? 'italic' : undefined} fontSize={q.size ?? 60} letterSpacing={q.sea ? 5 : 0} textAnchor="middle" fill={PAPER.inkDeep} stroke={PAPER.land} strokeWidth={8} strokeLinejoin="round" paintOrder="stroke" opacity={la * (1 - dusk)}>{q.text}</text> : null; })}
+        {label && shot.label ? (() => { const [x, y] = scr(label); return <text x={n1(x)} y={n1(y + (1 - la) * 24)} fontFamily={FONT_SERIF} fontSize={46} letterSpacing={9} textAnchor="middle" fill={PAPER.inkDeep} stroke={PAPER.land} strokeWidth={8} strokeLinejoin="round" paintOrder="stroke" opacity={la * (1 - dusk)}>{shot.label.text}</text>; })() : null}
         {dusk > 0 ? <rect width={W} height={H} fill={NIGHT.sky} opacity={dusk} /> : null}
         <Wash u={seg(f, 0, 12)} t={t} leaving />
       </svg>

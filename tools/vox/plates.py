@@ -12,6 +12,7 @@ from scipy import ndimage as nd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONTS = f"{ROOT}/remotion/public/fonts"
 PAPER = np.array([233, 230, 222], np.float32); INK = np.array([46, 42, 38], np.float32)
+LAND = np.array([246, 241, 229], np.float32); SEA_NEAR = np.array([152, 142, 118], np.float32); SEA_FAR = np.array([175, 166, 143], np.float32)  # land is always the lightest tone, sea always mid and lined
 MUSTARD = np.array([214, 160, 42], np.float32); HATCH = np.array([120, 80, 10], np.float32)
 Image.MAX_IMAGE_PIXELS = None
 
@@ -69,19 +70,20 @@ def paint(path):
             if 0 <= xi < W and 0 <= yi < H and lab[yi, xi]: focus = np.maximum(focus, (lab == lab[yi, xi]).astype(np.float32))
     focus *= landm
     ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
-    img = np.broadcast_to(PAPER, (H, W, 3)).copy()
-    img *= (0.955 + 0.07 * noise(H, W, 30 * k, 4, 1))[..., None]
-    img *= (0.985 + 0.03 * noise(H, W, 3 * k, 1, 2))[..., None]
     water = landm < 0.5
     dw = nd.distance_transform_edt(water)
+    near = np.exp(-dw / (70 * k))[..., None]                                   # the sea is deepest at the coast, so the land stands out of it
+    img = np.where(water[..., None], SEA_NEAR * near + SEA_FAR * (1 - near), np.broadcast_to(LAND, (H, W, 3))).astype(np.float32)
+    img *= (0.965 + 0.05 * noise(H, W, 30 * k, 4, 1))[..., None]
+    img *= (0.985 + 0.03 * noise(H, W, 3 * k, 1, 2))[..., None]
     wgt = np.exp(-dw / (24 * k))
     F = ys * (1 - wgt) + (dw * 1.15 + ys * 0.25) * wgt + 1.6 * k * np.sin(xs / (67 * k) + ys / (233 * k)) * (1 - wgt)
     F = nd.gaussian_filter(F, 1.2 * k)
-    ph = np.abs(((F / (12 * k)) % 1) - 0.5) * 2
+    ph = np.abs(((F / (17 * k)) % 1) - 0.5) * 2
     over = lambda img, col, m, a: img * (1 - np.clip(m * a, 0, 1)[..., None]) + col * np.clip(m * a, 0, 1)[..., None]
-    img = over(img, INK, np.clip((ph - 0.84) / 0.16, 0, 1) * water * (dw > 3 * k), 0.55)
-    rings_ = sum(np.exp(-((dw - r * k) ** 2) / (1.1 * k * k)) for r in (5, 10))
-    img = over(img, INK, np.clip(rings_, 0, 1) * water, 0.45)
+    img = over(img, INK, np.clip((ph - 0.78) / 0.2, 0, 1) * water * (dw > 14 * k), 0.6)
+    img = over(img, LAND, (dw <= 6.5 * k) * water, 0.95)                                    # surf: a clean light band, then one ring
+    img = over(img, INK, np.exp(-((dw - 9.5 * k) ** 2) / (1.6 * k * k)) * water, 0.7)
     mus = np.broadcast_to(MUSTARD, (H, W, 3)) * (0.93 + 0.1 * noise(H, W, 20 * k, 3, 5))[..., None]
     img = img * (1 - focus[..., None]) + mus * focus[..., None]
     hatch = ((np.sin((xs + ys) * 0.9 / k) > 0.86) | (np.sin((xs - ys) * 0.9 / k) > 0.86)).astype(np.float32)
@@ -102,7 +104,7 @@ def paint(path):
     bor = stroke(P["borders"], 2 * k, closed=False)
     img = over(img, INK, bor * (np.sin((xs + ys * 0.7) * 0.32 / k) > -0.1) * landm, 0.85)
     dl = nd.distance_transform_edt(landm > 0.5)
-    img = over(img, INK, ((dl > 0) & (dl <= 2.6 * k)).astype(np.float32), 0.95)
+    img = over(img, INK, ((dl > 0) & (dl <= 3.8 * k)).astype(np.float32), 0.97)
     out = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); dr = ImageDraw.Draw(out)
     placed = []  # label boxes already drawn: a label that touches one, or sits on land, is dropped
     for txt, q in sorted(P["labels"], key=lambda l: -len(l[0]) if "OCEAN" in l[0].upper() else len(l[0])):

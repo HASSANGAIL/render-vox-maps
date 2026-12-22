@@ -2,6 +2,7 @@
 // and things that act in it on spoken words: pictures that drop, walk, swap and leave, crowds that fill and thin out,
 // country shapes at one true scale, towers that grow, papers that get stamped, calendars that lose their leaves, a tape
 // of years that runs, a turning globe. Nothing stands still and nothing needs new code. Data: docs/MOTION.md
+import {TileCount} from './TileCount.tsx';
 import React from 'react';
 import {random} from 'remotion';
 import {geoGraticule10, geoOrthographic, geoPath} from 'd3-geo';
@@ -17,7 +18,6 @@ type Cue = (on: On | undefined, d: number) => number;
 const COL: Record<string, string> = {mustard: PAPER.mustard, yellow: PAPER.tag, ink: '#2B2722', cream: '#EFEBE1', paper: PAPER.card, grey: '#A79F8E', none: 'none'};
 /** Lands with a small overshoot. */
 const back = (t: number): number => { const x = clamp01(t) - 1; return 1 + 2.4 * x * x * x + 1.4 * x * x; };
-const fmt = (v: number, d: number, plain?: boolean): string => v.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g, plain ? '' : ',');
 const wide = (s: string, size: number, k = 0.56): number => s.length * size * k;
 
 export const Txt: React.FC<{x: number; y: number; size: number; text: string; night: boolean; tag?: boolean; type?: boolean; max?: number; light?: boolean; mono?: boolean; op?: number}> = ({x, y, size: s0, text, night, tag, type, max = 960, light, mono, op = 1}) => {
@@ -167,9 +167,9 @@ export const SetStage: React.FC<{f: number; len: number; shot: SetShot; cue: Cue
         return <g key={j} opacity={it.goTo ? 1 : 1 - g2}>{it.icon && hasIcon(it.icon) ? <g transform={`translate(${n1(x)} ${n1(y - rh / 2 + 4 * Math.sin(t * 0.12 + j * 1.7))}) scale(${Math.max(0.01, k * (hot ? 1.1 : 1)).toFixed(3)})`}><Icon name={it.icon as IconName} size={s} stroke={Math.max(2.5, s / 34)} pal={{...VOX_ICON, accent: it.lit === undefined || hot ? PAPER.tag : '#D8CFBA', paper: hot ? '#F6DE9B' : VOX_ICON.paper, red: hot ? VOX_ICON.red : '#A79F8E'}} /></g> : <Man x={x} y={y} s={(s / 142) * Math.max(0.01, k)} fill={hot ? PAPER.tag : night ? '#8D8576' : '#CFC8B8'} line={night ? '#1F1C19' : PAPER.ink} sway={2.4 * Math.sin(t * 0.13 + j * 1.3)} />}</g>;
       }));
     }
-    if (it.do === 'num') {
-      const a = it.count === undefined ? on : cue(it.count, on), b = it.end === undefined ? a + (it.beats ?? 22) : cue(it.end, len), u = seg(f, a, b), v = mix(it.from ?? 0, it.value, 1 - (1 - u) ** 2.4), d = it.digits ?? 0, txt = (it.pre ?? '') + fmt(u >= 1 ? it.value : v, d, it.plain) + (it.post ?? ''), size = it.size ?? 230;
-      return wrap(X, Y, <g transform={`scale(${(1 + 0.07 * Math.sin(Math.PI * seg(f, b, b + 9))).toFixed(3)})`}><Txt x={0} y={0} size={size} text={txt} night={night} max={it.max ?? 980} light={it.light} />{it.unit ? <Txt x={0} y={size * 0.5 + 16} size={Math.max(44, size * 0.27)} text={it.unit} night={night} type max={940} light={it.light} /> : null}</g>);
+    if (it.do === 'num') { // every number that counts up is the tile counter
+      const a = it.count === undefined ? on : cue(it.count, on), b = it.end === undefined ? a + (it.beats ?? 22) : cue(it.end, len), size = it.size ?? 230;
+      return <g key={i} opacity={eo} transform={`translate(${n1(ex)} ${n1(ey)})`}><TileCount id={id} f={f} at={on} start={a} end={b} x={X} y={Y - size * 0.32} to={it.value} from={it.from} prefix={it.pre} suffix={it.post} plain={it.plain} height={Math.min(210, Math.max(120, size * 0.72))} max={it.max} unit={it.unit} light={it.light || night} /></g>;
     }
     if (it.do === 'text') return wrap(X, Y + 4 * Math.sin(t * 0.09 + i), <Txt x={0} y={0} size={it.size ?? 74} text={it.text} night={night} tag={it.tag} type={it.type} max={it.max} light={it.light} />, it.rot ?? 0);
     if (it.do === 'shape') {

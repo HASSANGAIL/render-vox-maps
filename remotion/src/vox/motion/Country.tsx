@@ -61,8 +61,10 @@ export const OneIn: React.FC<{f: number; len: number; shot: OneInShot; geom: Pla
   return (
     <g>
       <rect width={W} height={H} fill={NIGHT.sky} />
-      {day > 0 ? <rect width={W} height={H} fill={PAPER.paper} opacity={day} /> : null}
+      {day > 0 ? <rect width={W} height={H} fill={PAPER.sea} opacity={day} /> : null}
       <defs>{lit ? <clipPath id="oi-part"><path d={lit} /></clipPath> : null}<clipPath id="oi-land" clipPath={lit ? 'url(#oi-part)' : undefined}><path d={glass} /></clipPath></defs>
+      {/* the neighbours: land too, darker than the country and lighter than the sea */}
+      {w > 0.001 ? <path d={onGlass(geom.land, z, fx, fy)} fill={day > 0.5 ? PAPER.land : '#3B352D'} stroke={col} strokeWidth={2.5} strokeOpacity={0.55} strokeLinejoin="round" opacity={w} /> : null}
       {/* the sea keeps running at the coast */}
       <g fill="none" stroke={col} strokeLinecap="round" opacity={w * 0.8}>
         {Array.from({length: 44}, (_, i) => { const sp = (t * (2 + 1.6 * random('ov' + i)) + 900 * random('op' + i)) % 900, x = -260 + sp + 40, y = 640 + 1000 * random('oq' + i) - sp * 0.15; return x < 560 - 0.28 * (y - 300) ? <path key={i} d={`M${n1(x - 17)} ${n1(y + 9)}q7 -19 18 -18q6 12 19 -12`} strokeWidth={5} opacity={Math.min(1, sp / 90, 1)} /> : null; })}
@@ -73,7 +75,7 @@ export const OneIn: React.FC<{f: number; len: number; shot: OneInShot; geom: Pla
       </g>
       {fine > 0 ? (
         <g opacity={fine}>
-          {lit ? <path d={glass} fill={PAPER.card} fillOpacity={mix(0.16, 1, day)} stroke={col} strokeWidth={4} strokeLinejoin="round" /> : null}
+          {lit ? <path d={glass} fill={PAPER.card} fillOpacity={mix(0.42, 1, day)} stroke={col} strokeWidth={4} strokeLinejoin="round" /> : null}
           <g clipPath={lit ? 'url(#oi-part)' : undefined}><path d={glass} fill={day > 0 ? PAPER.mustard : PAPER.tag} fillOpacity={mix(0.84, 1, day)} stroke={col} strokeWidth={4} strokeLinejoin="round" /></g>
           {/* light travels over the field, so it stays alive */}
           <g clipPath="url(#oi-land)" fill={PAPER.card} opacity={1 - day}>{Array.from({length: 420}, (_, i) => { const a = Math.max(0, Math.sin(f * 0.16 + random('zs' + i) * 40)); return a > 0.2 ? <circle key={i} cx={n1(W * random('zx' + i))} cy={n1(200 + 1150 * random('zy' + i))} r={n1(4.4 * a)} opacity={0.75 * a} /> : null; })}</g>

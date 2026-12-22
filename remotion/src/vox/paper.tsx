@@ -81,7 +81,7 @@ export const FigCard: React.FC<{title: string; fig: number; frame: number}> = ({
 import type {Tile} from './format.ts';
 export type {Tile};
 
-const tileStyle = (i: number, seed: string, scale: number) => {
+export const tileStyle = (i: number, seed: string, scale: number) => {
   const yel = i % 2 === 0;
   const mono = i % 3 === 0;
   const size = Math.round((70 + random(seed + 's' + i) * 26) * scale);
