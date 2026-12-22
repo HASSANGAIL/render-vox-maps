@@ -1,15 +1,14 @@
 name: render-batch
 # Renders every video under videos/ on a render-batch/** branch, one parallel job per video. No AI calls.
 # Per video: painted plates, 60 fps render, film check, review copy (720p, under 25 MB), check sheets.
-# Artifacts (1 day, never committed): review-<id>, check-<id>, <id> (full quality).
-# Optional hand-off: if the repo secret N8N_UPLOAD_URL is set (and N8N_UPLOAD_TOKEN), the full file is posted to it
-# (the owner's n8n uploads it to YouTube as PRIVATE), and after a 2xx answer the job deletes its full-quality artifact.
+# Artifacts, never committed: review-<id> (1 day), check-<id> and <id> (full quality) for 30 days: the approved file is the one published.
+# A video renders only when videos/<id>/gates.json is open (steps 8.5 and 10.5, tools/vox/gatecheck.py).
+# This workflow uploads nothing. Uploads are upload-private.yml, by hand, for the videos the owner named.
 on:
   push:
     branches: ['render-batch/**']
 permissions:
   contents: read
-  actions: write
 concurrency:
   group: batch-${{ github.ref }}
   cancel-in-progress: true
@@ -37,6 +36,8 @@ jobs:
       ID: ${{ matrix.id }}
     steps:
       - uses: actions/checkout@v4
+      - name: Gates (plan and voice checked)
+        run: python3 -I tools/vox/gatecheck.py "videos/$ID"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -66,9 +67,10 @@ jobs:
           node render-vox.mjs "$ID" --out "$GITHUB_WORKSPACE/out/$ID.mp4"
           echo "render_seconds=$(( $(date +%s) - start ))"
       - name: Film check (vox-hassan rules)
+        id: film
         continue-on-error: true
         run: |
-          mkdir -p out/check
+          mkdir -p out/check && cp "videos/$ID/gates.json" out/check/
           python -I tools/vox/filmcheck.py "out/$ID.mp4" "videos/$ID" --report out/check/filmcheck.json
       - name: Review copy (720p, under 25 MB)
         run: |
@@ -92,28 +94,17 @@ jobs:
           path: |
             out/check/*.png
             out/check/*.json
-          retention-days: 1
+          retention-days: 30
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         id: full
         with:
           name: ${{ matrix.id }}
           path: out/*.mp4
-          retention-days: 1
+          retention-days: 30
           if-no-files-found: error
           compression-level: 0
-      - name: Hand the full video to n8n (private YouTube upload), then delete it here
-        env:
-          N8N_UPLOAD_URL: ${{ secrets.N8N_UPLOAD_URL }}
-          N8N_UPLOAD_TOKEN: ${{ secrets.N8N_UPLOAD_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ steps.full.outputs.artifact-id }}
-        run: |
-          if [ -z "$N8N_UPLOAD_URL" ]; then echo "N8N_UPLOAD_URL not set: no upload, artifact stays for 1 day"; exit 0; fi
-          title=$(jq -r '.title // .id' "videos/$ID/video.json")
-          code=$(curl -sS -o /tmp/n8n.txt -w '%{http_code}' -X POST "$N8N_UPLOAD_URL" \
-            -H "Authorization: Bearer $N8N_UPLOAD_TOKEN" \
-            --form-string "id=$ID" --form-string "title=$title" --form-string "privacy=private" \
-            -F "video=@out/$ID.mp4;type=video/mp4")
-          echo "n8n answered $code"
-          if [[ "$code" =~ ^2 ]]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" && echo "full artifact deleted"; else exit 1; fi
+      # Nothing is uploaded from here (step 14.5). A failed film check marks the job red after the files are safe to look at.
+      - name: Stop on a failed film check
+        if: steps.film.outcome != 'success'
+        run: echo "film check failed, see check-$ID/filmcheck.json"; exit 1

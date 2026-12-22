@@ -1,7 +1,8 @@
 name: render
 # Renders one video from videos/<id>/{video.json,timing.json,voice.wav} on a render/** branch.
 # No AI calls. Plates are painted, the video rendered, and frame-check sheets made.
-# Artifacts (1 day, never committed): review-<id> (720p, under 25 MB), check-<id> (sheets), <id> (full quality).
+# Artifacts, never committed: review-<id> (720p, under 25 MB) for 1 day, check-<id> (sheets, film check, gates) and <id> (full quality) for 30.
+# A video renders only when videos/<id>/gates.json is open (steps 8.5 and 10.5, tools/vox/gatecheck.py). Uploads nothing.
 on:
   push:
     branches: ['render/**']
@@ -44,7 +45,8 @@ jobs:
         run: |
           if [ -n "$INPUT_ID" ]; then ID="$INPUT_ID"; else ID="$(ls videos | head -1)"; fi
           [[ "$ID" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad id"; exit 1; }
-          test -f "videos/$ID/video.json" && test -f "videos/$ID/timing.json" && test -f "videos/$ID/voice.wav"
+          for f in video.json timing.json voice.wav; do [ -f "videos/$ID/$f" ] || { echo "no videos/$ID/$f"; exit 1; }; done
+          python3 -I tools/vox/gatecheck.py "videos/$ID"
           echo "id=$ID" >> "$GITHUB_OUTPUT"
           # optional videos/<id>/quality containing "4k": 2160x3840 at a fixed 40 Mb/s, plates painted at twice the size
           if grep -qx '4k' "videos/$ID/quality" 2>/dev/null; then
@@ -78,6 +80,14 @@ jobs:
           ffmpeg -v error -y -i "out/$ID.mp4" -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2200k -bufsize 4400k \
             -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "out/review/$ID-review.mp4"
           ls -l out/review | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Film check (the upload asks for its report)
+        id: film
+        continue-on-error: true
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          mkdir -p out/check && cp "videos/$ID/gates.json" out/check/
+          python -I tools/vox/filmcheck.py "out/$ID.mp4" "videos/$ID" --report out/check/filmcheck.json
       - name: Frame check sheets
         continue-on-error: true
         env:
@@ -94,13 +104,18 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: check-${{ steps.pick.outputs.id }}
-          path: out/check/*.png
-          retention-days: 1
+          path: |
+            out/check/*.png
+            out/check/*.json
+          retention-days: 30
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.pick.outputs.id }}
           path: out/*.mp4
-          retention-days: 1
+          retention-days: 30
           if-no-files-found: error
           compression-level: 0
+      - name: Stop on a failed film check
+        if: steps.film.outcome != 'success'
+        run: echo "film check failed, see filmcheck.json in the check artifact"; exit 1

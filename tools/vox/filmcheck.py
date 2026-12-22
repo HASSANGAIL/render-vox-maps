@@ -17,7 +17,7 @@ def say(ok, msg):
 pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", mp4], capture_output=True, text=True).stdout)
 v = next(s for s in pr["streams"] if s["codec_type"] == "video"); a = next((s for s in pr["streams"] if s["codec_type"] == "audio"), None)
 n_, d_ = (int(x) for x in v["r_frame_rate"].split("/")); fps = n_ / d_; dur = float(pr["format"]["duration"])
-say(v["width"] == 1080 and v["height"] == 1920, f"1080x1920 (got {v['width']}x{v['height']})")
+say((v["width"], v["height"]) in ((1080, 1920), (2160, 3840)), f"1080x1920 or its 4K double (got {v['width']}x{v['height']})")
 say(abs(fps - want_fps) < 0.01, f"{want_fps} frames a second (got {fps:.2f})")
 say(v.get("pix_fmt") == "yuv420p", f"yuv420p (got {v.get('pix_fmt')})")
 say(a is not None, "has sound")

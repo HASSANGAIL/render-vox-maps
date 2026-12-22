@@ -1,17 +1,22 @@
 name: upload-private
-# Hands rendered full-quality videos to the owner's n8n, which uploads each one to YouTube as PRIVATE
-# (never public, never scheduled). After a 2xx answer the full-quality artifact is deleted here.
-# Which artifacts and their titles: .github/upload-titles.json (artifact name -> title). Nothing else is uploaded.
+# Step 14.5: the only way a film leaves GitHub. By hand only: one render run, and the ids of the videos Hassan named with "ارفع".
+# The owner's n8n puts each one on YouTube as a review copy (link only, never public, never scheduled).
+# uploadgate.py stops a film without a passed film check or open gates, and gives it the title and caption of step 7.
+# Step 17.5: the full file stays here for 30 days and its fingerprint is written in the run summary, so the file that gets
+# published can be proved to be the file that was approved.
 # Needs repo secrets N8N_UPLOAD_URL and N8N_UPLOAD_TOKEN. No AI calls.
 on:
   workflow_dispatch:
     inputs:
-      runs:
-        description: 'render run ids, space separated'
+      run:
+        description: 'render run id (one)'
+        required: true
+      ids:
+        description: 'video ids Hassan said to upload, space separated. Nothing else is uploaded'
         required: true
 permissions:
   contents: read
-  actions: write
+  actions: read
 concurrency:
   group: upload-private
   cancel-in-progress: false
@@ -22,35 +27,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: .github
-      - name: Upload as private, then delete the full artifact
+          sparse-checkout: |
+            .github
+            tools/vox
+      - name: Check and upload each named film
         env:
           GH_TOKEN: ${{ github.token }}
           N8N_UPLOAD_URL: ${{ secrets.N8N_UPLOAD_URL }}
           N8N_UPLOAD_TOKEN: ${{ secrets.N8N_UPLOAD_TOKEN }}
-          RUNS: ${{ inputs.runs }}
-        run: |
-          set -u
-          [ -n "$N8N_UPLOAD_URL" ] && [ -n "$N8N_UPLOAD_TOKEN" ] || { echo "secrets N8N_UPLOAD_URL / N8N_UPLOAD_TOKEN missing"; exit 1; }
-          [[ "$RUNS" =~ ^[0-9\ ]+$ ]] || { echo "bad run ids"; exit 1; }
-          T=.github/upload-titles.json; ok=0; bad=0
-          for run in $RUNS; do
-            while read -r aid name; do
-              title=$(jq -r --arg n "$name" '.[$n] // empty' "$T"); [ -n "$title" ] || continue
-              rm -rf dl && mkdir dl
-              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid/zip" > dl/a.zip && unzip -q dl/a.zip -d dl
-              f=$(ls dl/*.mp4 | head -1)
-              code=$(curl -sS -o resp.json -w '%{http_code}' --max-time 900 -X POST "$N8N_UPLOAD_URL" \
-                -H "Authorization: Bearer $N8N_UPLOAD_TOKEN" \
-                --form-string "title=$title" --form-string "privacy=private" \
-                --form-string "description=Private review copy. Not published." \
-                -F "video=@$f;type=video/mp4") || code=000
-              if [[ "$code" =~ ^2 ]] && vid=$(jq -re '.id' resp.json); then
-                echo "UPLOADED $name https://youtu.be/$vid"; echo "| $title | https://youtu.be/$vid |" >> "$GITHUB_STEP_SUMMARY"; ok=$((ok+1))
-                gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$aid" >/dev/null && echo "  deleted full artifact $name"
-              else
-                echo "FAILED $name (n8n answered $code)"; head -c 300 resp.json 2>/dev/null; echo; bad=$((bad+1))
-              fi
-            done < <(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq '.artifacts[] | select(.expired|not) | "\(.id) \(.name)"')
-          done
-          echo "UPLOAD DONE ok=$ok failed=$bad"; [ "$bad" -eq 0 ]
+          RUN: ${{ inputs.run }}
+          IDS: ${{ inputs.ids }}
+        run: bash tools/vox/upload.sh
