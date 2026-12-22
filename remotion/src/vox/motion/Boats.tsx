@@ -15,6 +15,7 @@ export const Boats: React.FC<{f: number; len: number}> = ({f, len}) => {
   const ink = PAPER.inkDeep;
   const far = Array.from({length: 15}, (_, i) => ({x: -760 + i * 150 + 40 * random('bx' + i) + t * (3.1 + 0.8 * random('bv' + i)), y: 812 + 46 * random('by' + i), s: 0.2 + 0.07 * random('bs' + i)}));
   const mid = Array.from({length: 6}, (_, i) => ({x: -760 + i * 330 + t * 4.6, y: 930 + 34 * ((i * 7) % 3), s: 0.46}));
+  const near = {x: -360 + t * 9.8, y: 1146, s: 1.3, t, seed: 'near2', fill: PAPER.ink, line: ink, hull: PAPER.tag, people: 5};
   return (
     <g>
       <g transform={L(0.15)}>
@@ -37,18 +38,12 @@ export const Boats: React.FC<{f: number; len: number}> = ({f, len}) => {
       <g transform={L(1)}>
         <Water id="d3" x0={-900} x1={2300} top={(x) => 1040 + swell(x, t, 20)} bottom={2000} t={t + 90} fill={PAPER.paper} line={ink} gap={32} rows={28} lineOpacity={0.7} speed={4.4} step={30} />
       </g>
-      {/* the night lifts from the horizon */}
-      {dawn < 1 ? (
-        <g opacity={1 - dawn}>
-          <rect width={W} height={H} fill="#1F1C19" />
-        </g>
-      ) : null}
       <g transform={L(1)}>
-        <Boat x={-360 + t * 9.8} y={1146} s={1.3} t={t} seed="near2" fill={PAPER.ink} line={ink} hull={PAPER.tag} people={5} />
-        <Water id="d4" x0={-900} x1={2300} top={(x) => 1206 + swell(x + 200, t, 20)} bottom={1300} t={t + 20} fill={PAPER.paper} line={ink} gap={24} rows={3} lineOpacity={0.6} speed={5} step={30} opacity={dawn} />
+        <Boat {...near} />
+        <Water id="d4" x0={-900} x1={2300} top={(x) => 1206 + swell(x + 200, t, 20)} bottom={1300} t={t + 20} fill={PAPER.paper} line={ink} gap={24} rows={3} lineOpacity={0.6} speed={5} step={30} />
       </g>
       {/* drowned fence and a drifting barrel pass close to the lens */}
-      <g transform={L(1.6)} opacity={dawn}>
+      <g transform={L(1.6)}>
         <Fence x0={-700} n={20} gap={150} y={1500} h={150} line={ink} fill="#8d8576" seed="bf" />
         <g transform={`translate(${n1(1180 - t * 4.2)} ${n1(1446 + 12 * Math.sin(t * 0.16))}) rotate(${n1(-14 + 9 * Math.sin(t * 0.11))})`}>
           <path d="M-74 -46Q0 -64 74 -46V46Q0 64 -74 46Z" fill={PAPER.mustard} stroke={ink} strokeWidth={6} />
@@ -56,6 +51,13 @@ export const Boats: React.FC<{f: number; len: number}> = ({f, len}) => {
         </g>
         <Water id="d5" x0={-900} x1={2300} top={(x) => 1462 + swell(x + 90, t, 24)} bottom={2300} t={t + 60} fill={PAPER.paper} line={ink} gap={40} rows={16} lineOpacity={0.75} speed={6} step={30} />
       </g>
+      {/* the night lifts from the horizon */}
+      {dawn < 1 ? (
+        <g opacity={1 - dawn}>
+          <rect width={W} height={H} fill="#1F1C19" />
+          <g transform={L(1)}><Boat {...near} lampOnly glow={smooth(seg(f, 0, 9))} /></g>
+        </g>
+      ) : null}
     </g>
   );
 };

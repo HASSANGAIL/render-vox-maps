@@ -66,7 +66,8 @@ export const Flood: React.FC<{f: number; len: number; shot: FloodShot; geom: Pla
           {Array.from({length: 26}, (_, i) => {
             const lane = (random('sy' + i) - 0.5) * 420, sp = (t * (1.5 + 1.2 * random('sv' + i)) + random('so' + i) * 300) % 300;
             const q = -260 + sp, bx = ax - 40 + q * 0.8 + lane * 0.5, by = ay - 30 + q * 0.62 - lane * 0.62;
-            const a = Math.min(1, sp / 60, (300 - sp) / 50);
+            const lb = label, near = lb ? Math.hypot((bx - lb[0]) / 62, (by - lb[1] + 6) / 20) : 9; // no wave runs through the name
+            const a = Math.min(1, sp / 60, (300 - sp) / 50, (near - 1) * 3);
             return <path key={i} d={`M${n1(bx - 13)} ${n1(by + 13)}q3 -11 13 -13q3 9 14 -11`} strokeWidth={3.2 * px * 1.4} opacity={Math.max(0, a)} />;
           })}
         </g>
