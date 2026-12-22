@@ -65,7 +65,7 @@ export const MotionSceneView: React.FC<{plan: MotionPlan; getGeom: (plate: strin
       {shot.kind === 'waves' ? <Full><TwoWaves f={f} len={len} years={shot.years} at={[q('on1', 20), q('on2', 50)]} riseAt={q('riseOn', len * 0.6)} walls={[q('wall1', len * 0.7), q('wall2', len * 0.8)]} /></Full> : null}
       {shot.kind === 'ride' ? <Full><Ride f={f} len={len} to={shot.to} unit={shot.unit} from={q('from', len * 0.5)} end={q('end', len * 0.75)} stone={shot.stone} stoneAt={q('stoneOn', len * 0.3)} /></Full> : null}
       {shot.kind === 'gates' ? <Full><Gates f={f} len={len} y0={shot.y0} y1={shot.y1} firstAt={q('firstOn', 8)} runAt={q('from', len * 0.4)} endAt={q('end', len * 0.8)} /></Full> : null}
-      {shot.kind === 'wonders' ? <Full><Wonders f={f} len={len} nameAt={q('nameOn', len * 0.3)} backAt={q('backOn', len * 0.45)} litAt={q('litOn', len * 0.6)} /></Full> : null}
+      {shot.kind === 'wonders' ? <Full><Wonders f={f} len={len} names={shot.names} tagAt={q('tagOn', len * 0.2)} nameAt={q('nameOn', len * 0.3)} backAt={q('backOn', len * 0.45)} litAt={q('litOn', len * 0.6)} /></Full> : null}
       {shot.kind === 'cities' ? <Full><Cities f={f} len={len} livesAt={q('livesOn', len * 0.3)} damageAt={q('damageOn', len * 0.45)} growAt={q('growOn', len * 0.75)} /></Full> : null}
       {shot.kind === 'oneIn' ? <Full><OneIn f={f} len={len} shot={shot} geom={getGeom(shot.plate)} landPx={landPx} backAt={q('backOn', len * 0.5)} oneAt={q('oneOn', len * 0.7)} endAt={q('endOn', len * 0.9)} /></Full> : null}
       {shot.kind === 'stage' ? <Stage f={f} len={len} shot={shot} acts={own(acts)} cams={own(cams)} geom={getGeom(shot.plate)} image={images?.[shot.plate] ?? null} uid={`st${plan.span.index}${i}`} /> : null}

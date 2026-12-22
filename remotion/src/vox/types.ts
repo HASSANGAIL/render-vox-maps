@@ -130,11 +130,11 @@ export type RideShot = {kind: 'ride'; at?: On; to: number; unit: string; from?: 
 /** A storm barrier goes up while the years run. */
 export type GatesShot = {kind: 'gates'; at?: On; y0: number; y1: number; firstOn?: On; from?: On; end?: On};
 /** The seven wonders of the modern world (ASCE), the Dutch works first. */
-export type WondersShot = {kind: 'wonders'; at?: On; nameOn?: On; backOn?: On; litOn?: On};
+export type WondersShot = {kind: 'wonders'; at?: On; /** Names of what is honoured, on tags over it until the camera pulls back. */ names?: string[]; tagOn?: On; nameOn?: On; backOn?: On; litOn?: On};
 /** Farms behind a low wall, a city whose wall grows. */
 export type CitiesShot = {kind: 'cities'; at?: On; livesOn?: On; damageOn?: On; growOn?: On};
 /** One light in `of`, in the shape of a country. */
-export type OneInShot = {kind: 'oneIn'; at?: On; of: number; unit?: string; region: string; plate: string; hero: LonLat; look: LonLat; zoom?: number; backOn?: On; oneOn?: On; endOn?: On};
+export type OneInShot = {kind: 'oneIn'; at?: On; of: number; unit?: string; region: string; /** Only this part of the region lights up (the land behind the dikes). */ poly?: LonLat[]; plate: string; hero: LonLat; look: LonLat; zoom?: number; backOn?: On; oneOn?: On; endOn?: On};
 /** The real map as a stage: `cam` = stops the camera flies to on their words, `acts` = what happens to the land and the sea. */
 export type StageStop = {on?: On; look: LonLat; zoom: number; /** Beats the flight takes. */ beats?: number; /** Moves the place down the frame, screen px. */ dy?: number};
 export type LandColour = 'mustard' | 'yellow' | 'ink' | 'cream' | 'grey' | 'hatch';
@@ -180,7 +180,7 @@ export type SetItem = SetBase & (
 export type SetShot = {kind: 'set'; at?: On; place: SetPlace; night?: boolean; sun?: boolean; rough?: boolean; ground?: number; cam?: {on?: On; x?: number; y?: number; zoom?: number; beats?: number}[]; items: SetItem[]; enter?: 'iris'};
 export type MotionShot = SetShot | StormShot | FloodShot | LightsShot | BoatsShot | DikeShot | DepthShot | WavesShot | RideShot | GatesShot | WondersShot | CitiesShot | OneInShot | StageShot;
 /** The fields of a shot that name a spoken word. */
-export const SHOT_CUES = ['breakOn', 'dateOn', 'countOn', 'countEnd', 'levelOn', 'hitOn', 'crackOn', 'from', 'to', 'on1', 'on2', 'riseOn', 'wall1', 'wall2', 'end', 'stoneOn', 'firstOn', 'nameOn', 'backOn', 'litOn', 'livesOn', 'damageOn', 'growOn', 'oneOn', 'endOn'] as const;
+export const SHOT_CUES = ['breakOn', 'dateOn', 'countOn', 'countEnd', 'levelOn', 'hitOn', 'crackOn', 'from', 'to', 'on1', 'on2', 'riseOn', 'wall1', 'wall2', 'end', 'stoneOn', 'firstOn', 'nameOn', 'tagOn', 'backOn', 'litOn', 'livesOn', 'damageOn', 'growOn', 'oneOn', 'endOn'] as const;
 export const shotPlate = (s: MotionShot): string | null => (s.kind === 'flood' || s.kind === 'stage' || s.kind === 'oneIn' ? s.plate : null);
 export type SoundCue = {file: string; on?: On; volume?: number};
 export type MotionScene = {

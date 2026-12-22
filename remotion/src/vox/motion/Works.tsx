@@ -153,7 +153,7 @@ const WORKS: Record<string, (c: string, t: number) => React.ReactNode> = {
 const SHELF: [string, number, number][] = [['tunnel', -300, -470], ['tower', 0, -470], ['skyscraper', 300, -470], ['bridge', -300, 0], ['barrier', 0, 0], ['canal', 300, 0], ['dam', 0, 470]];
 
 /** Opens on the Dutch barrier, then pulls back until all seven stand there; each takes its colour in turn. */
-export const Wonders: React.FC<{f: number; len: number; nameAt: number; backAt: number; litAt: number}> = ({f, len, nameAt, backAt, litAt}) => {
+export const Wonders: React.FC<{f: number; len: number; names?: string[]; tagAt?: number; nameAt: number; backAt: number; litAt: number}> = ({f, len, names = [], tagAt = 0, nameAt, backAt, litAt}) => {
   const t = f + 15, k = smooth(seg(f, backAt, backAt + 30));
   const z = mix(mix(3.3, 3.0, smooth(seg(f, 0, backAt))), 1.02, k) * (1 + 0.05 * seg(f, backAt + 30, len));
   const turn = 5 * Math.sin(f * 0.02);
@@ -177,6 +177,15 @@ export const Wonders: React.FC<{f: number; len: number; nameAt: number; backAt: 
           ) : null;
         })}
       </g>
+      {names.map((name, i) => {
+        const a = out3(seg(f, tagAt + i * 6, tagAt + i * 6 + 8)) * (1 - seg(f, backAt, backAt + 9)), w = name.length * 41 + 70;
+        return a > 0 ? (
+          <g key={name} transform={`translate(540 ${n1(250 + i * 136 - (1 - a) * 60)}) rotate(${i % 2 ? 1.2 : -1.4})`} opacity={a}>
+            <rect x={-w / 2} y={-58} width={w} height={112} fill={PAPER.tag} stroke={INK} strokeWidth={5} />
+            <text y={27} fontFamily={FONT_SERIF} fontWeight={700} fontSize={80} textAnchor="middle" fill={INK}>{name}</text>
+          </g>
+        ) : null;
+      })}
     </g>
   );
 };
