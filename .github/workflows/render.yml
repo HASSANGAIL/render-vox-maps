@@ -87,6 +87,7 @@ jobs:
           ID: ${{ steps.pick.outputs.id }}
         run: |
           mkdir -p out/check && cp "videos/$ID/gates.json" out/check/
+          python -I tools/vox/uploadgate.py --record "$ID" "out/$ID.mp4" out/check
           python -I tools/vox/filmcheck.py "out/$ID.mp4" "videos/$ID" --report out/check/filmcheck.json
       - name: Frame check sheets
         continue-on-error: true

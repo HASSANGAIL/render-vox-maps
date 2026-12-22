@@ -71,6 +71,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p out/check && cp "videos/$ID/gates.json" out/check/
+          python -I tools/vox/uploadgate.py --record "$ID" "out/$ID.mp4" out/check
           python -I tools/vox/filmcheck.py "out/$ID.mp4" "videos/$ID" --report out/check/filmcheck.json
       - name: Review copy (720p, under 25 MB)
         run: |

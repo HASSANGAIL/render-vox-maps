@@ -2,8 +2,8 @@ name: upload-private
 # Step 14.5: the only way a film leaves GitHub. By hand only: one render run, and the ids of the videos Hassan named with "ارفع".
 # The owner's n8n puts each one on YouTube as a review copy (link only, never public, never scheduled).
 # uploadgate.py stops a film without a passed film check or open gates, and gives it the title and caption of step 7.
-# Step 17.5: the full file stays here for 30 days and its fingerprint is written in the run summary, so the file that gets
-# published can be proved to be the file that was approved.
+# Step 17.5: the full file stays here for 30 days. Its fingerprint is written at the render (film.json in check-<id>) and
+# compared before the upload, so the file that leaves is the file that was rendered and looked at.
 # Needs repo secrets N8N_UPLOAD_URL and N8N_UPLOAD_TOKEN. No AI calls.
 on:
   workflow_dispatch:
@@ -14,6 +14,10 @@ on:
       ids:
         description: 'video ids Hassan said to upload, space separated. Nothing else is uploaded'
         required: true
+      words_changed:
+        description: 'the title or caption was changed after the render, on purpose'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -37,4 +41,5 @@ jobs:
           N8N_UPLOAD_TOKEN: ${{ secrets.N8N_UPLOAD_TOKEN }}
           RUN: ${{ inputs.run }}
           IDS: ${{ inputs.ids }}
+          WORDS_CHANGED: ${{ inputs.words_changed }}
         run: bash tools/vox/upload.sh
