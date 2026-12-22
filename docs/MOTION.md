@@ -11,7 +11,7 @@ that had a camera move. A motion scene acts the sentence out, full frame; the ma
     {"kind": "storm", "date": "1953", "dateOn": "nineteen", "breakOn": "flooded"},
     {"kind": "flood", "at": "hundred", "plate": "netherlands-1953", "country": "NLD", "zoom": [1.15, 2.3], "look": [4.12, 51.63],
      "area": [[lon, lat], ...], "breaches": [[lon, lat], ...], "label": {"text": "ZEELAND", "at": [3.8, 51.95]}}],
-  "counter": {"to": 1365, "unit": "km²", "on": "sixty-five", "run": 30},
+  "counter": {"to": 1500, "prefix": "OVER ", "unit": "km²", "on": "fifteen", "run": 30},
   "sounds": [{"file": "dike_break", "on": "flooded", "volume": 0.8}]}
 ```
 
@@ -22,7 +22,7 @@ that had a camera move. A motion scene acts the sentence out, full frame; the ma
 | `lights` | One lantern, pull back to exactly `total` lanterns, each goes out as the counter climbs | Deaths. Never tiles, bodies or figures |
 | `boats` | The dark lifts; boat after boat crosses the drowned village | Evacuation, people leaving by water |
 | `dike`, `depth` | The sea beside lower land in section, day or night; a gauge down to the lowest ground | Heights against sea level |
-| `waves`, `ride`, `gates`, `wonders`, `cities`, `oneIn` | Two dated waves and two walls; along a dam; a barrier built while years run; seven wonders; a wall that grows before a city; one light in 100,000 | Netherlands scenes, reusable by data |
+| `waves`, `ride`, `gates`, `wonders`, `cities`, `oneIn` | Two dated waves and two walls; along a dam; a barrier built while years run; seven wonders; a wall that grows before a city; one light in 100,000 | Netherlands scenes, reusable by data. `wonders` takes `names` + `tagOn` (tags over what is honoured); `oneIn` takes `poly` (only that part of the land lights up) |
 | `stage` | The real map as a stage: `cam` flies to a place on its word, `acts` change the land and the sea (`fill`, `blank`, `dots`, `waves`, `wall`, `route`, `label`, `num`, `mark`, `icon`, `still`, `cover`) | Every sentence about where |
 | `set` | A full-frame place (`field`, `sea`, `snow`, `mountain`, `town`, `desert`, `room`, `desk`, `space`, `water`) and `items` that act on words: `icon` (any of icons.tsx: drop, walk, fly, swap, cross, leave), `crowd`, `num`, `text`, `shape` (true-scale country), `tower`, `page` (stamp, tear), `calendar`, `tape` (years), `globe`, `clock`, `path`, `arrow`, `fx` | Every sentence that is not about where. No new code needed |
 
@@ -45,3 +45,5 @@ Drawing parts to build new shots from: `src/vox/motion/kit.tsx` (Water, Wind, Sl
 
 Check: `python3 -I tools/vox/motioncheck.py out/<id>.mp4 videos/<id> --gate`.
 Sounds are made by `tools/vox/make_sfx.py` from filtered noise: nothing to license.
+
+**Facts before voice.** Check every number against an official source before recording: on 22 Dec four lines of the Netherlands film (flooded area, evacuees, what the engineers honoured, who the safety goal covers) and one of the France film (the size of the disputed land: sources give 240,000 to 260,000 km²) had to be recorded and rendered again. When good sources disagree, say what is true under all of them.
