@@ -3,12 +3,21 @@
 import {build} from 'esbuild';
 import {existsSync, mkdtempSync, readFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
+import {geoContains} from 'd3-geo';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..');
 const out = join(mkdtempSync(join(tmpdir(), 'mlint-')), 'm.mjs');
 await build({entryPoints: [join(root, 'src/vox/preview-entry.ts')], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error'});
 const m = await import(pathToFileURL(out).href);
+/** Real land inside a drawn outline, km2: the picture may not claim more than the number under it. */
+const landKm2 = (area, country) => {
+  const polys = m.regionPolygons(country, 0) ?? [], h = 0.01, xs = area.map((p) => p[0]), ys = area.map((p) => p[1]);
+  const inside = (x, y) => { let c = false; for (let i = 0, j = area.length - 1; i < area.length; j = i++) if ((area[i][1] > y) !== (area[j][1] > y) && x < ((area[j][0] - area[i][0]) * (y - area[i][1])) / (area[j][1] - area[i][1]) + area[i][0]) c = !c; return c; };
+  let km = 0;
+  for (let x = Math.min(...xs); x < Math.max(...xs); x += h) for (let y = Math.min(...ys); y < Math.max(...ys); y += h) if (inside(x, y) && polys.some((q) => geoContains({type: 'Polygon', coordinates: q}, [x, y]))) km += (h * 111.2) ** 2 * Math.cos((y * Math.PI) / 180);
+  return km;
+};
 let fail = 0;
 for (const id of process.argv.slice(2)) {
   const dir = join(root, '..', 'videos', id), read = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
@@ -31,6 +40,11 @@ for (const id of process.argv.slice(2)) {
       const len = (p.shots[i + 1]?.at ?? (p.span.duration * 30) / fps) - at;
       if (len < 45) bad.push(`${n} ${shot.kind} is only ${(len / 30).toFixed(1)} s`);
       if (len > 180) bad.push(`${n} ${shot.kind} holds one form for ${(len / 30).toFixed(1)} s`);
+      if (shot.kind === 'flood' && s.counter?.unit === 'km\u00b2') {
+        const km = landKm2(shot.area, shot.country);
+        if (!shot.country) bad.push(`${n} flood: name the country (country: "NLD") so the drawn area can be measured`);
+        else if (Math.abs(km / s.counter.to - 1) > 0.1) bad.push(`${n} flood: the outline covers ${Math.round(km)} km2 of land, the number says ${s.counter.to}`);
+      }
       if (shot.kind === 'lights' && !shot.source) bad.push(`${n} a number of deaths needs its source on screen`);
     });
     on(s.counter?.on, 'counter');

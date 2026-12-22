@@ -205,13 +205,15 @@ const Rower: React.FC<{x: number; lean: number; s?: number; fill: string; line: 
 );
 
 /** Rowing boat going right: hull, people, one pair of oars that really pull, a lantern on the bow. (x, y) = waterline amidships. */
-export const Boat: React.FC<{x: number; y: number; s: number; t: number; seed: string; fill: string; line: string; hull: string; people?: number; lamp?: boolean}> = ({x, y, s, t, seed, fill, line, hull, people = 4, lamp = true}) => {
+export const Boat: React.FC<{x: number; y: number; s: number; t: number; seed: string; fill: string; line: string; hull: string; people?: number; lamp?: boolean; /** Only the lantern, for drawing it over the night. */ lampOnly?: boolean; /** Light of the lantern, 0-1. */ glow?: number}> = ({x, y, s, t, seed, fill, line, hull, people = 4, lamp = true, lampOnly = false, glow = 1}) => {
   const ph = random(seed) * 6.3, st = t * 0.21 + ph;
   const bob = 7 * Math.sin(t * 0.13 + ph), tilt = 2.6 * Math.sin(t * 0.13 + ph + 1);
   const oar = 34 * Math.sin(st), dip = Math.cos(st) > 0 ? 1 : 0.25;
   return (
     <g transform={`translate(${n1(x)} ${n1(y + bob * s)}) scale(${s.toFixed(3)}) rotate(${tilt.toFixed(2)})`} strokeLinejoin="round" strokeLinecap="round">
-      {lamp ? <><circle cx={176} cy={-78} r={46} fill={PAPER.tag} opacity={0.22} /><path d="M176 -18V-60" stroke={line} strokeWidth={5} /><circle cx={176} cy={-74} r={13} fill={PAPER.tag} stroke={line} strokeWidth={4} /></> : null}
+      {lamp ? <g opacity={glow}><circle cx={176} cy={-78} r={n1(46 * (0.5 + 0.5 * glow))} fill={PAPER.tag} opacity={0.22} /><path d="M176 -18V-60" stroke={line} strokeWidth={5} /><circle cx={176} cy={-74} r={13} fill={PAPER.tag} stroke={line} strokeWidth={4} /></g> : null}
+      {lampOnly ? null : (
+        <>
       {Array.from({length: people}, (_, i) => (
         <Rower key={i} x={-112 + i * (224 / Math.max(1, people - 1)) * 0.92} lean={i === 1 ? 14 * Math.sin(st) : 2.5 * Math.sin(t * 0.1 + i * 2 + ph)} s={0.86 + 0.24 * random(seed + 'p' + i)} fill={fill} line={line} />
       ))}
@@ -222,6 +224,8 @@ export const Boat: React.FC<{x: number; y: number; s: number; t: number; seed: s
         <path d="M-11 92H11L8 134H-8Z" fill={line} opacity={dip} />
       </g>
       <path d={`M-236 46q-46 ${n1(6 + 4 * Math.sin(st))} -110 4M-226 62q-60 10 -150 2M214 40q26 10 58 4`} fill="none" stroke={line} strokeWidth={4} opacity={0.65} />
+        </>
+      )}
     </g>
   );
 };

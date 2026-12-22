@@ -9,7 +9,7 @@ that had a camera move. A motion scene acts the sentence out, full frame; the ma
 "scene": {"type": "motion",
   "shots": [
     {"kind": "storm", "date": "1953", "dateOn": "nineteen", "breakOn": "flooded"},
-    {"kind": "flood", "at": "hundred", "plate": "netherlands-1953", "zoom": [1.15, 2.3], "look": [4.12, 51.63],
+    {"kind": "flood", "at": "hundred", "plate": "netherlands-1953", "country": "NLD", "zoom": [1.15, 2.3], "look": [4.12, 51.63],
      "area": [[lon, lat], ...], "breaches": [[lon, lat], ...], "label": {"text": "ZEELAND", "at": [3.8, 51.95]}}],
   "counter": {"to": 1365, "unit": "km²", "on": "sixty-five", "run": 30},
   "sounds": [{"file": "dike_break", "on": "flooded", "volume": 0.8}]}
@@ -33,7 +33,9 @@ Drawing parts to build new shots from: `src/vox/motion/kit.tsx` (Water, Wind, Sl
 4. Cuts are carried by one thing that goes across: the wave, the dark, the lantern. No unrelated cuts.
 5. One big number a shot. A number of deaths is counted in lights, in plain type, with its source, then a quiet second.
 6. Full-frame shots carry no FIG card; subtitles and one number are the only text.
-7. Palette stays cream, ink, mustard. No music, no church or cross, no women, no bodies.
+7. The outline of a flooded (or any counted) area is measured against its number: within 10 %, checked by `lint:motion`.
+8. A wide pull-back over hundreds of lights stays under about 4 % a frame, or it strobes. No light-dark swing more than 3 times a second.
+9. Palette stays cream, ink, mustard. No music, no church or cross, no women, no bodies.
 
 Check: `python3 -I tools/vox/motioncheck.py out/<id>.mp4 videos/<id> --gate`.
 Sounds are made by `tools/vox/make_sfx.py` from filtered noise: nothing to license.

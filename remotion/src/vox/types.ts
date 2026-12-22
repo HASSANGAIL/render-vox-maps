@@ -112,7 +112,7 @@ export type SectionSpec = {depth?: string; breach?: boolean};
 /** Motion scenes (22 Dec 2026): the sentence acted out full frame, instead of a label on a map. docs/MOTION.md */
 export type StormShot = {kind: 'storm'; at?: On; /** The word the dike breaks on. */ breakOn?: On; /** Year in the sky, and its word. */ date?: string; dateOn?: On};
 export type FloodShot = {
-  kind: 'flood'; at?: On; plate: string; /** Outline of the flooded land (clipped to real land). */ area: LonLat[];
+  kind: 'flood'; at?: On; plate: string; /** Country id, to measure the outline against the number (lint-motion). */ country?: string; /** Outline of the flooded land (clipped to real land). */ area: LonLat[];
   /** Where the water comes in; each opens in turn. */ breaches: LonLat[]; look: LonLat; zoom?: [number, number];
   /** Spread of the water from one breach, plate px. */ reach?: number; label?: {text: string; at: LonLat}; /** false = no nightfall at the end. */ dusk?: boolean;
 };

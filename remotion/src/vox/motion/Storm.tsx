@@ -65,7 +65,8 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
     if (d <= 0) return LAND + 6;
     const bore = 74 * Math.exp(-Math.pow((d - 70) / 80, 2));
     const jet = x < 60 ? mix(SEA + 24, level, smooth(seg(x, -400, 60))) : level;
-    return mix(LAND + 6, jet - bore, clamp01(d / 46)) + swell(x, t * 1.5, 13);
+    const y = mix(LAND + 6, jet - bore, clamp01(d / 46)) + swell(x, t * 1.5, 13);
+    return x < -330 ? mix(seaTop(x), y, smooth(seg(x, -600, -330))) : y; // one surface with the sea, no step
   };
   const houses: {x: number; w: number; h: number}[] = [{x: 250, w: 150, h: 92}, {x: 450, w: 176, h: 106}, {x: 960, w: 168, h: 98}, {x: 1180, w: 150, h: 90}];
   const lit = (x: number, h: number) => (b > 0 && front > x + 40 ? 1 - clamp01((LAND - h * 0.3 - top(x)) / 34) : 1);
@@ -91,7 +92,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         <g transform={L(0.2)}>
           {[...date].map((ch, i) => {
             const a = out3(seg(f, dateAt + i * 2.2, dateAt + i * 2.2 + 9));
-            return a > 0 ? <text key={i} x={n1(196 + i * 118 + 1000 * Math.pow(seg(f, w0 + (3 - i) * 1.5, w0 + 15 + (3 - i) * 1.5), 2))} y={n1(500 + (1 - a) * 90 + 5 * Math.sin(t * 0.12 + i))} fontFamily={FONT_SERIF} fontWeight={700} fontSize={208} textAnchor="middle" fill={PAPER.tag} opacity={a}>{ch}</text> : null;
+            return a > 0 ? <text key={i} x={n1(196 + i * 118 + 1000 * Math.pow(seg(f, w0 + (3 - i) * 1.5, w0 + 15 + (3 - i) * 1.5), 2))} y={n1(500 + (1 - a) * 90 + 5 * Math.sin(t * 0.12 + i))} fontFamily={FONT_SERIF} fontWeight={700} fontSize={208} textAnchor="middle" fill={PAPER.tag} opacity={a * (1 - seg(f, w0 + 2 + (3 - i) * 1.5, w0 + 9 + (3 - i) * 1.5))}>{ch}</text> : null;
           })}
         </g>
       ) : null}
@@ -105,7 +106,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         {seen(700, 1, 330) ? <Mill x={700} y={LAND + 4} s={1.22} turn={t * 3.6} body={NIGHT.body} line={NIGHT.line} sail="#8C6A24" /> : null}
         {([[330, 0.9, 't1'], [1090, 1.05, 't2']] as [number, number, string][]).map(([x, s, k]) => (seen(x, 1, 170) ? <Tree key={k} x={x} y={LAND} s={s} t={t} line={NIGHT.line} seed={k} /> : null))}
         {houses.map((h, i) => !seen(h.x, 1, 330) ? null : <House key={i} x={h.x} y={LAND + 4} w={h.w} h={h.h} seed={'h' + i} t={t} lit={lit(h.x, h.h)} body={NIGHT.body} line={NIGHT.line} smoke={!(b > 0 && front > h.x)} />)}
-        <Water id="sea" x0={-1400} x1={b > 2 ? -400 : -180} top={seaTop} bottom={1960} t={t} fill={NIGHT.water} line={NIGHT.line} speed={4} />
+        <Water id="sea" x0={-1400} x1={b > 2 ? -590 : -180} top={seaTop} bottom={1960} t={t} fill={NIGHT.water} line={NIGHT.line} speed={4} />
         {/* the polder: earth in section, below the level of the sea */}
         <path d={path([[-540, 1230], [30, LAND], [2400, LAND], [2400, 2000], [-900, 2000]], true)} fill={NIGHT.earth} stroke={NIGHT.line} strokeWidth={5} />
         <g stroke={PAPER.tag} strokeWidth={3} opacity={0.4} fill="none">
@@ -125,7 +126,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         {/* the bore */}
         {b > 2 ? (
           <g>
-            <Water id="bore" x0={-600} x1={Math.max(-420, Math.min(1500, front))} top={top} bottom={LAND + 10} t={t} fill={NIGHT.water} line={NIGHT.line} gap={22} rows={8} speed={13} step={16} opacity={0.96} />
+            <Water id="bore" x0={-600} x1={Math.max(-420, Math.min(1500, front))} top={top} bottom={LAND + 10 + 400 * out3(seg(b, 5, 34))} t={t} fill={NIGHT.water} line={NIGHT.line} gap={22} rows={26} speed={13} step={16} opacity={0.96} />
             <g fill={NIGHT.line}>
               {Array.from({length: 34}, (_, i) => {
                 const lag = random('fl' + i) * 190, x = front - lag, y = top(x) - 6 - 56 * random('fy' + i) * Math.exp(-lag / 110) * (0.6 + 0.4 * Math.sin(t * 0.9 + i * 2));
@@ -136,7 +137,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         ) : null}
         {/* clods of the crest, thrown with the water */}
         {b > 0 ? Array.from({length: 13}, (_, i) => {
-          const q = b, vx = 9 + 19 * random('cv' + i), vy = -(9 + 15 * random('cu' + i)), x = -262 + 40 * (random('cx' + i) - 0.5) + vx * q, y = CREST + 40 + vy * q + 0.92 * q * q, s = 15 + 24 * random('cs' + i);
+          const q = b, vx = 9 + 19 * random('cv' + i), vy = -(9 + 15 * random('cu' + i)), x = -352 + 176 * ((i + 0.5) / 13) + vx * q, y = CREST + 16 + 60 * random('cy' + i) + vy * q + 0.92 * q * q, s = 15 + 24 * random('cs' + i);
           return y < LAND + 30 ? <path key={i} transform={`translate(${n1(x)} ${n1(y)}) rotate(${n1(q * (12 + 22 * random('ca' + i)))})`} d={`M${-s} ${-s * 0.4}L${s * 0.1} ${-s}L${s} ${-s * 0.2}L${s * 0.5} ${s * 0.8}L${-s * 0.7} ${s * 0.6}Z`} fill={i % 3 ? PAPER.tag : NIGHT.dike} stroke={NIGHT.line} strokeWidth={4} strokeLinejoin="round" /> : null;
         }) : null}
         {/* spray over the crest: every swell before the break, a plume after it */}

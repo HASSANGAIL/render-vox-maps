@@ -7,7 +7,9 @@ import {FONT_SERIF, FONT_TYPE, PAPER} from '../theme.ts';
 import {H, Lantern, NIGHT, W, clamp01, mix, n1, out3, seg, smooth} from './kit.tsx';
 
 type Lamp = {x: number; y: number; off: number; r: number};
-const BOX = {x0: 46, x1: 1034, y0: 536, y1: 1296};
+/** How close the first lantern is. Higher makes the pull-back so fast that hundreds of lights strobe. */
+const ZOOM = 24;
+const BOX = {x0: 46, x1: 1034, y0: 548, y1: 1296};
 
 /** Exactly `total` lamps on a loose grid; `off` = place in the order they go out (1..total), roughly left to right like the water came. */
 export const lampField = (total: number): Lamp[] => {
@@ -35,10 +37,10 @@ export const lightsValue = (f: number, c0: number, c1: number, total: number): n
 export const Lights: React.FC<{f: number; len: number; total: number; countAt: number; countEnd: number; unit?: string; source?: string}> = ({f, len, total, countAt, countEnd, unit, source}) => {
   const lamps = useMemo(() => lampField(total), [total]);
   const hero = useMemo(() => lamps.find((l) => l.off === total)!, [lamps, total]);
-  const back = seg(f, 6, countAt - 1);
+  const back = seg(f, 2, countAt - 1);
   // pull back on a log scale, so it feels like one steady move; afterwards the camera keeps closing in slowly
-  const z = Math.exp(mix(Math.log(38), 0, 1 - Math.pow(1 - smooth(back), 1.25))) * (1 + 0.055 * smooth(seg(f, countAt - 6, len + 8)));
-  const k = clamp01((Math.log(z) / Math.log(38)));
+  const z = Math.exp(mix(Math.log(ZOOM), 0, 0.5 - 0.5 * Math.cos(Math.PI * back))) * (1 + 0.055 * smooth(seg(f, countAt - 6, len + 8)));
+  const k = clamp01((Math.log(z) / Math.log(ZOOM)));
   // ends anchored on the top row, so the field never grows up into the number
   const fx = mix(540, hero.x, k), fy = mix(BOX.y0, hero.y, k), ay = mix(BOX.y0, 860, k);
   const v = f < countAt ? 0 : lightsValue(f, countAt, countEnd, total);
@@ -53,7 +55,7 @@ export const Lights: React.FC<{f: number; len: number; total: number; countAt: n
     if (x < -r * 3 || x > W + r * 3 || y < -r * 3 || y > H + r * 3) return;
     const lit = l.off > v, just = !lit && l.off > v6;
     const tw = 1 + 0.16 * Math.sin(f * 0.35 + random('lt' + i) * 20);
-    if (r > 15) big.push(<Lantern key={i} x={x} y={y} r={r} t={f} on={lit ? out3(l === hero ? seg(f, -2, 5) : seg(f, 9 + (i % 7), 17 + (i % 7))) * tw : 0} seed={'L' + i} line={NIGHT.line} />);
+    if (r > 15) big.push(<Lantern key={i} x={x} y={y} r={r} t={f} on={lit ? out3(l === hero ? seg(f, -2, 5) : seg(f, 6 + (i % 7), 15 + (i % 7))) * tw : 0} seed={'L' + i} line={NIGHT.line} />);
     if (r > 26) return;
     if (r <= 15) {
       if (lit) { dots += circ(x, y, r * 0.62 * tw); halos += circ(x, y, r * 1.35 * tw); }
@@ -61,6 +63,7 @@ export const Lights: React.FC<{f: number; len: number; total: number; countAt: n
       rings += lit ? '' : circ(x, y, r * 0.5);
     }
   });
+  const leave = 1 - smooth(seg(f, len - 11, len - 1)); // everything sinks into the dark the next shot opens in
   const show = out3(seg(f, countAt - 6, countAt + 3));
   const note = out3(seg(f, countAt - 9, countAt)) * (1 - seg(f, countEnd - 14, countEnd - 4));
   const src = out3(seg(f, countEnd - 2, countEnd + 8));
@@ -68,6 +71,7 @@ export const Lights: React.FC<{f: number; len: number; total: number; countAt: n
   return (
     <g>
       <rect width={W} height={H} fill={NIGHT.sky} />
+      <g opacity={leave}>
       <path d={halos} fill={PAPER.tag} opacity={0.2} />
       <path d={rings} fill="none" stroke={NIGHT.line} strokeWidth={1.7} opacity={0.62} />
       <path d={dying} fill={NIGHT.line} opacity={0.75} />
@@ -75,10 +79,11 @@ export const Lights: React.FC<{f: number; len: number; total: number; countAt: n
       {big}
       <g opacity={show}>
         <text x={540} y={n1(408 - (1 - show) * 40)} fontFamily={FONT_SERIF} fontWeight={700} fontSize={190} textAnchor="middle" fill={PAPER.card}>{num}</text>
-        {unit ? <text x={540} y={n1(474 - (1 - show) * 40)} fontFamily={FONT_TYPE} fontSize={34} textAnchor="middle" fill={PAPER.tag} opacity={src}>{unit}</text> : null}
+        {unit ? <text x={540} y={n1(482 - (1 - show) * 40)} fontFamily={FONT_TYPE} fontSize={46} textAnchor="middle" fill={PAPER.tag} opacity={src}>{unit}</text> : null}
       </g>
-      {note > 0 ? <text x={540} y={474} fontFamily={FONT_TYPE} fontSize={36} textAnchor="middle" fill={PAPER.tag} opacity={note}>one light = one person</text> : null}
-      {source && src > 0 ? <text x={540} y={1486} fontFamily={FONT_TYPE} fontSize={33} textAnchor="middle" fill={NIGHT.line} opacity={0.85 * src}>{source}</text> : null}
+      {note > 0 ? <text x={540} y={482} fontFamily={FONT_TYPE} fontSize={44} textAnchor="middle" fill={PAPER.tag} opacity={note}>one light = one person</text> : null}
+      {source && src > 0 ? <text x={540} y={1486} fontFamily={FONT_TYPE} fontSize={40} textAnchor="middle" fill={NIGHT.line} opacity={0.85 * src}>{source}</text> : null}
+      </g>
     </g>
   );
 };
