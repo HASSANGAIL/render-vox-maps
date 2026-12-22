@@ -66,7 +66,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
     const bore = 74 * Math.exp(-Math.pow((d - 70) / 80, 2));
     const jet = x < 60 ? mix(SEA + 24, level, smooth(seg(x, -400, 60))) : level;
     const y = mix(LAND + 6, jet - bore, clamp01(d / 46)) + swell(x, t * 1.5, 13);
-    return x < -330 ? mix(seaTop(x), y, smooth(seg(x, -600, -330))) : y; // one surface with the sea, no step
+    return x < -150 ? mix(seaTop(x), y, smooth(seg(x, -400, -150))) : y; // one surface with the sea, no step
   };
   const houses: {x: number; w: number; h: number}[] = [{x: 250, w: 150, h: 92}, {x: 450, w: 176, h: 106}, {x: 960, w: 168, h: 98}, {x: 1180, w: 150, h: 90}];
   const lit = (x: number, h: number) => (b > 0 && front > x + 40 ? 1 - clamp01((LAND - h * 0.3 - top(x)) / 34) : 1);
@@ -106,7 +106,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         {seen(700, 1, 330) ? <Mill x={700} y={LAND + 4} s={1.22} turn={t * 3.6} body={NIGHT.body} line={NIGHT.line} sail="#8C6A24" /> : null}
         {([[330, 0.9, 't1'], [1090, 1.05, 't2']] as [number, number, string][]).map(([x, s, k]) => (seen(x, 1, 170) ? <Tree key={k} x={x} y={LAND} s={s} t={t} line={NIGHT.line} seed={k} /> : null))}
         {houses.map((h, i) => !seen(h.x, 1, 330) ? null : <House key={i} x={h.x} y={LAND + 4} w={h.w} h={h.h} seed={'h' + i} t={t} lit={lit(h.x, h.h)} body={NIGHT.body} line={NIGHT.line} smoke={!(b > 0 && front > h.x)} />)}
-        <Water id="sea" x0={-1400} x1={b > 2 ? -590 : -180} top={seaTop} bottom={1960} t={t} fill={NIGHT.water} line={NIGHT.line} speed={4} />
+        <Water id="sea" x0={-1400} x1={b > 2 ? -400 : -180} top={seaTop} bottom={1960} t={t} fill={NIGHT.water} line={NIGHT.line} speed={4} />
         {/* the polder: earth in section, below the level of the sea */}
         <path d={path([[-540, 1230], [30, LAND], [2400, LAND], [2400, 2000], [-900, 2000]], true)} fill={NIGHT.earth} stroke={NIGHT.line} strokeWidth={5} />
         <g stroke={PAPER.tag} strokeWidth={3} opacity={0.4} fill="none">
@@ -126,7 +126,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         {/* the bore */}
         {b > 2 ? (
           <g>
-            <Water id="bore" x0={-600} x1={Math.max(-420, Math.min(1500, front))} top={top} bottom={LAND + 10 + 400 * out3(seg(b, 5, 34))} t={t} fill={NIGHT.water} line={NIGHT.line} gap={22} rows={26} speed={13} step={16} opacity={0.96} />
+            <Water id="bore" x0={-640} x1={Math.max(-600, Math.min(1500, front))} top={top} bottom={LAND + 10 + 400 * out3(seg(b, 5, 34))} t={t} fill={NIGHT.water} line={NIGHT.line} gap={22} rows={26} speed={13} step={16} opacity={0.96} />
             <g fill={NIGHT.line}>
               {Array.from({length: 34}, (_, i) => {
                 const lag = random('fl' + i) * 190, x = front - lag, y = top(x) - 6 - 56 * random('fy' + i) * Math.exp(-lag / 110) * (0.6 + 0.4 * Math.sin(t * 0.9 + i * 2));
