@@ -291,6 +291,9 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom; image?: Pla
     const pts = (ar?.poly ?? []).map(toScr).filter((p): p is [number, number] => p !== null);
     return <Area key={'a' + i} pts={pts} fill={ar?.fill === 'yellow' ? 'yellow' : 'red'} a={areaA} id={plan.span.index + '-' + i} />;
   });
+  // areas only ever cover land: clipped to the plate's land through the camera
+  const landClip = 'land-' + plan.span.index;
+  const camT = `translate(${(ANCHOR.x - cam.z * cam.fx).toFixed(2)} ${(ANCHOR.y - cam.z * cam.fy).toFixed(2)}) scale(${cam.z.toFixed(5)})`;
 
   const clipId = 'lat-' + plan.span.index;
   const islandSize = (hot: boolean) => (hot ? Math.max(44, 44 * Math.sqrt(cam.z)) : Math.max(28, 26 * Math.sqrt(cam.z)));
@@ -333,7 +336,14 @@ export const MapSceneView: React.FC<{plan: MapPlan; geom: PlateGeom; image?: Pla
               </g>
             </g>
           ) : null}
-          {areaEls}
+          {areaEls.length ? (
+            <g>
+              <clipPath id={landClip}>
+                <path d={geom.land} transform={camT} />
+              </clipPath>
+              <g clipPath={`url(#${landClip})`}>{areaEls}</g>
+            </g>
+          ) : null}
           {wallEls}
           {routeEl}
           {pins.map(({p, x, y, cx, cy, vis, chip, labelIn}) =>

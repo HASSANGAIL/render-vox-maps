@@ -75,7 +75,7 @@ export const Area: React.FC<{pts: P[]; fill: 'red' | 'yellow'; a: number; id: st
   );
 };
 
-export const SECTION = {x: 130, y: 960, w: 820, h: 330} as const;
+export const SECTION = {x: 130, y: 1000, w: 820, h: 330} as const;
 
 /**
  * Cross-section card: North Sea on the left (engraved hachure), the dike (mustard, ink edge), the land on the right
