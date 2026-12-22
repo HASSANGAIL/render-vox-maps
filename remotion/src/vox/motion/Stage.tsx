@@ -14,7 +14,8 @@ import type {P} from './kit.tsx';
 import {Wash} from './Storm.tsx';
 
 export type Beat = {on: number; end?: number; off?: number};
-const LAND: Record<string, string> = {mustard: PAPER.mustard, yellow: PAPER.tag, ink: '#2B2722', cream: PAPER.land, grey: '#A79F8E', hatch: 'none'};
+/** Land colours for a filled country. `grey` is the quiet second country: pale straw, never the tone of the sea (seacheck rule 4). */
+const LAND: Record<string, string> = {mustard: PAPER.mustard, yellow: PAPER.tag, ink: '#2B2722', cream: PAPER.land, grey: '#EDDA9F', hatch: 'none'};
 
 /** Point and direction at share q of a polyline. */
 export const along = (pts: P[], q: number): {p: P; a: number; len: number} => {
@@ -79,6 +80,9 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
   const shape = (a: {region?: string | string[]; poly?: LonLat[]}): string => (a.poly ? path(a.poly.map(pj), true) : ([] as string[]).concat(a.region ?? []).map((r) => geom.regionPath(r)).join(''));
   const view = (p: P, m = 80): boolean => p[0] > -m && p[0] < W + m && p[1] > -m && p[1] < H + m;
 
+  // where names stand on the glass: no wave mark runs through a word
+  const names = shot.acts.flatMap((a, i) => { if (a.do !== 'label' || !a.text || f < acts[i].on - 6 || f > (acts[i].off ?? 1e9) + 9) return []; const p = scr(pj(a.at)), s = a.size ?? 52, w = a.text.length * s * 0.3 + (a.sea ? a.text.length * 2.5 : 0); return [[p[0] + (a.dx ?? 0), p[1] + (a.dy ?? 0) - s * 0.3, w + 34, s * 0.62 + 30]]; });
+  const clear = (p: P): boolean => { const [x, y] = scr(p); return !names.some(([cx, cy, w, h]) => Math.abs(x - cx) < w && Math.abs(y - cy) < h); };
   /** Everything drawn in map space, under the names. */
   const ground = (a: StageAct, b: Beat, i: number): React.ReactNode => {
     const id = `${uid}a${i}`, k = seg(f, b.on, b.end ?? b.on + 24), gone = b.off === undefined ? 0 : smooth(seg(f, b.off, b.off + 24));
@@ -95,7 +99,7 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
       const body = (
         <g clipPath={a.poly ? `url(#${uid}land)` : undefined}>
           <path d={d} fill={col === 'none' ? PAPER.tag : col} fillOpacity={col === 'none' ? 0.35 : 1} />
-          {a.color === 'mustard' || a.color === undefined || a.color === 'hatch' ? <path d={d} fill={`url(#${uid}h)`} /> : null}
+          {a.color === 'mustard' || a.color === undefined || a.color === 'hatch' || a.color === 'grey' ? <path d={d} fill={`url(#${uid}h)`} /> : null}
           {sea ? <g clipPath={`url(#${id}s)`} fill="none" stroke={PAPER.card} strokeLinecap="round">{(() => { const [c0x, c0y] = [fx, fy], n = 46, gap = 26 * px; return Array.from({length: n}, (_, q) => { const y = Math.round(c0y / gap) * gap + (q - n / 2) * gap; return <path key={q} d={path(Array.from({length: 30}, (_, r) => [c0x + (r - 14.5) * 40 * px, y + 7 * px * Math.sin(r * 0.9 + (y / gap) * 1.1 - t * 0.2)] as P))} strokeWidth={4.4 * px} opacity={0.62} strokeDasharray={`${n1(px * 90)} ${n1(px * 34)}`} strokeDashoffset={n1(-t * 3 * px - q * 31)} />; }); })()}</g> : null}
           <path d={d} fill="none" stroke={ink} strokeWidth={(a.poly ? 0 : 3.4) * px} strokeLinejoin="round" />
         </g>
@@ -131,6 +135,7 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
           {Array.from({length: a.n ?? 26}, (_, q) => {
             const sp = (t * (1.3 + random(id + 'v' + q)) * (a.speed ?? 1) * Math.max(0.6, px * 1.6) + random(id + 'o' + q) * L) % L, lane = (random(id + 'l' + q) - 0.5) * w;
             const x = cx + dx * (sp - L / 2) - dy * lane, y = cy + dy * (sp - L / 2) + dx * lane, o = Math.min(1, sp / (L * 0.2), (L - sp) / (L * 0.2)), s = px * 1.5;
+            if (!clear([x, y])) return null;
             return <path key={q} d={`M${n1(x - 13 * s)} ${n1(y + 7 * s)}q${n1(5 * s)} ${n1(-15 * s)} ${n1(14 * s)} ${n1(-14 * s)}q${n1(4 * s)} ${n1(10 * s)} ${n1(15 * s)} ${n1(-9 * s)}`} strokeWidth={4.4 * px} opacity={o * life * on} />;
           })}
         </g>
@@ -212,16 +217,18 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
     }
     return null;
   };
-  // a country filled whole would cover its own lakes: they stay water
-  const lakes = !night && geom.lakes && shot.acts.some((a) => a.do === 'blank' || a.do === 'fill') && !shot.acts.some((a) => a.do === 'still') ? <path d={geom.lakes} fill={PAPER.sea} stroke={PAPER.ink} strokeWidth={2.4 * px} strokeLinejoin="round" /> : null;
+  // a country filled whole would cover its own lakes: they stay water. On a painted sheet the fill is cut out over them, so the engraved lines show; routes and waves run on top
+  const wet = !night && geom.lakes && !shot.acts.some((a) => a.do === 'still') ? geom.lakes : '', cut = wet !== '' && !!image;
+  const isFill = (a: StageAct) => a.do === 'blank' || a.do === 'fill', lastFill = shot.acts.map(isFill).lastIndexOf(true);
+  const lakes = wet && !cut && lastFill >= 0 ? <path key="lakes" d={wet} fill={PAPER.sea} stroke={PAPER.ink} strokeWidth={2.4 * px} strokeLinejoin="round" /> : null;
   const fade = shot.dusk ? smooth(seg(f, len - 10, len)) * 0.94 : 0;
   return (
     <>
       {image && !night ? <Img src={staticFile(image.href)} style={{position: 'absolute', left: 0, top: 0, width: image.w, height: image.h, transformOrigin: '0 0', transform: `translate(${(ANCHOR.x - z * fx + z * image.x).toFixed(2)}px, ${(ANCHOR.y - z * fy + z * image.y).toFixed(2)}px) scale(${z.toFixed(5)})`}} /> : null}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
-        <defs><clipPath id={uid + 'land'}><path d={geom.land} /></clipPath><Hatch id={uid + 'h'} k={0.62} /></defs>
+        <defs><clipPath id={uid + 'land'}><path d={geom.land} /></clipPath>{cut && lastFill >= 0 ? <clipPath id={uid + 'dry'}><path clipRule="evenodd" d={'M-20000 -20000H20000V20000H-20000Z' + wet} /></clipPath> : null}<Hatch id={uid + 'h'} k={0.62} /></defs>
         {image && !night ? null : <g><rect width={W} height={H} fill={night ? NIGHT.sky : PAPER.sea} /><g transform={cam}><path d={geom.land} fill={night ? '#4A4238' : PAPER.land} stroke={ink} strokeWidth={3 * px} /><path d={geom.borders} fill="none" stroke={ink} strokeWidth={2 * px} strokeDasharray={`${n1(9 * px)} ${n1(7 * px)}`} opacity={0.6} /></g></g>}
-        <g transform={cam}>{shot.acts.map((a, i) => ground(a, acts[i], i))}{lakes}</g>
+        <g transform={cam}>{shot.acts.map((a, i) => <React.Fragment key={i}>{cut && isFill(a) ? <g clipPath={`url(#${uid}dry)`}>{ground(a, acts[i], i)}</g> : ground(a, acts[i], i)}{i === lastFill ? lakes : null}</React.Fragment>)}</g>
         {shot.acts.map((a, i) => (a.do === 'dots' ? glass(a, acts[i], i) : null))}
         {shot.acts.map((a, i) => (a.do === 'dots' ? null : glass(a, acts[i], i)))}
         {fade > 0 ? <rect width={W} height={H} fill={NIGHT.sky} opacity={fade} /> : null}

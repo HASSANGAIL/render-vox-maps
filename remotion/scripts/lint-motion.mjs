@@ -63,9 +63,12 @@ for (const id of process.argv.slice(2)) {
         }
       }
       if (shot.kind === 'stage') {
-        const geom = plansModel.getGeom(shot.plate);
+        const geom = plansModel.getGeom(shot.plate), t0 = words[0]?.start ?? 0, bare = (w) => String(w).toLowerCase().replace(/[^a-z0-9'-]/g, '').replace(/^'|'$/g, '');
+        const when = (v) => { if (v === undefined) return -1; if (typeof v === 'number') return v * secs; const [w, k] = String(v).split('#'), hit = words.filter((x) => bare(x.w) === bare(w))[(+k || 1) - 1]; return hit ? hit.start - t0 : -1; };
         for (const a of shot.acts) if (a.do === "label" && a.text) for (const [j, c] of shot.cam.entries()) {
           if (a.off !== undefined && j) continue; // gone before the camera gets there
+          const next = shot.cam[j + 1];
+          if (next && next.on !== undefined && when(a.on) >= when(next.on) + ((next.beats ?? 30) / 30) * 0.7) continue; // comes on once the camera has left here
           const q = geom.project(a.at), f = geom.project(c.look); if (!q || !f) continue;
           const size = a.size ?? 52, x = m.ANCHOR.x + c.zoom * (q[0] - f[0]) + (a.dx ?? 0), y = m.ANCHOR.y + c.zoom * (q[1] - f[1]) - (c.dy ?? 0) + (a.dy ?? 0);
           if (underChip(x, y, a.text.length * size * 0.5, size * 0.8, size * 0.3)) { bad.push(`${n} the caption covers the map label "${a.text}" (camera stop ${j + 1})`); break; }

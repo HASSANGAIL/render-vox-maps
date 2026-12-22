@@ -169,7 +169,7 @@ export const SetStage: React.FC<{f: number; len: number; shot: SetShot; cue: Cue
     }
     if (it.do === 'num') { // every number that counts up is the tile counter
       const a = it.count === undefined ? on : cue(it.count, on), b = it.end === undefined ? a + (it.beats ?? 22) : cue(it.end, len), size = it.size ?? 230;
-      return <g key={i} opacity={eo} transform={`translate(${n1(ex)} ${n1(ey)})`}><TileCount id={id} f={f} at={on} start={a} end={b} x={X} y={Y - size * 0.32} to={it.value} from={it.from} prefix={it.pre} suffix={it.post} plain={it.plain} height={Math.min(210, Math.max(120, size * 0.72))} max={it.max} unit={it.unit} light={it.light || night} /></g>;
+      return <g key={i} opacity={eo} transform={`translate(${n1(ex)} ${n1(ey)})`}><TileCount id={id} f={f} at={on} start={a} end={b} x={X} y={Y - size * 0.32} to={it.value} from={it.from} prefix={it.pre} suffix={it.post} plain={it.plain} height={Math.min(280, Math.max(130, size * 0.82))} max={it.max} unit={it.unit} light={it.light || night} /></g>;
     }
     if (it.do === 'text') return wrap(X, Y + 4 * Math.sin(t * 0.09 + i), <Txt x={0} y={0} size={it.size ?? 74} text={it.text} night={night} tag={it.tag} type={it.type} max={it.max} light={it.light} />, it.rot ?? 0);
     if (it.do === 'shape') {

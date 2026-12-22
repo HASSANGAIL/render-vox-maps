@@ -12,7 +12,7 @@ from scipy import ndimage as nd
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONTS = f"{ROOT}/remotion/public/fonts"
 PAPER = np.array([233, 230, 222], np.float32); INK = np.array([46, 42, 38], np.float32)
-LAND = np.array([246, 241, 229], np.float32); SEA_NEAR = np.array([152, 142, 118], np.float32); SEA_FAR = np.array([175, 166, 143], np.float32)  # land is always the lightest tone, sea always mid and lined
+LAND = np.array([246, 241, 229], np.float32); SEA_NEAR = np.array([152, 142, 118], np.float32); SEA_FAR = np.array([170, 161, 138], np.float32)  # land is always the lightest tone, sea always mid and lined
 MUSTARD = np.array([214, 160, 42], np.float32); HATCH = np.array([120, 80, 10], np.float32)
 Image.MAX_IMAGE_PIXELS = None
 
