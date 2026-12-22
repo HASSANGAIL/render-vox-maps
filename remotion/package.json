@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "vox": "node render-vox.mjs",
-    "test": "node --test src/vox/__tests__/*.test.ts",
+    "test": "node --test src/vox/__tests__/*.test.ts && node scripts/test-cards.mjs",
+    "lint:video": "node scripts/lint-video.mjs",
     "typecheck": "tsc --noEmit",
     "build-geo": "node scripts/build-geo.mjs"
   },
