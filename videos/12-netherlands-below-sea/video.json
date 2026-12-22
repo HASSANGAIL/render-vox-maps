@@ -1,0 +1,872 @@
+{
+ "id": "12-netherlands-below-sea",
+ "title": "Why the Netherlands is not underwater",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_fenrir",
+  "speed": 1.0,
+  "say": {}
+ },
+ "lines": [
+  {
+   "text": "About a quarter of the Netherlands lies below sea level, so how does it stay dry?",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-low",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.2
+    ],
+    "onscreen": "26 % BELOW SEA. WHY DRY?",
+    "sfx": "sub_hit",
+    "section": {}
+   }
+  },
+  {
+   "text": "About two thirds of the country is vulnerable to flooding.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-low",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "⅔ COULD FLOOD",
+    "sfx": "pop",
+    "areas": [
+     {
+      "poly": [
+       [
+        3.4,
+        51.3
+       ],
+       [
+        4.0,
+        51.9
+       ],
+       [
+        4.6,
+        52.5
+       ],
+       [
+        4.7,
+        52.95
+       ],
+       [
+        5.3,
+        53.4
+       ],
+       [
+        6.9,
+        53.45
+       ],
+       [
+        6.6,
+        52.6
+       ],
+       [
+        5.9,
+        52.3
+       ],
+       [
+        5.4,
+        51.85
+       ],
+       [
+        4.5,
+        51.6
+       ],
+       [
+        3.9,
+        51.25
+       ]
+      ],
+      "fill": "yellow"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The lowest point, Zuidplaspolder, sits seven metres below sea level.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-low",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Zuidplaspolder",
+      "at": [
+       4.62,
+       52.02
+      ],
+      "hot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "−7 m",
+    "sfx": "tick",
+    "section": {
+     "depth": "−7 m"
+    }
+   }
+  },
+  {
+   "text": "On a winter night in nineteen fifty-three, sea water flooded one thousand three hundred sixty-five square kilometres of Dutch land.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1953",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 1365.0,
+     "unit": "km²",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1953: 1,365 km² FLOODED",
+    "sfx": "sub_hit",
+    "areas": [
+     {
+      "poly": [
+       [
+        3.45,
+        51.75
+       ],
+       [
+        3.9,
+        51.86
+       ],
+       [
+        4.4,
+        51.73
+       ],
+       [
+        4.62,
+        51.62
+       ],
+       [
+        4.3,
+        51.38
+       ],
+       [
+        3.9,
+        51.38
+       ],
+       [
+        3.55,
+        51.47
+       ]
+      ],
+      "fill": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "A government commission estimated that one thousand eight hundred thirty-five people died.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1953",
+    "regions": [],
+    "pins": [],
+    "counter": {
+     "from": 0.0,
+     "to": 1835.0,
+     "unit": "",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ESTIMATED 1,835 DEAD",
+    "sfx": null,
+    "areas": [
+     {
+      "poly": [
+       [
+        3.45,
+        51.75
+       ],
+       [
+        3.9,
+        51.86
+       ],
+       [
+        4.4,
+        51.73
+       ],
+       [
+        4.62,
+        51.62
+       ],
+       [
+        4.3,
+        51.38
+       ],
+       [
+        3.9,
+        51.38
+       ],
+       [
+        3.55,
+        51.47
+       ]
+      ],
+      "fill": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "It estimated that seventy thousand more had to be evacuated.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands-1953",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Zeeland",
+      "at": [
+       3.9,
+       51.55
+      ],
+      "hot": false
+     },
+     {
+      "name": "Rotterdam",
+      "at": [
+       4.48,
+       51.92
+      ],
+      "hot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 70000.0,
+     "unit": "",
+     "approx": false
+    },
+    "route": true,
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "70,000 EVACUATED",
+    "sfx": "tick",
+    "areas": [
+     {
+      "poly": [
+       [
+        3.45,
+        51.75
+       ],
+       [
+        3.9,
+        51.86
+       ],
+       [
+        4.4,
+        51.73
+       ],
+       [
+        4.62,
+        51.62
+       ],
+       [
+        4.3,
+        51.38
+       ],
+       [
+        3.9,
+        51.38
+       ],
+       [
+        3.55,
+        51.47
+       ]
+      ],
+      "fill": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "Two floods, in nineteen sixteen and nineteen fifty-three, gave rise to two great defences.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Afsluitdijk",
+      "at": [
+       4.75,
+       53.15
+      ],
+      "dot": false
+     },
+     {
+      "name": "Delta Works",
+      "at": [
+       3.35,
+       51.95
+      ],
+      "dot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1916, 1953: 2 DEFENCES",
+    "sfx": "pop",
+    "walls": [
+     {
+      "line": [
+       [
+        5.04,
+        52.935
+       ],
+       [
+        5.16,
+        52.99
+       ],
+       [
+        5.25,
+        53.03
+       ],
+       [
+        5.335,
+        53.073
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        3.69,
+        51.665
+       ],
+       [
+        3.705,
+        51.64
+       ],
+       [
+        3.73,
+        51.61
+       ],
+       [
+        3.745,
+        51.592
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        3.84,
+        51.765
+       ],
+       [
+        3.87,
+        51.745
+       ],
+       [
+        3.895,
+        51.725
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        4.025,
+        51.838
+       ],
+       [
+        4.06,
+        51.822
+       ],
+       [
+        4.095,
+        51.81
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        4.035,
+        51.957
+       ],
+       [
+        4.065,
+        51.951
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "text": "After nineteen sixteen, the Zuiderzee, an arm of the North Sea, was dammed off.",
+   "scene": {
+    "type": "map",
+    "plate": "zuiderzee",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Zuiderzee",
+      "at": [
+       5.35,
+       52.72
+      ],
+      "dot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "ZUIDERZEE DAMMED",
+    "sfx": "whoosh",
+    "walls": [
+     {
+      "line": [
+       [
+        5.04,
+        52.935
+       ],
+       [
+        5.16,
+        52.99
+       ],
+       [
+        5.25,
+        53.03
+       ],
+       [
+        5.335,
+        53.073
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "text": "The Afsluitdijk, finished in nineteen thirty-two, runs thirty-two kilometres across the water.",
+   "scene": {
+    "type": "map",
+    "plate": "zuiderzee",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Afsluitdijk",
+      "at": [
+       4.75,
+       53.15
+      ],
+      "dot": false
+     }
+    ],
+    "counter": {
+     "from": 0.0,
+     "to": 32.0,
+     "unit": "km",
+     "approx": false
+    },
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "AFSLUITDIJK: 32 km",
+    "sfx": "tick",
+    "walls": [
+     {
+      "line": [
+       [
+        5.04,
+        52.935
+       ],
+       [
+        5.16,
+        52.99
+       ],
+       [
+        5.25,
+        53.03
+       ],
+       [
+        5.335,
+        53.073
+       ]
+      ],
+      "drawn": true
+     }
+    ]
+   }
+  },
+  {
+   "text": "After nineteen fifty-three came the Delta Works in the southwest.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Delta Works",
+      "at": [
+       3.35,
+       51.95
+      ],
+      "dot": false
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "DELTA WORKS",
+    "sfx": "whoosh",
+    "walls": [
+     {
+      "line": [
+       [
+        3.69,
+        51.665
+       ],
+       [
+        3.705,
+        51.64
+       ],
+       [
+        3.73,
+        51.61
+       ],
+       [
+        3.745,
+        51.592
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        3.84,
+        51.765
+       ],
+       [
+        3.87,
+        51.745
+       ],
+       [
+        3.895,
+        51.725
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        4.025,
+        51.838
+       ],
+       [
+        4.06,
+        51.822
+       ],
+       [
+        4.095,
+        51.81
+       ]
+      ]
+     },
+     {
+      "line": [
+       [
+        4.035,
+        51.957
+       ],
+       [
+        4.065,
+        51.951
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "text": "They took from nineteen fifty-four to nineteen ninety-seven to build.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1954–1997",
+    "sfx": "tick",
+    "walls": [
+     {
+      "line": [
+       [
+        3.69,
+        51.665
+       ],
+       [
+        3.705,
+        51.64
+       ],
+       [
+        3.73,
+        51.61
+       ],
+       [
+        3.745,
+        51.592
+       ]
+      ],
+      "drawn": true
+     },
+     {
+      "line": [
+       [
+        3.84,
+        51.765
+       ],
+       [
+        3.87,
+        51.745
+       ],
+       [
+        3.895,
+        51.725
+       ]
+      ],
+      "drawn": true
+     },
+     {
+      "line": [
+       [
+        4.025,
+        51.838
+       ],
+       [
+        4.06,
+        51.822
+       ],
+       [
+        4.095,
+        51.81
+       ]
+      ],
+      "drawn": true
+     },
+     {
+      "line": [
+       [
+        4.035,
+        51.957
+       ],
+       [
+        4.065,
+        51.951
+       ]
+      ],
+      "drawn": true
+     }
+    ]
+   }
+  },
+  {
+   "text": "American civil engineers named them one of the seven wonders of the modern world.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "stamp": "MODERN WONDER",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "MODERN WONDER",
+    "sfx": "stamp",
+    "walls": [
+     {
+      "line": [
+       [
+        3.69,
+        51.665
+       ],
+       [
+        3.705,
+        51.64
+       ],
+       [
+        3.73,
+        51.61
+       ],
+       [
+        3.745,
+        51.592
+       ]
+      ],
+      "drawn": true
+     },
+     {
+      "line": [
+       [
+        3.84,
+        51.765
+       ],
+       [
+        3.87,
+        51.745
+       ],
+       [
+        3.895,
+        51.725
+       ]
+      ],
+      "drawn": true
+     },
+     {
+      "line": [
+       [
+        4.025,
+        51.838
+       ],
+       [
+        4.06,
+        51.822
+       ],
+       [
+        4.095,
+        51.81
+       ]
+      ],
+      "drawn": true
+     },
+     {
+      "line": [
+       [
+        4.035,
+        51.957
+       ],
+       [
+        4.065,
+        51.951
+       ]
+      ],
+      "drawn": true
+     }
+    ]
+   }
+  },
+  {
+   "text": "But walls can fail, so how safe is the country meant to be?",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "stamp": "?",
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "HOW SAFE?",
+    "sfx": "sub_hit",
+    "section": {
+     "breach": true
+    }
+   }
+  },
+  {
+   "text": "Where a flood would cost many lives or great damage, the defences must meet stricter standards.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [
+     {
+      "name": "Amsterdam",
+      "at": [
+       4.9,
+       52.37
+      ],
+      "hot": true
+     },
+     {
+      "name": "The Hague",
+      "at": [
+       4.3,
+       52.08
+      ],
+      "hot": true
+     },
+     {
+      "name": "Rotterdam",
+      "at": [
+       4.48,
+       51.92
+      ],
+      "hot": true
+     }
+    ],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "STRICTER WHERE MORE AT STAKE",
+    "sfx": "pop"
+   }
+  },
+  {
+   "text": "The goal is that nobody's yearly chance of drowning, anywhere in the Netherlands, exceeds one in a hundred thousand.",
+   "scene": {
+    "type": "map",
+    "plate": "netherlands",
+    "regions": [],
+    "pins": [],
+    "zoom": [
+     1.0,
+     1.0
+    ],
+    "onscreen": "1 IN 100,000 A YEAR",
+    "sfx": "riser"
+   }
+  },
+  {
+   "text": "Follow for more.",
+   "scene": {
+    "type": "end",
+    "onscreen": "FOLLOW FOR MORE",
+    "sfx": "whoosh"
+   }
+  }
+ ],
+ "captions": true
+}
