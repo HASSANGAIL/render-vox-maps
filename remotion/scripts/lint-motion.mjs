@@ -19,10 +19,13 @@ const landKm2 = (area, country) => {
   return km;
 };
 let fail = 0;
+/** The caption chip on screen (two lines at most). Words and people under it are lost, so nothing may end up there. */
+const CHIP = {x0: 130, x1: 950, y0: 1318, y1: 1440};
+const underChip = (x, y, w, up, down) => x + w / 2 > CHIP.x0 && x - w / 2 < CHIP.x1 && y + down > CHIP.y0 && y - up < CHIP.y1;
 for (const id of process.argv.slice(2)) {
   const dir = join(root, '..', 'videos', id), read = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
   const video = read('video.json'), timing = read('timing.json'), fps = video.fps || 60, bad = [];
-  const plans = m.buildModel(video, timing, fps).plans;
+  const plansModel = m.buildModel(video, timing, fps), plans = plansModel.plans;
   let same = 0, plate = null;
   for (const p of plans) {
     const n = 's' + String(p.span.index + 1).padStart(2, '0'), secs = p.span.duration / fps, words = timing.lines[p.span.index].words ?? [], s = p.scene;
@@ -49,6 +52,24 @@ for (const id of process.argv.slice(2)) {
         const walk = (o, at) => { if (Array.isArray(o)) o.forEach((x, j) => walk(x, `${at}[${j}]`)); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (typeof v === 'string' && ['on', 'end', 'off', 'move', 'cross', 'dim', 'litOn', 'litEnd', 'goOn', 'count', 'hot', 'stampOn', 'tear', 'shake'].includes(k)) on(v, `set ${at}.${k}`); else walk(v, `${at}.${o.do ?? k}`); } };
         walk(shot.items, 'items'); walk(shot.cam ?? [], 'cam');
         (shot.items ?? []).forEach((it) => { if (it.do === 'page') (it.lineOn ?? []).forEach((v) => on(v, 'set page line')); for (const n of [it.icon, ...(it.swap ?? []).map((q) => q.icon)]) if (n && !m.hasIcon(n)) bad.push(`${n} no such picture`); });
+      }
+      if (shot.kind === 'set') {
+        const stops = shot.cam?.length ? shot.cam : [{}];
+        for (const it of shot.items) for (const c of stops) {
+          const z = c.zoom ?? 1, sx = (x) => 540 + z * (x - (c.x ?? 540)), sy = (y) => 800 + z * (y - (c.y ?? 800)), what = it.do === 'crowd' ? `the last row of ${it.n}` : `"${it.text ?? it.value}"`;
+          const hit = it.do === 'crowd' ? sy(it.box[3]) > 1262 && sy(it.box[1]) < CHIP.y1
+            : it.do === 'text' ? underChip(sx(it.x ?? 540), sy(it.y ?? 800), it.text.length * (it.size ?? 74) * 0.5 * z, (it.size ?? 74) * 0.6 * z, (it.size ?? 74) * 0.4 * z) : false;
+          if (hit) { bad.push(`${n} the caption covers ${what}`); break; }
+        }
+      }
+      if (shot.kind === 'stage') {
+        const geom = plansModel.getGeom(shot.plate);
+        for (const a of shot.acts) if (a.do === "label" && a.text) for (const [j, c] of shot.cam.entries()) {
+          if (a.off !== undefined && j) continue; // gone before the camera gets there
+          const q = geom.project(a.at), f = geom.project(c.look); if (!q || !f) continue;
+          const size = a.size ?? 52, x = m.ANCHOR.x + c.zoom * (q[0] - f[0]) + (a.dx ?? 0), y = m.ANCHOR.y + c.zoom * (q[1] - f[1]) - (c.dy ?? 0) + (a.dy ?? 0);
+          if (underChip(x, y, a.text.length * size * 0.5, size * 0.8, size * 0.3)) { bad.push(`${n} the caption covers the map label "${a.text}" (camera stop ${j + 1})`); break; }
+        }
       }
       const len = (p.shots[i + 1]?.at ?? (p.span.duration * 30) / fps) - at;
       if (len < 45) bad.push(`${n} ${shot.kind} is only ${(len / 30).toFixed(1)} s`);
