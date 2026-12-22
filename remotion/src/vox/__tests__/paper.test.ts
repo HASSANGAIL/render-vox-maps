@@ -73,13 +73,13 @@ test('every plate a script names has a frame (no silent world fallback)', async 
       const s = l.scene;
       if (!s || s.type !== 'map' || !s.plate) continue;
       const pins = (s.pins ?? []).length;
-      if (!(s.plate in PLATE_PRESETS) && pins < 2 && !(s.regions ?? []).length) missing.push(`${d}:${s.plate}`);
+      if (!(s.plate in PLATE_PRESETS) && !v.plates?.[s.plate]?.bbox && !v.plates?.[s.plate]?.center && pins < 2 && !(s.regions ?? []).length) missing.push(`${d}:${s.plate}`);
     }
   }
   assert.deepEqual(missing, []);
 });
 
 test('tile rows never run wider than the frame', async () => {
-  const {TILE_MAX_W} = await import('../paper.tsx');
+  const {TILE_MAX_W} = await import('../format.ts');
   assert.ok(TILE_MAX_W <= 1040);
 });

@@ -7,3 +7,6 @@ export {calloutArrow} from './arrow.ts';
 export {COLORS_PAPER} from './theme.ts';
 export {regionPolygons} from './geo/build.ts';
 export {plateFocusIds} from './geo/plates.ts';
+export {isRegion, silhouette} from './geo/build.ts';
+export {cueFound} from './plan.ts';
+export {ANCHOR as LAYOUT_ANCHOR, FIG} from './theme.ts';
