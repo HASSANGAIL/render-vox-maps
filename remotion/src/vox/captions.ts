@@ -5,7 +5,7 @@ import type {TimingData, TimingWord} from './types.ts';
 export type CaptionLike = Caption;
 
 export type CaptionWord = {text: string; startMs: number; endMs: number};
-export type CaptionPage = {line: number; startMs: number; endMs: number; words: CaptionWord[]};
+export type CaptionPage = {line: number; startMs: number; endMs: number; words: CaptionWord[]; /** Gone by then at the latest. */ until?: number};
 
 const validWord = (w: TimingWord | undefined): w is TimingWord =>
   !!w &&
@@ -116,7 +116,7 @@ export const pageAt = (pages: CaptionPage[], ms: number, holdMs = 450): CaptionP
   for (let i = 0; i < pages.length; i++) {
     const p = pages[i];
     const next = pages[i + 1];
-    const until = Math.min(next ? next.startMs : Infinity, p.endMs + holdMs);
+    const until = Math.min(next ? next.startMs : Infinity, p.until ?? Infinity, p.endMs + holdMs);
     if (ms >= p.startMs && ms < until) return p;
   }
   return null;

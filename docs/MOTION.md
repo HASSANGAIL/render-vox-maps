@@ -21,6 +21,12 @@ that had a camera move. A motion scene acts the sentence out, full frame; the ma
 | `flood` | The wave runs off and leaves the map; water enters at each breach and spreads over real land; night falls | Any area going under water |
 | `lights` | One lantern, pull back to exactly `total` lanterns, each goes out as the counter climbs | Deaths. Never tiles, bodies or figures |
 | `boats` | The dark lifts; boat after boat crosses the drowned village | Evacuation, people leaving by water |
+| `dike`, `depth` | The sea beside lower land in section, day or night; a gauge down to the lowest ground | Heights against sea level |
+| `waves`, `ride`, `gates`, `wonders`, `cities`, `oneIn` | Two dated waves and two walls; along a dam; a barrier built while years run; seven wonders; a wall that grows before a city; one light in 100,000 | Netherlands scenes, reusable by data |
+| `stage` | The real map as a stage: `cam` flies to a place on its word, `acts` change the land and the sea (`fill`, `blank`, `dots`, `waves`, `wall`, `route`, `label`, `num`, `mark`, `icon`, `still`, `cover`) | Every sentence about where |
+| `set` | A full-frame place (`field`, `sea`, `snow`, `mountain`, `town`, `desert`, `room`, `desk`, `space`, `water`) and `items` that act on words: `icon` (any of icons.tsx: drop, walk, fly, swap, cross, leave), `crowd`, `num`, `text`, `shape` (true-scale country), `tower`, `page` (stamp, tear), `calendar`, `tape` (years), `globe`, `clock`, `path`, `arrow`, `fx` | Every sentence that is not about where. No new code needed |
+
+All fields with their meaning: `src/vox/types.ts` (`StageAct`, `SetItem`). Effects step back to 45 % under spoken words (`duckAt`).
 
 `at`, `breakOn`, `dateOn`, `countOn`, `countEnd`, `counter.on` and `sounds[].on` are spoken words (hyphens as written in
 timing.json: "sixty-five"); `npm run lint:motion <id>` stops on a word that is not said.

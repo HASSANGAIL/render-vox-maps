@@ -119,7 +119,69 @@ export type FloodShot = {
 /** One light per person, exactly `total`; each goes out as the counter climbs. */
 export type LightsShot = {kind: 'lights'; at?: On; total: number; countOn?: On; countEnd?: On; unit?: string; source?: string};
 export type BoatsShot = {kind: 'boats'; at?: On};
-export type MotionShot = StormShot | FloodShot | LightsShot | BoatsShot;
+/** The sea beside land that lies lower, in section. Day: the camera sinks from the boat to the roofs. `night`: the dike cracks on its word. */
+export type DikeShot = {kind: 'dike'; at?: On; night?: boolean; levelOn?: On; hitOn?: On; crackOn?: On; label?: string};
+/** Down beside the wall of water, metre by metre, to the lowest ground. */
+export type DepthShot = {kind: 'depth'; at?: On; metres: number; from?: On; to?: On; enter?: 'iris'};
+/** Two floods rear up with their years; two walls answer them. */
+export type WavesShot = {kind: 'waves'; at?: On; years: [string, string]; on1?: On; on2?: On; riseOn?: On; wall1?: On; wall2?: On};
+/** Along a dam to the horizon; the length counts up on the sign we follow. */
+export type RideShot = {kind: 'ride'; at?: On; to: number; unit: string; from?: On; end?: On; stone?: string; stoneOn?: On; enter?: 'iris'};
+/** A storm barrier goes up while the years run. */
+export type GatesShot = {kind: 'gates'; at?: On; y0: number; y1: number; firstOn?: On; from?: On; end?: On};
+/** The seven wonders of the modern world (ASCE), the Dutch works first. */
+export type WondersShot = {kind: 'wonders'; at?: On; nameOn?: On; backOn?: On; litOn?: On};
+/** Farms behind a low wall, a city whose wall grows. */
+export type CitiesShot = {kind: 'cities'; at?: On; livesOn?: On; damageOn?: On; growOn?: On};
+/** One light in `of`, in the shape of a country. */
+export type OneInShot = {kind: 'oneIn'; at?: On; of: number; unit?: string; region: string; plate: string; hero: LonLat; look: LonLat; zoom?: number; backOn?: On; oneOn?: On; endOn?: On};
+/** The real map as a stage: `cam` = stops the camera flies to on their words, `acts` = what happens to the land and the sea. */
+export type StageStop = {on?: On; look: LonLat; zoom: number; /** Beats the flight takes. */ beats?: number; /** Moves the place down the frame, screen px. */ dy?: number};
+export type LandColour = 'mustard' | 'yellow' | 'ink' | 'cream' | 'grey' | 'hatch';
+export type StageAct = {/** Word it starts on (missing = from the start). */ on?: On; /** Word it is finished by. */ end?: On; /** Word it goes away on. */ off?: On} & (
+  | {do: 'blank'; region: string | string[]}
+  | {do: 'fill'; region?: string | string[]; poly?: LonLat[]; /** Spreads from these places; none = fades in whole. */ from?: LonLat[]; reach?: number; color?: LandColour; water?: boolean}
+  | {do: 'dots'; /** Specks in the sea round this land. */ region: string | string[]; n: number; /** The first one shows here and the rest follow outwards. */ from?: LonLat; /** How far off the coast, degrees. */ spread?: number; /** Size on screen, px. */ size?: number; color?: LandColour; box?: [LonLat, LonLat]}
+  | {do: 'still'; box: [LonLat, LonLat]; poly?: LonLat[]; /** Water the atlas shows as land today. */ also?: LonLat[]; color?: LandColour}
+  | {do: 'waves'; at: LonLat; /** Compass bearing they run to. */ dir?: number; length?: number; width?: number; n?: number; speed?: number}
+  | {do: 'wall'; line: LonLat[]; /** false = drawn from one end. */ both?: boolean; width?: number}
+  | {do: 'route'; line: LonLat[]; icon?: string; size?: number; bend?: number; solid?: boolean; turn?: boolean}
+  | {do: 'cover'; line: LonLat[]; width: number}
+  | {do: 'label'; at: LonLat; text: string; size?: number; dx?: number; dy?: number; sea?: boolean; tag?: boolean; type?: boolean; light?: boolean; spaced?: boolean}
+  | {do: 'num'; at: LonLat; text?: string; from?: number; to?: number; pre?: string; digits?: number; plain?: boolean; size?: number; dx?: number; dy?: number; light?: boolean; type?: boolean; sea?: boolean; spaced?: boolean}
+  | {do: 'mark'; at: LonLat; x?: boolean}
+  | {do: 'icon'; at: LonLat; icon: string; size?: number; dx?: number; dy?: number}
+);
+export type StageShot = {kind: 'stage'; at?: On; plate: string; cam: StageStop[]; acts: StageAct[]; night?: boolean; wash?: boolean; dusk?: boolean; enter?: 'iris'; /** Creep between flights, share per second. */ push?: number};
+/** A full-frame stage from data alone: a place, and things that act in it on spoken words. */
+export type SetPlace = 'field' | 'sea' | 'snow' | 'mountain' | 'town' | 'desert' | 'room' | 'desk' | 'space' | 'water';
+type SetBase = {
+  /** Word it comes in on (missing = there from the start). */ on?: On; /** Word it is finished by / the move ends on. */ end?: On; /** Word it goes away on. */ off?: On; leave?: 'fade' | 'shrink' | 'up' | 'down' | 'left' | 'right';
+  x?: number; y?: number; enter?: 'pop' | 'drop' | 'rise' | 'left' | 'right' | 'fade' | 'grow' | 'none';
+  /** Moves here, from the word `move` to the word `end` (or for `beats`). */ to?: [number, number]; move?: On; beats?: number; /** Height of the arc of the move, px. */ hop?: number;
+  rot?: number; /** Shakes the picture: true = on arrival, or a word. */ shake?: boolean | On; /** Where the dust rises under a drop. */ base?: number; /** Stays on the glass, not in the camera's world. */ glass?: boolean; /** Drawn behind the ground or the water, so it stands in it. */ behind?: boolean;
+};
+export type SetItem = SetBase & (
+  | {do: 'icon'; icon: string; size?: number; gait?: 'idle' | 'walk' | 'float' | 'fly' | 'shiver' | 'spin' | 'still'; flip?: boolean; swap?: {on: On; icon: string}[]; cross?: On; dim?: On; scaleTo?: number; halo?: boolean; shadow?: boolean; label?: string; labelSize?: number; tag?: boolean; max?: number}
+  | {do: 'crowd'; n: number; box: [number, number, number, number]; icon?: string; cols?: number; lit?: number; litOn?: On; litEnd?: On; go?: number; goOn?: On; goTo?: 'left' | 'right'}
+  | {do: 'num'; value: number; from?: number; count?: On; size?: number; pre?: string; post?: string; unit?: string; digits?: number; plain?: boolean; max?: number; light?: boolean}
+  | {do: 'text'; text: string; size?: number; tag?: boolean; type?: boolean; max?: number; light?: boolean}
+  | {do: 'shape'; region: string; /** Width px, or `km`: one scale for several shapes. */ w?: number; km?: number; fill?: string; hot?: On; scaleTo?: number; label?: string; labelIn?: boolean; labelSize?: number; tag?: boolean}
+  | {do: 'tower'; h: number; w?: number; fill?: string; text?: string; label?: string; size?: number; labelSize?: number}
+  | {do: 'page'; title: string; lines?: string[]; lineOn?: (On | undefined)[]; icon?: string; w?: number; h?: number; size?: number; stamp?: string; stampOn?: On; tear?: On}
+  | {do: 'calendar'; leaves: {top: string; big: string; sub?: string; hot?: boolean; on?: On}[]; w?: number}
+  | {do: 'tape'; marks: {at: number; on?: On; label?: string; text?: string}[]; from?: number; span?: number; size?: number}
+  | {do: 'globe'; r?: number; turn: {lon: number; lat?: number; zoom?: number; on?: On; beats?: number; spin?: number}[]; drift?: number; lit?: {region: string | string[]; color?: string; on?: On}[]; lines?: {pts: LonLat[]; on?: On; beats?: number; icon?: string; flip?: boolean}[]; marks?: {at: LonLat; label?: string; on?: On}[]}
+  | {do: 'clock'; r?: number; from: number; hour: number; /** Share of the dial swept in yellow (90 s = 1.5 turns is drawn as minutes elsewhere). */ sweep?: number}
+  | {do: 'path'; d: string; fill?: string; stroke?: string; width?: number; k?: number; len?: number; dash?: boolean}
+  | {do: 'arrow'; a: [number, number]; b: [number, number]; size?: number; both?: boolean}
+  | {do: 'fx'; kind: 'rain' | 'snow' | 'smoke' | 'fire' | 'birds' | 'burst' | 'coins' | 'dark'; n?: number; size?: number; a?: number}
+);
+export type SetShot = {kind: 'set'; at?: On; place: SetPlace; night?: boolean; sun?: boolean; rough?: boolean; ground?: number; cam?: {on?: On; x?: number; y?: number; zoom?: number; beats?: number}[]; items: SetItem[]; enter?: 'iris'};
+export type MotionShot = SetShot | StormShot | FloodShot | LightsShot | BoatsShot | DikeShot | DepthShot | WavesShot | RideShot | GatesShot | WondersShot | CitiesShot | OneInShot | StageShot;
+/** The fields of a shot that name a spoken word. */
+export const SHOT_CUES = ['breakOn', 'dateOn', 'countOn', 'countEnd', 'levelOn', 'hitOn', 'crackOn', 'from', 'to', 'on1', 'on2', 'riseOn', 'wall1', 'wall2', 'end', 'stoneOn', 'firstOn', 'nameOn', 'backOn', 'litOn', 'livesOn', 'damageOn', 'growOn', 'oneOn', 'endOn'] as const;
+export const shotPlate = (s: MotionShot): string | null => (s.kind === 'flood' || s.kind === 'stage' || s.kind === 'oneIn' ? s.plate : null);
 export type SoundCue = {file: string; on?: On; volume?: number};
 export type MotionScene = {
   type: 'motion'; shots: MotionShot[]; counter?: CounterSpec & {y?: number; /** Beats it runs. */ run?: number};

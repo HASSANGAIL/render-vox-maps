@@ -32,14 +32,27 @@ for (const id of process.argv.slice(2)) {
       same = p.plate === plate ? same + secs : secs;
       plate = p.plate;
       if (same > 6) bad.push(`${n} the same map for ${same.toFixed(1)} s in a row`);
+    } else if (p.kind === 'motion') {
+      for (const [i, {shot, at}] of p.shots.entries()) {
+        const sec = ((p.shots[i + 1]?.at ?? (p.span.duration * 30) / fps) - at) / 30, on = shot.plate ?? null;
+        same = on && on === plate ? same + sec : sec;
+        plate = on;
+        if (shot.kind === 'stage' && same > 8.5) bad.push(`${n} the same map for ${same.toFixed(1)} s in a row`);
+      }
     } else plate = null;
     if (p.kind !== 'motion') continue;
     const on = (v, what) => { if (v !== undefined && !m.cueFound(words, v)) bad.push(`${n} ${what}: "${v}" is not said in this line`); };
     p.shots.forEach(({shot, at}, i) => {
-      for (const k of ['at', 'breakOn', 'dateOn', 'countOn', 'countEnd']) on(shot[k], `${shot.kind}.${k}`);
+      for (const k of ['at', ...m.SHOT_CUES]) if (typeof shot[k] !== 'number') on(shot[k], `${shot.kind}.${k}`);
+      if (shot.kind === 'stage') [...shot.acts, ...shot.cam].forEach((a, j) => { for (const k of ['on', 'end', 'off']) on(a[k], `stage ${a.do ?? 'stop'} ${j + 1} ${k}`); });
+      if (shot.kind === 'set') {
+        const walk = (o, at) => { if (Array.isArray(o)) o.forEach((x, j) => walk(x, `${at}[${j}]`)); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (typeof v === 'string' && ['on', 'end', 'off', 'move', 'cross', 'dim', 'litOn', 'litEnd', 'goOn', 'count', 'hot', 'stampOn', 'tear', 'shake'].includes(k)) on(v, `set ${at}.${k}`); else walk(v, `${at}.${o.do ?? k}`); } };
+        walk(shot.items, 'items'); walk(shot.cam ?? [], 'cam');
+        (shot.items ?? []).forEach((it) => { if (it.do === 'page') (it.lineOn ?? []).forEach((v) => on(v, 'set page line')); for (const n of [it.icon, ...(it.swap ?? []).map((q) => q.icon)]) if (n && !m.hasIcon(n)) bad.push(`${n} no such picture`); });
+      }
       const len = (p.shots[i + 1]?.at ?? (p.span.duration * 30) / fps) - at;
       if (len < 45) bad.push(`${n} ${shot.kind} is only ${(len / 30).toFixed(1)} s`);
-      if (len > 180) bad.push(`${n} ${shot.kind} holds one form for ${(len / 30).toFixed(1)} s`);
+      if (len > (['oneIn', 'cities', 'stage', 'waves', 'set'].includes(shot.kind) ? 225 : 180)) bad.push(`${n} ${shot.kind} holds one form for ${(len / 30).toFixed(1)} s`);
       if (shot.kind === 'flood' && s.counter?.unit === 'km\u00b2') {
         const km = landKm2(shot.area, shot.country);
         if (!shot.country) bad.push(`${n} flood: name the country (country: "NLD") so the drawn area can be measured`);

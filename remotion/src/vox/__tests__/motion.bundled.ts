@@ -34,7 +34,7 @@ test('the count only climbs, starts at nothing much and lands exactly', () => {
 test('the dike breaks, and its sound plays, on the spoken word', () => {
   const p = buildModel(video, timing, 60).plans[0] as MotionPlan;
   assert.equal(p.kind, 'motion');
-  assert.equal(Math.round(p.shots[0].cues.breakOn), 49); // "flooded" at 1.8 s, 5 beats early
+  assert.equal(Math.round(p.shots[0].cues.breakOn!), 49); // "flooded" at 1.8 s, 5 beats early
   assert.equal(p.sounds[0].at, p.shots[0].cues.breakOn);
   assert.equal(Math.round(p.counterAt), 13);
 });

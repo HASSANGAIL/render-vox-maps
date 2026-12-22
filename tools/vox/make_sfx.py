@@ -45,3 +45,16 @@ for a in np.arange(0.25, s - 0.5, 0.997):
     for _ in range(7):
         m = int(SR * 0.05); j = i + int(SR * (0.25 + 0.45 * R.random())); f = 700 + 900 * R.random(); q = np.arange(m) / SR; w = np.sin(2 * np.pi * (f * q + 2600 * q ** 2)) * np.exp(-q * 90) * 0.16; x[j:j + m] += w[:len(x[j:j + m])]
 save("oars", fade(x, 0.25, 0.5), 0.5)
+# open sea in daylight: slow swells
+s = 6.0; save("sea_day", fade((band(noise(s), 110, 620) * 1.1 + band(noise(s), 900, 3800) * 0.22) * (0.25 + slow(s, 0.9) ** 1.6), 0.3, 0.8), 0.42)
+# a wave breaks on a wall
+s = 1.9; t = tt(s); save("wave_hit", fade(np.sin(2 * np.pi * (62 * t - 12 * t ** 2)) * np.exp(-t * 7) * 0.9 + band(noise(s), 150, 1400) * np.minimum(1, t / 0.03) * np.exp(-t * 3.4) * 1.5 + band(noise(s), 1800, 6000) * np.minimum(1, t / 0.12) * np.exp(-t * 2.6) * 0.5, 0.004, 0.5), 0.7)
+# a stone set on a wall, and a steel gate coming down
+s = 0.32; t = tt(s); save("stone_set", fade(np.sin(2 * np.pi * (118 * t - 70 * t ** 2)) * np.exp(-t * 22) + band(noise(s), 260, 1500) * np.exp(-t * 48) * 0.8, 0.002, 0.1), 0.6)
+s = 0.9; t = tt(s); save("gate_drop", fade(np.sin(2 * np.pi * (70 * t - 16 * t ** 2)) * np.exp(-t * 7) * 1.2 + sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * a for f, d, a in [(311, 12, .22), (487, 15, .16), (823, 20, .1)]) + band(noise(s), 300, 2600) * np.exp(-t * 26) * 0.9, 0.002, 0.3), 0.7)
+# a wall going up, course on course
+s = 1.5; x = np.zeros(int(round(SR * s))); n = int(SR * 0.3); q = np.arange(n) / SR
+for i, a in enumerate(np.linspace(0.02, 1.0, 9)): j = int(a * SR); x[j:j + n] += (np.sin(2 * np.pi * ((104 + 5 * i) * q - 60 * q ** 2)) * np.exp(-q * 22) + band(R.standard_normal(n), 260, 1500) * np.exp(-q * 48) * 0.8) * (0.7 + 0.04 * i)
+save("wall_rise", fade(x, 0.002, 0.2), 0.6)
+# driving along the dam: wind and tyres
+s = 6.0; save("road_wind", fade(band(noise(s), 70, 300) * 1.3 + band(noise(s), 500, 1500) * 0.35 * (0.6 + 0.4 * slow(s, 3)), 0.25, 0.7), 0.4)

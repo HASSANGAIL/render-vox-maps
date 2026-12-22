@@ -36,7 +36,7 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
       {model.plans.map((plan, i) => {
         const next = model.plans[i + 1];
         // hard cuts everywhere; the last map shot keeps playing under the end card (same screen)
-        const extra = plan.kind === 'map' && next?.kind === 'end' ? next.span.duration : 0;
+        const extra = plan.kind !== 'end' && next?.kind === 'end' ? next.span.duration : 0;
         const duration = Math.max(1, Math.min(plan.span.duration + extra, durationInFrames - plan.span.from));
         return (
           <Sequence key={plan.span.index} name={`${plan.span.index + 1} ${plan.kind}`} from={plan.span.from} durationInFrames={duration}>
@@ -56,7 +56,7 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
         plan.kind === 'motion'
           ? plan.sounds.map((s, i) => (
               <Sequence key={'snd' + plan.span.index + '-' + i} name={`sound ${s.file}`} from={plan.span.from + Math.round((s.at * fps) / 30)} layout="none">
-                <Html5Audio src={staticFile(`sfx/${s.file}.wav`)} volume={s.volume} />
+                <Html5Audio src={staticFile(`sfx/${s.file}.wav`)} volume={(q) => s.volume * model.duck((plan.span.from + Math.round((s.at * fps) / 30) + q) / fps)} />
               </Sequence>
             ))
           : [],
@@ -67,7 +67,7 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
         if (!sfx) return null;
         return (
           <Sequence key={'sfx' + plan.span.index} name={`sfx ${sfx}`} from={plan.span.from + (plan.kind === 'map' ? Math.round((mainCue(plan) * fps) / 30) : 0)} layout="none">
-            <Html5Audio src={staticFile(`sfx/${sfx}.wav`)} volume={0.3} />
+            <Html5Audio src={staticFile(`sfx/${sfx}.wav`)} volume={(q) => 0.3 * model.duck((plan.span.from + (plan.kind === 'map' ? Math.round((mainCue(plan) * fps) / 30) : 0) + q) / fps)} />
           </Sequence>
         );
       })}
