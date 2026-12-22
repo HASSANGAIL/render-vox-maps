@@ -5,6 +5,7 @@ import {Captions} from './Captions.tsx';
 import {EndCard} from './EndCard.tsx';
 import {useVoxFonts} from './fonts.ts';
 import {MapSceneView} from './MapScene.tsx';
+import {MotionSceneView} from './motion/MotionScene.tsx';
 import {buildModel} from './model.ts';
 import {mainCue} from './plan.ts';
 import {PAPER, resolveSfx} from './theme.ts';
@@ -41,6 +42,8 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
           <Sequence key={plan.span.index} name={`${plan.span.index + 1} ${plan.kind}`} from={plan.span.from} durationInFrames={duration}>
             {plan.kind === 'map' ? (
               <MapSceneView plan={plan} geom={model.getGeom(plan.plate)} image={plateImages?.[plan.plate] ?? null} narration={narration} ends={extra > 0} />
+            ) : plan.kind === 'motion' ? (
+              <MotionSceneView plan={plan} getGeom={model.getGeom} images={plateImages} />
             ) : (
               <EndCard text={plan.scene.onscreen} />
             )}
@@ -49,7 +52,17 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
       })}
       {video?.captions === true ? <Captions pages={model.pages} /> : null}
       {voiceFile ? <Html5Audio name="Voice" src={staticFile(voiceFile)} volume={1} /> : null}
+      {model.plans.flatMap((plan) =>
+        plan.kind === 'motion'
+          ? plan.sounds.map((s, i) => (
+              <Sequence key={'snd' + plan.span.index + '-' + i} name={`sound ${s.file}`} from={plan.span.from + Math.round((s.at * fps) / 30)} layout="none">
+                <Html5Audio src={staticFile(`sfx/${s.file}.wav`)} volume={s.volume} />
+              </Sequence>
+            ))
+          : [],
+      )}
       {model.plans.map((plan) => {
+        if (plan.kind === 'motion') return null;
         const sfx = resolveSfx(plan.scene.sfx);
         if (!sfx) return null;
         return (

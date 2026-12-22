@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// Motion rules on the data of any Vox video, before a render: node scripts/lint-motion.mjs <video-id>   exit 1 on a failure
+import {build} from 'esbuild';
+import {existsSync, mkdtempSync, readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {dirname, join, resolve} from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), root = resolve(here, '..');
+const out = join(mkdtempSync(join(tmpdir(), 'mlint-')), 'm.mjs');
+await build({entryPoints: [join(root, 'src/vox/preview-entry.ts')], bundle: true, format: 'esm', platform: 'node', outfile: out, logLevel: 'error'});
+const m = await import(pathToFileURL(out).href);
+let fail = 0;
+for (const id of process.argv.slice(2)) {
+  const dir = join(root, '..', 'videos', id), read = (f) => JSON.parse(readFileSync(join(dir, f), 'utf8'));
+  const video = read('video.json'), timing = read('timing.json'), fps = video.fps || 60, bad = [];
+  const plans = m.buildModel(video, timing, fps).plans;
+  let same = 0, plate = null;
+  for (const p of plans) {
+    const n = 's' + String(p.span.index + 1).padStart(2, '0'), secs = p.span.duration / fps, words = timing.lines[p.span.index].words ?? [], s = p.scene;
+    if (p.kind === 'map') {
+      const still = Math.abs(p.cam.z1 / p.cam.z0 - 1) < 0.03 && Math.hypot(p.cam.f1[0] - p.cam.f0[0], p.cam.f1[1] - p.cam.f0[1]) < 20;
+      if (still) bad.push(`${n} the camera stands still for ${secs.toFixed(1)} s`);
+      same = p.plate === plate ? same + secs : secs;
+      plate = p.plate;
+      if (same > 6) bad.push(`${n} the same map for ${same.toFixed(1)} s in a row`);
+    } else plate = null;
+    if (p.kind !== 'motion') continue;
+    const on = (v, what) => { if (v !== undefined && !m.cueFound(words, v)) bad.push(`${n} ${what}: "${v}" is not said in this line`); };
+    p.shots.forEach(({shot, at}, i) => {
+      for (const k of ['at', 'breakOn', 'dateOn', 'countOn', 'countEnd']) on(shot[k], `${shot.kind}.${k}`);
+      const len = (p.shots[i + 1]?.at ?? (p.span.duration * 30) / fps) - at;
+      if (len < 45) bad.push(`${n} ${shot.kind} is only ${(len / 30).toFixed(1)} s`);
+      if (len > 180) bad.push(`${n} ${shot.kind} holds one form for ${(len / 30).toFixed(1)} s`);
+      if (shot.kind === 'lights' && !shot.source) bad.push(`${n} a number of deaths needs its source on screen`);
+    });
+    on(s.counter?.on, 'counter');
+    (s.sounds ?? []).forEach((q) => { on(q.on, 'sound ' + q.file); if (!existsSync(join(root, 'public/sfx', q.file + '.wav'))) bad.push(`${n} no sound file ${q.file}`); });
+  }
+  if (bad.length) fail = 1;
+  console.log(`${id}: ${bad.length ? 'FAIL' : 'ok'}${bad.map((b) => '\n  x ' + b).join('')}`);
+}
+process.exitCode = fail;

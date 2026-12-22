@@ -1,0 +1,39 @@
+# Motion scenes (22 Dec 2026)
+
+Hassan on the Netherlands video: "it feels like a picture we talk over or write on; I want motion and a change of form".
+Measured (`tools/vox/motioncheck.py`): 65 of its 79 seconds did not move at all, 16 seconds in one stretch. Causes: 14 of
+the 15 map scenes had `zoom: [1, 1]`, six scenes in a row used one plate, and the film check only looked at scenes
+that had a camera move. A motion scene acts the sentence out, full frame; the map is one shot among others.
+
+```json
+"scene": {"type": "motion",
+  "shots": [
+    {"kind": "storm", "date": "1953", "dateOn": "nineteen", "breakOn": "flooded"},
+    {"kind": "flood", "at": "hundred", "plate": "netherlands-1953", "zoom": [1.15, 2.3], "look": [4.12, 51.63],
+     "area": [[lon, lat], ...], "breaches": [[lon, lat], ...], "label": {"text": "ZEELAND", "at": [3.8, 51.95]}}],
+  "counter": {"to": 1365, "unit": "km²", "on": "sixty-five", "run": 30},
+  "sounds": [{"file": "dike_break", "on": "flooded", "volume": 0.8}]}
+```
+
+| Shot | What it shows | Use it for |
+|---|---|---|
+| `storm` | Village at night behind a dike; whip to the sea; the dike breaks on `breakOn`; a wave covers the frame | A flood, a dam or dike failing |
+| `flood` | The wave runs off and leaves the map; water enters at each breach and spreads over real land; night falls | Any area going under water |
+| `lights` | One lantern, pull back to exactly `total` lanterns, each goes out as the counter climbs | Deaths. Never tiles, bodies or figures |
+| `boats` | The dark lifts; boat after boat crosses the drowned village | Evacuation, people leaving by water |
+
+`at`, `breakOn`, `dateOn`, `countOn`, `countEnd`, `counter.on` and `sounds[].on` are spoken words (hyphens as written in
+timing.json: "sixty-five"); `npm run lint:motion <id>` stops on a word that is not said.
+Drawing parts to build new shots from: `src/vox/motion/kit.tsx` (Water, Wind, Sleet, Cloud, House, Mill, Tree, Fence, Lantern, Boat).
+
+## Rules
+1. No second stands still. Something in the picture moves all the time, and the camera never stops dead.
+2. Show the event, not its label. If the sentence has a verb, the picture does the verb on that word.
+3. The form changes at least every 5 s (side view, map from above, field of lights, boats), not only the text.
+4. Cuts are carried by one thing that goes across: the wave, the dark, the lantern. No unrelated cuts.
+5. One big number a shot. A number of deaths is counted in lights, in plain type, with its source, then a quiet second.
+6. Full-frame shots carry no FIG card; subtitles and one number are the only text.
+7. Palette stays cream, ink, mustard. No music, no church or cross, no women, no bodies.
+
+Check: `python3 -I tools/vox/motioncheck.py out/<id>.mp4 videos/<id> --gate`.
+Sounds are made by `tools/vox/make_sfx.py` from filtered noise: nothing to license.

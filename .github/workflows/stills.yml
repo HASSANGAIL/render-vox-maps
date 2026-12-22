@@ -52,6 +52,8 @@ jobs:
           ID: ${{ steps.pick.outputs.id }}
           FRAMES: ${{ steps.pick.outputs.frames }}
         run: node render-vox.mjs "$ID" --still "$FRAMES" --out "$GITHUB_WORKSPACE/out/check"
+      - name: Number print of every still (compare renderers from the log)
+        run: python -I tools/vox/stillprint.py out/check
       - uses: actions/upload-artifact@v4
         with:
           name: check-${{ steps.pick.outputs.name }}

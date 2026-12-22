@@ -26,7 +26,9 @@ mkdirSync(out, {recursive: true});
 const focusIds = [...new Set(video.lines.flatMap((l) => (l.scene?.regions ?? []).map((r) => r.id)))];
 const OCEANS = [['ATLANTIC OCEAN', -42, 33], ['PACIFIC OCEAN', -140, 30], ['ARCTIC OCEAN', -100, 80], ['INDIAN OCEAN', 78, -20],
   ['Hudson Bay', -86, 59], ['Gulf of Mexico', -90, 25], ['Caribbean Sea', -75, 15], ['Mediterranean Sea', 18, 35], ['North Sea', 3, 56]];
-const plates = [...new Set(model.plans.filter((p) => p.kind === 'map').map((p) => p.plate))];
+// motion scenes: a 'flood' shot sits on a real plate too
+const floods = model.plans.flatMap((p) => (p.kind === 'motion' ? p.scene.shots.filter((x) => x.kind === 'flood') : []));
+const plates = [...new Set([...model.plans.filter((p) => p.kind === 'map').map((p) => p.plate), ...floods.map((x) => x.plate)])];
 // no region named anywhere: the story plate's own country is the focus (geo/plates.ts PLATE_FOCUS)
 // layout 'cards': the plate is painted bare; each scene lights its own regions (src/vox/MapLayers.tsx)
 const cards = video.layout === 'cards';
@@ -37,6 +39,7 @@ for (const name of plates) {
   const g = model.getGeom(name);
   let zMin = Infinity, zMax = 0;
   for (const p of plans) for (const f of [0, p.span.duration - 1]) { const c = m.cameraAt(p.cam, f, p.span.duration); zMin = Math.min(zMin, c.z); zMax = Math.max(zMax, c.z); }
+  for (const x of floods.filter((q) => q.plate === name)) for (const v of x.zoom ?? [1.1, 2.2]) { zMin = Math.min(zMin, v); zMax = Math.max(zMax, v); }
   const res = g.res;
   const focus = focusIds.map((fid) => ({id: fid, d: g.regionPath(fid), polys: m.regionPolygons(fid, res)}));
   const inFocus = (ll) => focus.some((f) => f.polys.length && geoContains({type: 'MultiPolygon', coordinates: f.polys}, ll));

@@ -109,8 +109,25 @@ export type CardSpec = CardBase &
 /** `depth`: the tag on the land (e.g. "−7 m"); `breach`: the sea pours over a broken dike. */
 export type SectionSpec = {depth?: string; breach?: boolean};
 
+/** Motion scenes (22 Dec 2026): the sentence acted out full frame, instead of a label on a map. docs/MOTION.md */
+export type StormShot = {kind: 'storm'; at?: On; /** The word the dike breaks on. */ breakOn?: On; /** Year in the sky, and its word. */ date?: string; dateOn?: On};
+export type FloodShot = {
+  kind: 'flood'; at?: On; plate: string; /** Outline of the flooded land (clipped to real land). */ area: LonLat[];
+  /** Where the water comes in; each opens in turn. */ breaches: LonLat[]; look: LonLat; zoom?: [number, number];
+  /** Spread of the water from one breach, plate px. */ reach?: number; label?: {text: string; at: LonLat}; /** false = no nightfall at the end. */ dusk?: boolean;
+};
+/** One light per person, exactly `total`; each goes out as the counter climbs. */
+export type LightsShot = {kind: 'lights'; at?: On; total: number; countOn?: On; countEnd?: On; unit?: string; source?: string};
+export type BoatsShot = {kind: 'boats'; at?: On};
+export type MotionShot = StormShot | FloodShot | LightsShot | BoatsShot;
+export type SoundCue = {file: string; on?: On; volume?: number};
+export type MotionScene = {
+  type: 'motion'; shots: MotionShot[]; counter?: CounterSpec & {y?: number; /** Beats it runs. */ run?: number};
+  sounds?: SoundCue[]; onscreen?: string; sfx?: string | null;
+};
+
 export type EndScene = {type: 'end'; onscreen?: string; sfx?: string | null};
-export type Scene = MapScene | EndScene;
+export type Scene = MapScene | MotionScene | EndScene;
 
 export type VideoLine = {text?: string; scene?: Scene};
 

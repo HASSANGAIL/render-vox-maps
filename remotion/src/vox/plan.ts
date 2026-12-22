@@ -6,7 +6,7 @@ import {sanitizeZoom} from './camera.ts';
 import {isLonLat} from './geo/plate.ts';
 import {ANCHOR} from './theme.ts';
 import type {SceneSpan} from './timeline.ts';
-import type {EndScene, Fill, LineSpec, LonLat, MapScene, On, TimingWord, VideoData} from './types.ts';
+import type {EndScene, Fill, LineSpec, LonLat, MapScene, MotionScene, MotionShot, On, TimingWord, VideoData} from './types.ts';
 
 export type PlateUsage = {
   name: string;
@@ -41,6 +41,17 @@ export const collectPlates = (video: VideoData): Map<string, PlateUsage> => {
   let prev: string | null = null;
   for (const line of video?.lines ?? []) {
     const scene = line?.scene;
+    if (scene?.type === 'motion') {
+      for (const s of scene.shots ?? []) {
+        if (s.kind !== 'flood') continue;
+        const [z0, z1] = sanitizeZoom(s.zoom ?? [1.1, 2.2]);
+        const u = plates.get(s.plate) ?? {name: s.plate, pins: [], hotRegionIds: [], otherRegionIds: [], hasLatline: false, zMin: 1, zMax: 1};
+        plates.set(s.plate, u);
+        u.zMin = Math.min(u.zMin, z0, z1);
+        u.zMax = Math.max(u.zMax, z0, z1);
+      }
+      continue;
+    }
     if (!scene || scene.type !== 'map') continue;
     const name = plateNameOf(scene, prev);
     prev = name;
@@ -132,7 +143,24 @@ export type MapPlan = {
   dflt: {stamp: number};
 };
 export type EndPlan = {kind: 'end'; span: SceneSpan; scene: EndScene};
-export type ScenePlan = MapPlan | EndPlan;
+/** A motion scene: beats (30 fps, from the scene's start) at which each shot and each event inside it begins. */
+export type MotionPlan = {
+  kind: 'motion'; span: SceneSpan; scene: MotionScene; counterAt: number;
+  shots: {shot: MotionShot; at: number; cues: Record<'breakOn' | 'dateOn' | 'countOn' | 'countEnd', number>}[];
+  sounds: {file: string; at: number; volume: number}[];
+};
+export type ScenePlan = MapPlan | MotionPlan | EndPlan;
+
+const motionPlan = (span: SceneSpan, scene: MotionScene, beats: number, cue: MapPlan['cue']): MotionPlan => ({
+  kind: 'motion', span, scene,
+  counterAt: scene.counter ? cue(scene.counter.on, 6) : 0,
+  shots: (scene.shots ?? []).map((shot, i) => {
+    const at = i === 0 ? 0 : cue(shot.at, (beats * i) / scene.shots.length);
+    const o = shot as {breakOn?: On; dateOn?: On; countOn?: On; countEnd?: On};
+    return {shot, at, cues: {breakOn: cue(o.breakOn, at + 40), dateOn: cue(o.dateOn, at + 6), countOn: cue(o.countOn, at + 40), countEnd: cue(o.countEnd, beats * 0.85)}};
+  }),
+  sounds: (scene.sounds ?? []).map((s) => ({file: s.file, at: cue(s.on, 0), volume: s.volume ?? 0.3})),
+});
 
 const centroid = (pts: [number, number][]): [number, number] => [
   pts.reduce((s, p) => s + p[0], 0) / pts.length,
@@ -148,6 +176,13 @@ export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomL
   let prev: MapPlan | null = null; // previous map scene, if it directly precedes on the same plate
   for (const span of spans) {
     const scene = span.scene;
+    if (scene.type === 'motion') {
+      const tw = opts.words?.(span.index) ?? {words: [], start: 0};
+      const beats = (span.duration * 30) / (opts.fps ?? 30);
+      plans.push(motionPlan(span, scene, beats, (on, d) => cueBeat(tw.words, tw.start, beats, on, d)));
+      prev = null;
+      continue;
+    }
     if (scene.type !== 'map') {
       plans.push({kind: 'end', span, scene: {...(scene as EndScene), type: 'end'}});
       prev = null;
