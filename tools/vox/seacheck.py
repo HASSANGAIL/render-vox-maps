@@ -10,6 +10,7 @@ Four rules, measured on the plate shrunk to phone size (so thin lines count only
 import json, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw
+from landmarks import wet
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Image.MAX_IMAGE_PIXELS = None
 
@@ -18,6 +19,11 @@ def lab(rgb):
     x = v @ np.array([[.4124, .2126, .0193], [.3576, .7152, .1192], [.1805, .0722, .9505]]) / np.array([.95047, 1, 1.08883])
     f = np.where(x > .008856, np.cbrt(x), 7.787 * x + 16 / 116)
     return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+def rings_of(d):
+    for sub in re.split(r"(?=M)", d or ""):
+        n = re.findall(r"-?\d+(?:\.\d+)?(?:e-?\d+)?", sub)
+        if len(n) >= 6: yield np.array(n, float).reshape(-1, 2).tolist(), True
 
 def mask(P, keys, size):
     c = P["clip"]; k = size[0] / (c["x1"] - c["x0"]); im = Image.new("L", size, 0); dr = ImageDraw.Draw(im)
@@ -31,10 +37,13 @@ def main(vid, folder=None):
     folder = folder or f"{ROOT}/remotion/public/videos/{vid}/plates"; bad = []
     video = json.load(open(f"{ROOT}/videos/{vid}/video.json")); seen_sea = False
     shots = [s for l in video["lines"] for s in (l.get("scene") or {}).get("shots", [])]
+    IDX, drawn = json.load(open(f"{folder}/index.json")), 0
     day = {s.get("plate") for s in shots if not s.get("night")}; allp = {s.get("plate") for s in shots}
     for name in sorted(f[:-4] for f in os.listdir(folder) if f.endswith(".jpg")):
         if name in allp and name not in day: print(f"  - {name}: night shots only, drawn without the sheet"); continue
         P = json.load(open(f"{folder}/{name}.json")); W = 300; H = round(W * (P["clip"]["y1"] - P["clip"]["y0"]) / (P["clip"]["x1"] - P["clip"]["x0"]))
+        P["land_marks"] = (IDX.get(name) or {}).get("land"); w, n = wet(P, rings_of); drawn += n
+        if w: bad.append(f"{name}: {len(w)} land drawings stand in the water: " + ", ".join(f"{q[0]} at {q[1]:.0f},{q[2]:.0f}" for q in w[:4]))
         img = lab(np.asarray(Image.open(f"{folder}/{name}.jpg").convert("RGB").resize((W, H), Image.BOX)))
         land = mask(P, [P["land"]], (W, H)) & ~mask(P, [P["lakes"]], (W, H)); hot = mask(P, P["focus"], (W, H)) & land; sea, plain = ~land, land & ~hot
         if sea.mean() < .04 or land.mean() < .02: print(f"  - {name}: one kind only, nothing to tell apart"); continue
@@ -55,7 +64,7 @@ def main(vid, folder=None):
         if de < 25: bad.append(f"countries filled {c} are only {de:.0f} from the colour of the sea (25 needed)")
     named = bool(video.get("seaLabels")) or any(a.get("sea") for s in shots for a in s.get("acts", []) if a.get("do") == "label") or any(n.get("sea") for s in shots for n in s.get("names", []))
     if seen_sea and any(s.get("kind") in ("stage", "flood") for s in shots) and not named: bad.append("the sea is never named on a map")
-    print(f"{vid}: {'FAIL' if bad else 'sea and land read apart'}"); [print("  x", b) for b in bad]
+    print(f"{vid}: {'FAIL' if bad else 'sea and land read apart'}, {drawn} land drawings"); [print("  x", b) for b in bad]
     return not bad
 
 if __name__ == "__main__": sys.exit(0 if main(*sys.argv[1:3]) else 1)

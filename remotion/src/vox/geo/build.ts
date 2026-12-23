@@ -196,6 +196,8 @@ export type PlateGeom = {
   water: {d: string; width: number}[];
   /** Plate pixel for a place, or null if it cannot be shown on this plate. */
   project: (p: unknown) => [number, number] | null;
+  /** plate px back to [lon, lat] (the plate painter reads real heights there) */
+  unproject: (p: [number, number]) => [number, number] | null;
   /** Plate-pixel points along a parallel, west to east. */
   parallel: (lat: number) => [number, number][];
   regionPath: (id: unknown) => string;
@@ -280,7 +282,8 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
   const lakePolys: PolygonCoords[] = [];
   for (const l of LAKES) {
     const diag = Math.hypot(l.b[2] - l.b[0], l.b[3] - l.b[1]);
-    if (diag * reach < 7) continue;
+    const area = l.c.reduce((q, poly) => q + Math.abs(poly[0].reduce((a, p, i, r) => { const n = r[(i + 1) % r.length]; return a + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2, 0) * Math.cos((((l.b[1] + l.b[3]) / 2) * Math.PI) / 180) * reach * reach;
+    if (diag * reach < 7 || (l.r > 1 && area < 220)) continue; // a scatter of tiny lakes reads as dirt on the map
     if (reach < 60 && l.r > 3) continue;
     lakePolys.push(...l.c);
   }
@@ -383,6 +386,7 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     rivers,
     water,
     project,
+    unproject: (p) => { const q = projection.invert?.(p); return q && Number.isFinite(q[0]) && Number.isFinite(q[1]) ? [q[0], q[1]] : null; },
     parallel,
     regionPath,
     linePts,

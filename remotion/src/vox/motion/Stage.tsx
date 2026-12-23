@@ -11,6 +11,8 @@ import {Icon} from '../icons.tsx';
 import type {IconName} from '../icons.tsx';
 import {H, NIGHT, W, clamp01, mix, n1, out3, path, seg, smooth} from './kit.tsx';
 import type {P} from './kit.tsx';
+import {Land} from './Land.tsx';
+import type {Clear} from './Land.tsx';
 import {Wash} from './Storm.tsx';
 
 export type Beat = {on: number; end?: number; off?: number};
@@ -221,6 +223,20 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
   const wet = !night && geom.lakes && !shot.acts.some((a) => a.do === 'still') ? geom.lakes : '', cut = wet !== '' && !!image;
   const isFill = (a: StageAct) => a.do === 'blank' || a.do === 'fill', lastFill = shot.acts.map(isFill).lastIndexOf(true);
   const lakes = wet && !cut && lastFill >= 0 ? <path key="lakes" d={wet} fill={PAPER.sea} stroke={PAPER.ink} strokeWidth={2.4 * px} strokeLinejoin="round" /> : null;
+  // the land's own drawings: over the country colours, under the water of a flood and under everything on the glass
+  const live = (i: number) => f >= acts[i].on - 6 && f <= (acts[i].off ?? 1e9) + 6, land = !night && image?.land ? image.land : null;
+  const room: Clear[] = !land ? [] : shot.acts.flatMap((a, i): Clear[] => {
+    if (!live(i) || !('at' in a) || a.do === 'waves') return [];
+    const p = scr(pj(a.at)), x = p[0] + ('dx' in a ? a.dx ?? 0 : 0), y = p[1] + ('dy' in a ? a.dy ?? 0 : 0);
+    if (a.do === 'label') { const s = a.size ?? 52, w = a.text.length * s * 0.28 + 16; return [[x, y - s * 0.3, w, s * 0.55 + 6], ...(a.tag && a.dy ? [[p[0], (p[1] + y) / 2, 14, Math.abs(a.dy) / 2] as Clear] : [])]; }
+    if (a.do === 'num') { const s = a.size ?? 190, n = (a.pre ?? '').length + String(a.to ?? a.text ?? '').length + (a.to !== undefined ? (a.text ?? '').length : 0); return [[x, y - s * 0.32, n * s * 0.3 + 20, s * 0.6]]; }
+    if (a.do === 'mark') return [[p[0], p[1], 34, 34]];
+    if (a.do === 'icon') { const s = (a.size ?? 220) * 0.45; return [[x, y, s, s]]; }
+    return [];
+  });
+  const track: P[] = !land ? [] : shot.acts.flatMap((a, i): P[] => { if (!live(i) || (a.do !== 'route' && a.do !== 'wall')) return []; const l = a.do === 'route' ? bend(a.line.map(pj), a.bend ?? 0) : a.line.map(pj), n = 40; return Array.from({length: n + 1}, (_, q) => scr(along(l, q / n).p)); });
+  const isSoil = (a: StageAct) => isFill(a) && !(a.do === 'fill' && (a.water || a.color === 'ink')), split = shot.acts.map(isSoil).lastIndexOf(true) + 1;
+  const drawn = (a: StageAct, i: number) => <React.Fragment key={i}>{cut && isFill(a) ? <g clipPath={`url(#${uid}dry)`}>{ground(a, acts[i], i)}</g> : ground(a, acts[i], i)}{i === lastFill ? lakes : null}</React.Fragment>;
   const fade = shot.dusk ? smooth(seg(f, len - 10, len)) * 0.94 : 0;
   return (
     <>
@@ -228,7 +244,9 @@ export const Stage: React.FC<{f: number; len: number; shot: StageShot; acts: Bea
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
         <defs><clipPath id={uid + 'land'}><path d={geom.land} /></clipPath>{cut && lastFill >= 0 ? <clipPath id={uid + 'dry'}><path clipRule="evenodd" d={'M-20000 -20000H20000V20000H-20000Z' + wet} /></clipPath> : null}<Hatch id={uid + 'h'} k={0.62} /></defs>
         {image && !night ? null : <g><rect width={W} height={H} fill={night ? NIGHT.sky : PAPER.sea} /><g transform={cam}><path d={geom.land} fill={night ? '#4A4238' : PAPER.land} stroke={ink} strokeWidth={3 * px} /><path d={geom.borders} fill="none" stroke={ink} strokeWidth={2 * px} strokeDasharray={`${n1(9 * px)} ${n1(7 * px)}`} opacity={0.6} /></g></g>}
-        <g transform={cam}>{shot.acts.map((a, i) => <React.Fragment key={i}>{cut && isFill(a) ? <g clipPath={`url(#${uid}dry)`}>{ground(a, acts[i], i)}</g> : ground(a, acts[i], i)}{i === lastFill ? lakes : null}</React.Fragment>)}</g>
+        <g transform={cam}>{shot.acts.map((a, i) => (land && (i >= split || !isSoil(a)) ? null : drawn(a, i)))}</g>
+        {land ? <Land image={image!} z={z} scr={scr} cam={cam} uid={uid} keep={room} line={track} geomLand={geom.land} geomLakes={geom.lakes} /> : null}
+        {land ? <g transform={cam}>{shot.acts.map((a, i) => (i >= split || !isSoil(a) ? drawn(a, i) : null))}</g> : null}
         {shot.acts.map((a, i) => (a.do === 'dots' ? glass(a, acts[i], i) : null))}
         {shot.acts.map((a, i) => (a.do === 'dots' ? null : glass(a, acts[i], i)))}
         {fade > 0 ? <rect width={W} height={H} fill={NIGHT.sky} opacity={fade} /> : null}

@@ -229,13 +229,13 @@ export const SetStage: React.FC<{f: number; len: number; shot: SetShot; cue: Cue
         <g key={j} transform={extra?.tf} opacity={extra?.op}>
           <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={lv[j].hot ? PAPER.tag : '#FBF9F3'} stroke={PAPER.inkDeep} strokeWidth={7} />
           <rect x={-w / 2} y={-h / 2} width={w} height={h * 0.24} fill={PAPER.inkDeep} />
-          <Txt x={0} y={-h / 2 + h * 0.17} size={w * 0.13} text={lv[j].top} night mono max={w - 50} />
-          <Txt x={0} y={h * (lv[j].sub ? 0.2 : 0.27)} size={w * 0.5} text={lv[j].big} night={false} max={w - 60} />
+          <Txt x={0} y={-h / 2 + h * 0.195} size={Math.min(w * 0.11, (w * 0.84) / (lv[j].top.length * 0.62))} text={lv[j].top} night mono max={w - 50} />
+          <Txt x={0} y={h * (lv[j].sub ? 0.2 : 0.27)} size={Math.min(w * 0.42, (w * 0.84) / (lv[j].big.length * 0.7))} text={lv[j].big} night={false} max={w - 60} />
           {lv[j].sub ? <Txt x={0} y={h * 0.42} size={w * 0.115} text={lv[j].sub!} night={false} type max={w - 50} /> : null}
         </g>
       );
       const u = seg(f, at[cur], at[cur] + 13);
-      return wrap(X, Y + 5 * Math.sin(t * 0.09 + i), <g><rect x={-w / 2 + 16} y={-h / 2 + 22} width={w} height={h} fill="#1F1C19" opacity={0.3} />{leaf(cur)}{cur > 0 && u < 1 ? leaf(cur - 1, {tf: `translate(${n1(-560 * u * u)} ${n1(-160 * Math.sin(u * 2.4) + 900 * u * u * u)}) rotate(${n1(-58 * u)})`, op: 1 - u * u * u}) : null}<g stroke={PAPER.inkDeep} strokeWidth={10} fill={PAPER.card}>{[-0.28, 0.28].map((k) => <rect key={k} x={w * k - 13} y={-h / 2 - 34} width={26} height={66} rx={13} />)}</g></g>, 1.2 * Math.sin(t * 0.07));
+      return wrap(X, Y + 5 * Math.sin(t * 0.09 + i), <g><rect x={-w / 2 + 16} y={-h / 2 + 22} width={w} height={h} fill="#1F1C19" opacity={0.3} />{leaf(cur)}{cur > 0 && u < 1 ? leaf(cur - 1, {tf: `translate(${n1(-560 * u * u)} ${n1(-160 * Math.sin(u * 2.4) + 900 * u * u * u)}) rotate(${n1(-58 * u)})`, op: 1 - u * u * u}) : null}<g stroke={PAPER.inkDeep} strokeWidth={10} fill={PAPER.card}>{[-0.28, 0.28].map((k) => <rect key={k} x={w * k - 11} y={-h / 2 - w * 0.075} width={22} height={w * 0.13} rx={11} />)}</g></g>, 1.2 * Math.sin(t * 0.07));
     }
     if (it.do === 'tape') { // the years run under a fixed needle
       const m = it.marks, at = m.map((k, j) => cue(k.on, j * 22)); let v = it.from ?? m[0].at - 20;

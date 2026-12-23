@@ -212,7 +212,9 @@ export type VideoData = {
 };
 
 /** A plate painted by tools/vox/plates.py, in plate pixels (= screen px at zoom 1). */
-export type PlateImage = {href: string; x: number; y: number; w: number; h: number};
+/** The engraving of a plate's land (tools/vox/landmarks.py): rivers as [zoom they come in at, path], towns as [x, y, kind, zoom, 0], and pen strokes by kind in squares of `cell` plate px; a long zoom has two sets, `pen` is one screen px at the zoom a set is drawn for. */
+export type PlateLand = {rivers: [number, string][]; marks: [number, number, string, number, number][]; cell: number; sets: {pen: number; from?: number; to?: number; ink: Record<string, Record<string, string>>}[]};
+export type PlateImage = {href: string; x: number; y: number; w: number; h: number; land?: PlateLand};
 
 export type TimingWord = {w: string; start: number; end: number};
 export type TimingLine = {i?: number; start: number; end: number; words?: TimingWord[]};

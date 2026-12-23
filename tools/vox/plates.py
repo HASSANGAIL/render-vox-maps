@@ -8,6 +8,8 @@ import glob, json, math, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as nd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from landmarks import landmarks
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FONTS = f"{ROOT}/remotion/public/fonts"
@@ -32,9 +34,10 @@ def noise(h, w, scale, octaves, seed):
         amp *= .5; scale /= 2
     return (out - out.min()) / (out.max() - out.min() + 1e-6)
 
+def scale(P): return min(3.0, max(1.2, max(1.0, P["zMax"]) * 1.05)) * float(os.environ.get("PLATE_SCALE", "1"))  # image px per plate px; 2 for 4K renders
+
 def paint(path):
-    P = json.load(open(path)); c = P["clip"]
-    zmax = max(1.0, P["zMax"]); S = min(3.0, max(1.2, zmax * 1.05)) * float(os.environ.get("PLATE_SCALE", "1"))  # 2 for 4K renders
+    P = json.load(open(path)); c = P["clip"]; S = scale(P)
     k = S / max(0.5, P["zRef"])            # image px per screen px at the plate's typical zoom
     W = int((c["x1"] - c["x0"]) * S); H = int((c["y1"] - c["y0"]) * S)
     tf = lambda v: [((x - c["x0"]) * S, (y - c["y0"]) * S) for x, y in v]
@@ -128,5 +131,7 @@ if __name__ == "__main__":
     index = {}
     for p in sorted(glob.glob(f"{ROOT}/remotion/public/videos/{vid}/plates/*.json")):
         if p.endswith("index.json"): continue
-        index[os.path.basename(p)[:-5]] = paint(p)
+        name = os.path.basename(p)[:-5]; index[name] = paint(p) if os.environ.get("MARKS_ONLY") != "1" else json.load(open(f"{os.path.dirname(p)}/index.json"))[name]
+        det = landmarks(json.load(open(p)), rings); index[name].pop("ink", None); index[name].pop("land", None)
+        if det: index[name]["land"] = det; print(f"        {len(json.dumps(det)) // 1024} KB")
     json.dump(index, open(f"{ROOT}/remotion/public/videos/{vid}/plates/index.json", "w"), indent=1)

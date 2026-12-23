@@ -9,6 +9,7 @@ import type {FloodShot, PlateImage} from '../types.ts';
 import {H, NIGHT, W, mix, n1, out3, path, seg, smooth} from './kit.tsx';
 import type {P} from './kit.tsx';
 import {Wash} from './Storm.tsx';
+import {Land} from './Land.tsx';
 
 /** The outline with its straight edges broken up, so the water's edge reads as water and not as a drawn box. */
 const ragged = (pts: P[]): P[] => pts.flatMap((a, i) => {
@@ -61,6 +62,7 @@ export const Flood: React.FC<{f: number; len: number; shot: FloodShot; geom: Pla
           <clipPath id="fl-wet"><path d={all || 'M0 0'} clipRule="nonzero" /></clipPath>
         </defs>
         {image ? null : <g transform={cam}><path d={geom.land} fill={PAPER.mustard} stroke={PAPER.ink} strokeWidth={2 * px} /></g>}
+        {image?.land ? <Land image={image} z={z} scr={scr} cam={cam} uid="fl" geomLand={geom.land} geomLakes={geom.lakes} keep={[...(label && shot.label ? [{p: label, n: shot.label.text.length * 17}] : []), ...(shot.names ?? []).flatMap((q) => { const p = geom.project(q.at); return p ? [{p, n: q.text.length * (q.size ?? 60) * 0.3}] : []; })].map(({p, n}) => { const [x, y] = scr(p as P); return [x, y - 16, n + 16, 40] as [number, number, number, number]; })} /> : null}
         {/* the storm pushes the sea at the coast: engraved crests running in from the north-west */}
         <g transform={cam} fill="none" stroke={PAPER.ink} strokeLinecap="round" opacity={0.75}>
           {Array.from({length: 26}, (_, i) => {
