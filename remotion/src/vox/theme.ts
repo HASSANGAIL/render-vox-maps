@@ -107,6 +107,10 @@ export const PAPER = {
   tag: '#ECB730',
   card: '#F4F1E9',
   shadow: 'rgba(30,25,15,0.42)',
+  /** Real maps: land is always the lightest tone, sea always this lined mid tone (tools/vox/plates.py paints the same). */
+  land: '#F4EFE2',
+  sea: '#A89F87',
+  seaNear: '#9A9078',
 } as const;
 
 export const FONT_SERIF = 'VoxCaslon';

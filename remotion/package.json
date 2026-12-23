@@ -5,6 +5,7 @@
     "vox": "node render-vox.mjs",
     "test": "node --test src/vox/__tests__/*.test.ts && node scripts/test-cards.mjs",
     "lint:video": "node scripts/lint-video.mjs",
+    "lint:motion": "node scripts/lint-motion.mjs",
     "typecheck": "tsc --noEmit",
     "build-geo": "node scripts/build-geo.mjs"
   },

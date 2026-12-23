@@ -5,6 +5,7 @@ import {Captions} from './Captions.tsx';
 import {EndCard} from './EndCard.tsx';
 import {useVoxFonts} from './fonts.ts';
 import {MapSceneView} from './MapScene.tsx';
+import {MotionSceneView} from './motion/MotionScene.tsx';
 import {buildModel} from './model.ts';
 import {mainCue} from './plan.ts';
 import {PAPER, resolveSfx} from './theme.ts';
@@ -35,12 +36,14 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
       {model.plans.map((plan, i) => {
         const next = model.plans[i + 1];
         // hard cuts everywhere; the last map shot keeps playing under the end card (same screen)
-        const extra = plan.kind === 'map' && next?.kind === 'end' ? next.span.duration : 0;
+        const extra = plan.kind !== 'end' && next?.kind === 'end' ? next.span.duration : 0;
         const duration = Math.max(1, Math.min(plan.span.duration + extra, durationInFrames - plan.span.from));
         return (
           <Sequence key={plan.span.index} name={`${plan.span.index + 1} ${plan.kind}`} from={plan.span.from} durationInFrames={duration}>
             {plan.kind === 'map' ? (
               <MapSceneView plan={plan} geom={model.getGeom(plan.plate)} image={plateImages?.[plan.plate] ?? null} narration={narration} ends={extra > 0} />
+            ) : plan.kind === 'motion' ? (
+              <MotionSceneView plan={plan} getGeom={model.getGeom} images={plateImages} />
             ) : (
               <EndCard text={plan.scene.onscreen} />
             )}
@@ -49,12 +52,22 @@ export const VoxShort: React.FC<VoxShortProps> = ({video, timing, voiceFile, pla
       })}
       {video?.captions === true ? <Captions pages={model.pages} /> : null}
       {voiceFile ? <Html5Audio name="Voice" src={staticFile(voiceFile)} volume={1} /> : null}
+      {model.plans.flatMap((plan) =>
+        plan.kind === 'motion'
+          ? plan.sounds.map((s, i) => (
+              <Sequence key={'snd' + plan.span.index + '-' + i} name={`sound ${s.file}`} from={plan.span.from + Math.round((s.at * fps) / 30)} layout="none">
+                <Html5Audio src={staticFile(`sfx/${s.file}.wav`)} volume={(q) => s.volume * model.duck((plan.span.from + Math.round((s.at * fps) / 30) + q) / fps)} />
+              </Sequence>
+            ))
+          : [],
+      )}
       {model.plans.map((plan) => {
+        if (plan.kind === 'motion') return null;
         const sfx = resolveSfx(plan.scene.sfx);
         if (!sfx) return null;
         return (
           <Sequence key={'sfx' + plan.span.index} name={`sfx ${sfx}`} from={plan.span.from + (plan.kind === 'map' ? Math.round((mainCue(plan) * fps) / 30) : 0)} layout="none">
-            <Html5Audio src={staticFile(`sfx/${sfx}.wav`)} volume={0.3} />
+            <Html5Audio src={staticFile(`sfx/${sfx}.wav`)} volume={(q) => 0.3 * model.duck((plan.span.from + (plan.kind === 'map' ? Math.round((mainCue(plan) * fps) / 30) : 0) + q) / fps)} />
           </Sequence>
         );
       })}

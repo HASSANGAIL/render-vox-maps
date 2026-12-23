@@ -83,6 +83,13 @@ jobs:
         env:
           ID: ${{ steps.pick.outputs.id }}
         run: python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
+      - name: Film check and stillness check
+        continue-on-error: true
+        env:
+          ID: ${{ steps.pick.outputs.id }}
+        run: |
+          python -I tools/vox/motioncheck.py "out/$ID.mp4" "videos/$ID" --gate
+          python -I tools/vox/filmcheck.py "out/$ID.mp4" "videos/$ID"
       # three separate artifacts, so the small ones download in seconds
       - uses: actions/upload-artifact@v4
         with:

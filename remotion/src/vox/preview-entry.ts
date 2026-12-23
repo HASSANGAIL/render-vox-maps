@@ -10,3 +10,5 @@ export {plateFocusIds} from './geo/plates.ts';
 export {isRegion, silhouette} from './geo/build.ts';
 export {cueFound} from './plan.ts';
 export {ANCHOR as LAYOUT_ANCHOR, FIG} from './theme.ts';
+export {SHOT_CUES, shotPlate} from './types.ts';
+export {hasIcon} from './icons.tsx';

@@ -108,6 +108,11 @@ const VIRTUAL_REGIONS: Record<string, [string, number, number, number, number]> 
   ALASKA: ['840', -180, 51, -129, 72],
 };
 
+/** A whole continent as one region: true-size comparisons need it as a single shape. */
+const GROUP_REGIONS: Record<string, string[]> = {
+  AFRICA: ['EGY', 'LBY', 'DZA', 'MAR', 'TUN', 'ESH', 'MRT', 'MLI', 'NER', 'TCD', 'SDN', 'SSD', 'ETH', 'ERI', 'DJI', 'SOM', 'Somaliland', 'KEN', 'UGA', 'TZA', 'RWA', 'BDI', 'COD', 'COG', 'GAB', 'CMR', 'CAF', 'NGA', 'BEN', 'TGO', 'GHA', 'BFA', 'CIV', 'LBR', 'SLE', 'GIN', 'GNB', 'SEN', 'GMB', 'AGO', 'ZMB', 'MWI', 'MOZ', 'ZWE', 'BWA', 'NAM', 'ZAF', 'LSO', 'SWZ', 'MDG', 'GNQ'],
+};
+
 const featuresById = (numeric: string, res: Res): CountryFeature[] =>
   countryFeatures(res).filter((f) => f.id !== undefined && String(f.id).padStart(3, '0') === numeric);
 
@@ -118,6 +123,7 @@ export const regionPolygons = (id: unknown, res: Res): PolygonCoords[] => {
   if (raw === '') return [];
   const key = raw.toUpperCase();
   if (EXTRA[key]) return EXTRA[key].c;
+  if (GROUP_REGIONS[key]) return GROUP_REGIONS[key].flatMap((r) => regionPolygons(r, res));
   const tryRes = (r: Res): PolygonCoords[] => {
     const virt = VIRTUAL_REGIONS[key];
     if (virt) {
@@ -190,6 +196,8 @@ export type PlateGeom = {
   water: {d: string; width: number}[];
   /** Plate pixel for a place, or null if it cannot be shown on this plate. */
   project: (p: unknown) => [number, number] | null;
+  /** plate px back to [lon, lat] (the plate painter reads real heights there) */
+  unproject: (p: [number, number]) => [number, number] | null;
   /** Plate-pixel points along a parallel, west to east. */
   parallel: (lat: number) => [number, number][];
   regionPath: (id: unknown) => string;
@@ -274,7 +282,8 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
   const lakePolys: PolygonCoords[] = [];
   for (const l of LAKES) {
     const diag = Math.hypot(l.b[2] - l.b[0], l.b[3] - l.b[1]);
-    if (diag * reach < 7) continue;
+    const area = l.c.reduce((q, poly) => q + Math.abs(poly[0].reduce((a, p, i, r) => { const n = r[(i + 1) % r.length]; return a + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2, 0) * Math.cos((((l.b[1] + l.b[3]) / 2) * Math.PI) / 180) * reach * reach;
+    if (diag * reach < 7 || (l.r > 1 && area < 220)) continue; // a scatter of tiny lakes reads as dirt on the map
     if (reach < 60 && l.r > 3) continue;
     lakePolys.push(...l.c);
   }
@@ -377,6 +386,7 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     rivers,
     water,
     project,
+    unproject: (p) => { const q = projection.invert?.(p); return q && Number.isFinite(q[0]) && Number.isFinite(q[1]) ? [q[0], q[1]] : null; },
     parallel,
     regionPath,
     linePts,
@@ -397,14 +407,15 @@ export const silhouette = (id: string): {d: string; w: number; h: number} | null
   if (polys.length) {
     const areas = polys.map((p) => ({p, a: geoArea({type: 'Polygon', coordinates: p} as GeoPermissibleObjects)})).sort((x, y) => y.a - x.a);
     const total = areas.reduce((x, y) => x + y.a, 0);
+    const group = !!GROUP_REGIONS[id.toUpperCase()];
     const main = areas[0].p;
-    const c = geoCentroid({type: 'Polygon', coordinates: main} as GeoPermissibleObjects);
+    const c = geoCentroid((group ? {type: 'MultiPolygon', coordinates: polys} : {type: 'Polygon', coordinates: main}) as GeoPermissibleObjects);
     let acc = 0;
     const keep: PolygonCoords[] = [];
     for (const {p, a} of areas) {
       if (acc > total * 0.995) break;
       acc += a;
-      if (geoDistance(geoCentroid({type: 'Polygon', coordinates: p} as GeoPermissibleObjects), c) < 0.45) keep.push(p);
+      if (geoDistance(geoCentroid({type: 'Polygon', coordinates: p} as GeoPermissibleObjects), c) < (group ? 1.2 : 0.45)) keep.push(p);
     }
     const proj = geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).scale(637.1).translate([0, 0]);
     const g = {type: 'MultiPolygon', coordinates: keep} as GeoPermissibleObjects;
