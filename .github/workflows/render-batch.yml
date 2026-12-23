@@ -2,14 +2,12 @@ name: render-batch
 # Renders every video under videos/ on a render-batch/** branch, one parallel job per video. No AI calls.
 # Per video: painted plates, 60 fps render, film check, review copy (720p, under 25 MB), check sheets.
 # Artifacts (1 day, never committed): review-<id>, check-<id>, <id> (full quality).
-# Optional hand-off: if the repo secret N8N_UPLOAD_URL is set (and N8N_UPLOAD_TOKEN), the full file is posted to it
-# (the owner's n8n uploads it to YouTube as PRIVATE), and after a 2xx answer the job deletes its full-quality artifact.
+# This workflow uploads nothing: a push can't carry a film's title, description and hashtags. Uploads are upload-private.yml.
 on:
   push:
     branches: ['render-batch/**']
 permissions:
   contents: read
-  actions: write
 concurrency:
   group: batch-${{ github.ref }}
   cancel-in-progress: true
@@ -95,25 +93,9 @@ jobs:
           retention-days: 1
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
-        id: full
         with:
           name: ${{ matrix.id }}
           path: out/*.mp4
           retention-days: 1
           if-no-files-found: error
           compression-level: 0
-      - name: Hand the full video to n8n (private YouTube upload), then delete it here
-        env:
-          N8N_UPLOAD_URL: ${{ secrets.N8N_UPLOAD_URL }}
-          N8N_UPLOAD_TOKEN: ${{ secrets.N8N_UPLOAD_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-          ARTIFACT_ID: ${{ steps.full.outputs.artifact-id }}
-        run: |
-          if [ -z "$N8N_UPLOAD_URL" ]; then echo "N8N_UPLOAD_URL not set: no upload, artifact stays for 1 day"; exit 0; fi
-          title=$(jq -r '.title // .id' "videos/$ID/video.json")
-          code=$(curl -sS -o /tmp/n8n.txt -w '%{http_code}' -X POST "$N8N_UPLOAD_URL" \
-            -H "Authorization: Bearer $N8N_UPLOAD_TOKEN" \
-            --form-string "id=$ID" --form-string "title=$title" --form-string "privacy=private" \
-            -F "video=@out/$ID.mp4;type=video/mp4")
-          echo "n8n answered $code"
-          if [[ "$code" =~ ^2 ]]; then gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" && echo "full artifact deleted"; else exit 1; fi
