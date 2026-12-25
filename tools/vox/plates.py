@@ -85,8 +85,8 @@ def paint(path):
     ph = np.abs(((F / (17 * k)) % 1) - 0.5) * 2
     ring = np.abs(((dw - 9.5 * k) / (13 * k)) % 1 - 0.5) * 2; open_sea = np.clip((dw - 46 * k) / (30 * k), 0, 1)
     over = lambda img, col, m, a: img * (1 - np.clip(m * a, 0, 1)[..., None]) + col * np.clip(m * a, 0, 1)[..., None]
-    img = over(img, INK, np.clip((ph - 0.78) / 0.2, 0, 1) * water * open_sea, 0.6)
-    img = over(img, INK, np.clip((ring - 0.74) / 0.2, 0, 1) * water * (dw > 16 * k) * np.clip((70 * k - dw) / (44 * k), 0, 1), 0.55)
+    img = over(img, INK, np.clip((ph - 0.78) / 0.2, 0, 1) * water * open_sea, 0.68)
+    img = over(img, INK, np.clip((ring - 0.74) / 0.2, 0, 1) * water * (dw > 16 * k) * np.clip((70 * k - dw) / (44 * k), 0, 1), 0.6)
     img = over(img, LAND, (dw <= 6.5 * k) * water, 0.95)                                    # surf: a clean light band, then one ring
     img = over(img, INK, np.exp(-((dw - 9.5 * k) ** 2) / (1.6 * k * k)) * water, 0.7)
     mus = np.broadcast_to(MUSTARD, (H, W, 3)) * (0.93 + 0.1 * noise(H, W, 20 * k, 3, 5))[..., None]
