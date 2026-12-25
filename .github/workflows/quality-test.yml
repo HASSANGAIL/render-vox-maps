@@ -16,7 +16,7 @@ jobs:
           - {name: old1080, scale: '1', plate: '1', args: '--old'}
           - {name: j1080, scale: '1', plate: '1', args: ''}
           - {name: p1080, scale: '1', plate: '1', args: '--image-format png'}
-          - {name: j1440, scale: '1.3333333', plate: '1', args: ''}
+          - {name: j1440, scale: '1.3333333333333333', plate: '1', args: ''}
           - {name: j2160, scale: '2', plate: '1', args: ''}
           - {name: p2160, scale: '2', plate: '1', args: '--image-format png'}
           - {name: j2160hd, scale: '2', plate: '1.5', args: ''}

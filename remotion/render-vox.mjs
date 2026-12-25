@@ -30,7 +30,7 @@ const outArg = flag('--out');
 const scale = flag('--scale');
 const bitrate = flag('--bitrate'); // e.g. 40M: fixed video bitrate in place of --crf
 const imageFormat = flag('--image-format'); // png = no JPEG loss between Chrome and the encoder (default: jpeg at quality 100)
-const crf = flag('--crf'); // default 12: a master, not the file that is uploaded (tools/vox/deliver.sh makes that)
+const crf = flag('--crf'); // default 16 at --scale 2, 12 below: a master; tools/vox/deliver.sh makes the files from it
 const id = args.find((a) => !a.startsWith('--'));
 const fail = (msg) => {
   console.error('render-vox: ' + msg);
@@ -109,6 +109,6 @@ if (still !== undefined) {
   mkdirSync(dirname(out), {recursive: true});
   // One tab per core, at most 8: the frames are cheap vector redraws, so cores are the limit.
   const n = concurrency && concurrency !== true ? concurrency : String(Math.max(1, Math.min(8, availableParallelism())));
-  run(['render', 'src/index.ts', 'VoxShort', out, `--concurrency=${n}`, '--codec=h264', ...(bitrate && bitrate !== true ? [`--video-bitrate=${bitrate}`] : [`--crf=${crf && crf !== true ? crf : 12}`]), ...(imageFormat === 'png' ? ['--image-format=png'] : ['--image-format=jpeg', '--jpeg-quality=100']), '--color-space=bt709', ...common]);
+  run(['render', 'src/index.ts', 'VoxShort', out, `--concurrency=${n}`, '--codec=h264', ...(bitrate && bitrate !== true ? [`--video-bitrate=${bitrate}`] : [`--crf=${crf && crf !== true ? crf : Number(scale) >= 2 ? 16 : 12}`]), ...(imageFormat === 'png' ? ['--image-format=png'] : ['--image-format=jpeg', '--jpeg-quality=100']), '--color-space=bt709', ...common]);
   console.log(`rendered ${out} in ${((Date.now() - started) / 1000).toFixed(1)} s`);
 }
