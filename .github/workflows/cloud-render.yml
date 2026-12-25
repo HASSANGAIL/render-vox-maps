@@ -1,0 +1,50 @@
+name: cloud-render
+# Renders on cloud/** branches without any film content in this public repo, its logs or its artifacts.
+# Each job makes a one-time key, publishes the public half on a temporary branch, waits for the encrypted scenes,
+# renders, and pushes the result back encrypted for the client (cloud/client.pem). cloud/jobs = number of parallel jobs.
+on:
+  push:
+    branches: ['cloud/**']
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.n.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: echo "n=$(seq 0 $(( $(tr -dc 0-9 < cloud/jobs) - 1 )) | jq -cs .)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        k: ${{ fromJson(needs.list.outputs.n) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: remotion/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: One-time key
+        env:
+          GITHUB_TOKEN_: ${{ github.token }}
+        run: bash cloud/key.sh "${{ github.sha }}-${{ matrix.k }}"
+      - name: Install
+        run: |
+          (cd remotion && npm ci --no-audit --no-fund >/dev/null && npx remotion browser ensure >/dev/null)
+          python -m pip install --quiet numpy pillow scipy
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Work
+        env:
+          GITHUB_TOKEN_: ${{ github.token }}
+        run: bash cloud/work.sh "${{ github.sha }}-${{ matrix.k }}"
