@@ -1,6 +1,7 @@
 // Shots of things being built and used: "ride" (along a dam to the horizon), "gates" (a storm barrier going up while the
 // years run), "wonders" (seven works on their shelves), "cities" (the wall grows where more is at stake).
 import React from 'react';
+import {TileCount} from './TileCount.tsx';
 import {random} from 'remotion';
 import {FONT_SERIF, PAPER} from '../theme.ts';
 import {Boat, Cloud, H, House, Tree, W, Water, Wind, mix, n1, out3, path, seg, smooth, swell} from './kit.tsx';
@@ -118,11 +119,11 @@ export const Gates: React.FC<{f: number; len: number; y0: number; y1: number; ru
     <g>
       <rect width={W} height={H} fill={PAPER.paper} />
       <Wind id="gt" y0={60} y1={960} t={t} line={INK} opacity={0.26} speed={8} gap={42} />
-      <circle cx={n1(-120 + 1320 * sun)} cy={n1(690 - 330 * Math.sin(Math.PI * sun))} r={84} fill={PAPER.mustard} stroke={INK} strokeWidth={4} />
+      <circle cx={n1(-120 + 1320 * sun)} cy={n1(800 - 230 * Math.sin(Math.PI * sun))} r={84} fill={PAPER.mustard} stroke={INK} strokeWidth={4} />
       <g transform={`translate(0 ${n1(kickY)})`}><g transform={T}>
         <Water id="gt0" x0={-900} x1={3400} top={(x) => SEA - 34 + swell(x, t, mix(40, 18, done))} bottom={2300} t={t} fill={SEA_DAY} line={INK} gap={30} rows={10} step={34} speed={5} lineOpacity={0.5} />
         {/* the crane barge that sets the piers */}
-        {done < 0.98 ? <g transform={`translate(${n1(cx)} ${n1(SEA + 10 + 7 * Math.sin(t * 0.14))})`} opacity={1 - done} stroke={INK} strokeWidth={6} strokeLinejoin="round">
+        {done < 0.98 ? <g transform={`translate(${n1(cx)} ${n1(SEA + 10 + 7 * Math.sin(t * 0.14))}) scale(0.72)`} opacity={1 - done} stroke={INK} strokeWidth={6} strokeLinejoin="round">
           <path d="M-60 -20L40 -640M20 -20L40 -640M-44 -120H28M-28 -220H32M-12 -320H34M4 -420H38M20 -520H40" fill="none" />
           <path d="M40 -640L330 -520M40 -640L-150 -60" fill="none" strokeWidth={5} />
           <path d={`M330 -520V${n1(-400 + 150 * lift)}`} fill="none" strokeWidth={5} /><path d={`M300 ${n1(-400 + 150 * lift)}h60v34h-60Z`} fill={PAPER.tag} />
@@ -134,7 +135,7 @@ export const Gates: React.FC<{f: number; len: number; y0: number; y1: number; ru
         <Water id="gt1" x0={-900} x1={3400} top={(x) => SEA + 70 + swell(x + 150, t, mix(44, 20, done))} bottom={2300} t={t + 30} fill={SEA_DAY} line={INK} gap={34} rows={26} step={34} speed={6} lineOpacity={0.62} />
         {done > 0 ? <g fill={PAPER.card} stroke={INK} strokeWidth={2.4}>{Array.from({length: 40}, (_, i) => { const q = (t + i * 3.3) % 20, x = -190 + 2500 * random('gx' + i); return <circle key={i} cx={n1(x + q * 2)} cy={n1(SEA + 60 - q * (8 + 9 * random('gy' + i)) + q * q * 0.75)} r={n1((5 + 8 * random('gr' + i)) * done)} />; })}</g> : null}
       </g></g>
-      {f > firstAt - 5 ? big(250, 540, 440 - 30 * (1 - out3(seg(f, firstAt - 5, firstAt + 4))), String(yr), out3(seg(f, firstAt - 5, firstAt + 4))) : null}
+      {f > firstAt - 5 ? <TileCount id="gty" f={f} at={firstAt - 5} start={runAt} end={endAt} x={540} y={330} from={y0} to={y1} value={yr} plain height={170} /> : null}
     </g>
   );
 };
@@ -153,7 +154,7 @@ const WORKS: Record<string, (c: string, t: number) => React.ReactNode> = {
 const SHELF: [string, number, number][] = [['tunnel', -300, -470], ['tower', 0, -470], ['skyscraper', 300, -470], ['bridge', -300, 0], ['barrier', 0, 0], ['canal', 300, 0], ['dam', 0, 470]];
 
 /** Opens on the Dutch barrier, then pulls back until all seven stand there; each takes its colour in turn. */
-export const Wonders: React.FC<{f: number; len: number; nameAt: number; backAt: number; litAt: number}> = ({f, len, nameAt, backAt, litAt}) => {
+export const Wonders: React.FC<{f: number; len: number; names?: string[]; tagAt?: number; nameAt: number; backAt: number; litAt: number}> = ({f, len, names = [], tagAt = 0, nameAt, backAt, litAt}) => {
   const t = f + 15, k = smooth(seg(f, backAt, backAt + 30));
   const z = mix(mix(3.3, 3.0, smooth(seg(f, 0, backAt))), 1.02, k) * (1 + 0.05 * seg(f, backAt + 30, len));
   const turn = 5 * Math.sin(f * 0.02);
@@ -177,6 +178,15 @@ export const Wonders: React.FC<{f: number; len: number; nameAt: number; backAt: 
           ) : null;
         })}
       </g>
+      {names.map((name, i) => {
+        const a = out3(seg(f, tagAt + i * 6, tagAt + i * 6 + 8)) * (1 - seg(f, backAt, backAt + 9)), w = name.length * 41 + 70;
+        return a > 0 ? (
+          <g key={name} transform={`translate(540 ${n1(250 + i * 136 - (1 - a) * 60)}) rotate(${i % 2 ? 1.2 : -1.4})`} opacity={a}>
+            <rect x={-w / 2} y={-58} width={w} height={112} fill={PAPER.tag} stroke={INK} strokeWidth={5} />
+            <text y={27} fontFamily={FONT_SERIF} fontWeight={700} fontSize={80} textAnchor="middle" fill={INK}>{name}</text>
+          </g>
+        ) : null;
+      })}
     </g>
   );
 };

@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Python libraries for the painted plates
-        run: python -m pip install --quiet numpy pillow scipy
+        run: python -m pip install --quiet numpy pillow scipy contourpy
       - name: Pick video
         id: pick
         run: |

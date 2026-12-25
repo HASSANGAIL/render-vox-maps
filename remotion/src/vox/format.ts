@@ -78,6 +78,7 @@ export const counterTiles = (value: number, spec: CounterSpec): Tile[] => {
   for (const ch of spec.prefix ?? '') tiles.push({ch});
   fin.forEach((_, i) => {
     const c = cur[i - pad];
+    if (spec.plain && c && c.kind !== 'digit') return;
     if (!c) tiles.push({ch: '0', hidden: true});
     else if (c.kind === 'digit') tiles.push({ch: String(c.digit), next: String((c.digit + 1) % 10), roll: c.roll});
     else tiles.push({ch: c.char});

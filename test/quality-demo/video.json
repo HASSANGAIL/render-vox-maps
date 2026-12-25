@@ -1,0 +1,157 @@
+{
+ "id": "quality-demo",
+ "title": "Sample",
+ "fps": 60,
+ "width": 1080,
+ "height": 1920,
+ "voice": "none",
+ "captions": false,
+ "seaLabels": [],
+ "plates": {
+  "pac": {
+   "bbox": [
+    125,
+    -40,
+    300,
+    60
+   ],
+   "projection": "mercator"
+  },
+  "tristan": {
+   "bbox": [
+    -12.44,
+    -37.185,
+    -12.12,
+    -37.03
+   ],
+   "land": [
+    "SH-TRISTAN"
+   ]
+  }
+ },
+ "lines": [
+  {
+   "text": "one two three four five six",
+   "scene": {
+    "type": "motion",
+    "shots": [
+     {
+      "kind": "stage",
+      "plate": "pac",
+      "cam": [
+       {
+        "look": [
+         200,
+         14
+        ],
+        "zoom": 1.5
+       },
+       {
+        "look": [
+         189.3,
+         -14.28
+        ],
+        "zoom": 3.0,
+        "on": 0.3,
+        "beats": 90
+       }
+      ],
+      "acts": [
+       {
+        "do": "fill",
+        "region": "USA"
+       },
+       {
+        "do": "mark",
+        "at": [
+         189.3,
+         -14.28
+        ],
+        "on": "three"
+       },
+       {
+        "do": "label",
+        "at": [
+         189.3,
+         -14.28
+        ],
+        "text": "Sample label",
+        "size": 70,
+        "on": "four",
+        "tag": true,
+        "dy": -110
+       },
+       {
+        "do": "label",
+        "at": [
+         196,
+         -8
+        ],
+        "text": "sample sea",
+        "size": 60,
+        "sea": true,
+        "on": "two"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "text": "seven eight nine ten eleven twelve",
+   "scene": {
+    "type": "motion",
+    "shots": [
+     {
+      "kind": "stage",
+      "plate": "tristan",
+      "cam": [
+       {
+        "look": [
+         -12.28,
+         -37.11
+        ],
+        "zoom": 1.35
+       },
+       {
+        "look": [
+         -12.28,
+         -37.11
+        ],
+        "zoom": 1.6,
+        "on": 0.3,
+        "beats": 90
+       }
+      ],
+      "acts": [
+       {
+        "do": "fill",
+        "region": "SH-TRISTAN"
+       },
+       {
+        "do": "mark",
+        "at": [
+         -12.303,
+         -37.073
+        ],
+        "on": "nine"
+       },
+       {
+        "do": "label",
+        "at": [
+         -12.28,
+         -37.12
+        ],
+        "text": "Sample label",
+        "size": 72,
+        "on": "ten",
+        "tag": true,
+        "dy": 40
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -40,6 +40,7 @@ for i in range(g, len(fr)):
     like = 100 - (np.abs(fr[i] - fr[i - g])[m] > 14).mean() * 100
     if like > 80: longest.append(round(t0 + i / f, 1))
 still = sum(s["moved"] < 1 for s in sec)
+if longest: print("same picture at", longest)
 out = {"seconds": len(sec), "still_seconds": still, "still_share": round(100 * still / max(1, len(sec))), "longest_still_s": worst, "longest_still_ends": at,
        "same_picture_6s_share": round(100 * len(longest) / max(1, len(fr) - g)) if len(fr) > g else 0, "median_moved": round(float(np.median([s["moved"] for s in sec])), 2), "per_second": sec}
 print(" ".join(f"{s['t']:.0f}:{s['moved']:.1f}{'|' if s['cut'] else ''}" for s in sec))

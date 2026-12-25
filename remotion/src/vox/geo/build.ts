@@ -108,6 +108,11 @@ const VIRTUAL_REGIONS: Record<string, [string, number, number, number, number]> 
   ALASKA: ['840', -180, 51, -129, 72],
 };
 
+/** A whole continent as one region: true-size comparisons need it as a single shape. */
+const GROUP_REGIONS: Record<string, string[]> = {
+  AFRICA: ['EGY', 'LBY', 'DZA', 'MAR', 'TUN', 'ESH', 'MRT', 'MLI', 'NER', 'TCD', 'SDN', 'SSD', 'ETH', 'ERI', 'DJI', 'SOM', 'Somaliland', 'KEN', 'UGA', 'TZA', 'RWA', 'BDI', 'COD', 'COG', 'GAB', 'CMR', 'CAF', 'NGA', 'BEN', 'TGO', 'GHA', 'BFA', 'CIV', 'LBR', 'SLE', 'GIN', 'GNB', 'SEN', 'GMB', 'AGO', 'ZMB', 'MWI', 'MOZ', 'ZWE', 'BWA', 'NAM', 'ZAF', 'LSO', 'SWZ', 'MDG', 'GNQ'],
+};
+
 const featuresById = (numeric: string, res: Res): CountryFeature[] =>
   countryFeatures(res).filter((f) => f.id !== undefined && String(f.id).padStart(3, '0') === numeric);
 
@@ -118,6 +123,7 @@ export const regionPolygons = (id: unknown, res: Res): PolygonCoords[] => {
   if (raw === '') return [];
   const key = raw.toUpperCase();
   if (EXTRA[key]) return EXTRA[key].c;
+  if (GROUP_REGIONS[key]) return GROUP_REGIONS[key].flatMap((r) => regionPolygons(r, res));
   const tryRes = (r: Res): PolygonCoords[] => {
     const virt = VIRTUAL_REGIONS[key];
     if (virt) {
@@ -140,6 +146,46 @@ export const regionPolygons = (id: unknown, res: Res): PolygonCoords[] => {
   const first = tryRes(res);
   if (first.length || res === '10m') return first;
   return tryRes('10m');
+};
+
+/** The data cuts Russia and Fiji in two at 180°. Drawn as it is, the cut shows as a straight line that reads as a border
+ *  (review of film 02, 23 Dec). This joins the halves again; a shape it cannot close comes back as it was. */
+const wholeCache = new Map<string, PolygonCoords[]>();
+export const wholePolygons = (id: unknown, res: Res): PolygonCoords[] => {
+  const key = res + String(id), hit = wholeCache.get(key);
+  if (hit) return hit;
+  const polys = regionPolygons(id, res), out = joinAtDateLine(polys);
+  wholeCache.set(key, out);
+  return out;
+};
+const joinAtDateLine = (polys: PolygonCoords[]): PolygonCoords[] => {
+  const cut = (p: Position): boolean => Math.abs(p[0]) > 179.9999, keep: PolygonCoords[] = [], chains: Position[][] = [], holes: Position[][] = [];
+  for (const poly of polys) {
+    const has = poly.some((ring) => ring.some((p, i) => i > 0 && cut(p) && cut(ring[i - 1])));
+    if (!has) { keep.push(poly); continue; }
+    if (poly.some((ring) => ring.some((p) => p[1] < -89))) return polys; // the pole is another matter
+    for (const ring0 of poly) {
+      const ring = (ring0 as Position[]).slice(0, -1), n = ring.length, edge = (i: number) => cut(ring[i % n]) && cut(ring[(i + 1) % n]), first = ring.findIndex((_, i) => edge(i));
+      if (first < 0) { holes.push(ring0 as Position[]); continue; }
+      let run: Position[] = [ring[(first + 1) % n]];
+      for (let k = 1; k <= n; k++) { const i = (first + k) % n; if (edge(i)) { if (run.length > 1) chains.push(run); run = [ring[(i + 1) % n]]; } else run.push(ring[(i + 1) % n]); }
+    }
+  }
+  if (!chains.length) return polys;
+  const rings: Position[][] = [], left = [...chains];
+  while (left.length) {
+    let ring = left.pop()!;
+    for (;;) {
+      const end = ring[ring.length - 1], side = ring[ring.length - 2][0], near = (c: Position[]) => Math.abs(c[0][1] - end[1]) < 0.02 && c[1][0] * side < 0; // the file writes 180 with either sign: the next point tells the side
+      if (near(ring)) { ring = [...ring.slice(0, -1), ring[0]]; break; }
+      const j = left.findIndex((c) => near(c));
+      if (j < 0) return polys;
+      ring = [...ring, ...left.splice(j, 1)[0].slice(1)];
+    }
+    rings.push(ring);
+  }
+  rings.sort((a, b) => b.length - a.length);
+  return [...keep, [rings[0], ...holes] as unknown as PolygonCoords, ...rings.slice(1).map((q) => [q] as unknown as PolygonCoords)];
 };
 
 const regionBoxCache = new Map<string, Bbox | null>();
@@ -190,6 +236,8 @@ export type PlateGeom = {
   water: {d: string; width: number}[];
   /** Plate pixel for a place, or null if it cannot be shown on this plate. */
   project: (p: unknown) => [number, number] | null;
+  /** plate px back to [lon, lat] (the plate painter reads real heights there) */
+  unproject: (p: [number, number]) => [number, number] | null;
   /** Plate-pixel points along a parallel, west to east. */
   parallel: (lat: number) => [number, number][];
   regionPath: (id: unknown) => string;
@@ -274,7 +322,8 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
   const lakePolys: PolygonCoords[] = [];
   for (const l of LAKES) {
     const diag = Math.hypot(l.b[2] - l.b[0], l.b[3] - l.b[1]);
-    if (diag * reach < 7) continue;
+    const area = l.c.reduce((q, poly) => q + Math.abs(poly[0].reduce((a, p, i, r) => { const n = r[(i + 1) % r.length]; return a + p[0] * n[1] - n[0] * p[1]; }, 0)) / 2, 0) * Math.cos((((l.b[1] + l.b[3]) / 2) * Math.PI) / 180) * reach * reach;
+    if (diag * reach < 7 || (l.r > 1 && area < 220)) continue; // a scatter of tiny lakes reads as dirt on the map
     if (reach < 60 && l.r > 3) continue;
     lakePolys.push(...l.c);
   }
@@ -328,7 +377,7 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     if (got !== undefined) return got;
     let out = '';
     try {
-      const polys = regionPolygons(id, res);
+      const polys = wholePolygons(id, res);
       if (polys.length) out = d({type: 'MultiPolygon', coordinates: polys});
     } catch {
       out = '';
@@ -377,6 +426,7 @@ export const buildPlate = (frame: PlateFrame, opts: PlateBuildOpts): PlateGeom =
     rivers,
     water,
     project,
+    unproject: (p) => { const q = projection.invert?.(p); return q && Number.isFinite(q[0]) && Number.isFinite(q[1]) ? [q[0], q[1]] : null; },
     parallel,
     regionPath,
     linePts,
@@ -391,20 +441,21 @@ const silCache = new Map<string, {d: string; w: number; h: number} | null>();
 export const silhouette = (id: string): {d: string; w: number; h: number} | null => {
   const hit = silCache.get(id);
   if (hit !== undefined) return hit;
-  let polys = regionPolygons(id, '50m');
-  if (!polys.length) polys = regionPolygons(id, '10m');
+  let polys = wholePolygons(id, '50m');
+  if (!polys.length) polys = wholePolygons(id, '10m');
   let out: {d: string; w: number; h: number} | null = null;
   if (polys.length) {
     const areas = polys.map((p) => ({p, a: geoArea({type: 'Polygon', coordinates: p} as GeoPermissibleObjects)})).sort((x, y) => y.a - x.a);
     const total = areas.reduce((x, y) => x + y.a, 0);
+    const group = !!GROUP_REGIONS[id.toUpperCase()];
     const main = areas[0].p;
-    const c = geoCentroid({type: 'Polygon', coordinates: main} as GeoPermissibleObjects);
+    const c = geoCentroid((group ? {type: 'MultiPolygon', coordinates: polys} : {type: 'Polygon', coordinates: main}) as GeoPermissibleObjects);
     let acc = 0;
     const keep: PolygonCoords[] = [];
     for (const {p, a} of areas) {
       if (acc > total * 0.995) break;
       acc += a;
-      if (geoDistance(geoCentroid({type: 'Polygon', coordinates: p} as GeoPermissibleObjects), c) < 0.45) keep.push(p);
+      if (geoDistance(geoCentroid({type: 'Polygon', coordinates: p} as GeoPermissibleObjects), c) < (group ? 1.2 : 0.45)) keep.push(p);
     }
     const proj = geoAzimuthalEqualArea().rotate([-c[0], -c[1]]).scale(637.1).translate([0, 0]);
     const g = {type: 'MultiPolygon', coordinates: keep} as GeoPermissibleObjects;

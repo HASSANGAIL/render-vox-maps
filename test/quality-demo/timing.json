@@ -1,0 +1,80 @@
+{
+ "duration": 8.0,
+ "voice": "none",
+ "lines": [
+  {
+   "i": 0,
+   "start": 0.05,
+   "end": 3.95,
+   "words": [
+    {
+     "w": "one",
+     "start": 0.05,
+     "end": 0.7
+    },
+    {
+     "w": "two",
+     "start": 0.7,
+     "end": 1.35
+    },
+    {
+     "w": "three",
+     "start": 1.35,
+     "end": 2.0
+    },
+    {
+     "w": "four",
+     "start": 2.0,
+     "end": 2.65
+    },
+    {
+     "w": "five",
+     "start": 2.65,
+     "end": 3.3
+    },
+    {
+     "w": "six",
+     "start": 3.3,
+     "end": 3.95
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "start": 4.05,
+   "end": 7.95,
+   "words": [
+    {
+     "w": "seven",
+     "start": 4.05,
+     "end": 4.7
+    },
+    {
+     "w": "eight",
+     "start": 4.7,
+     "end": 5.35
+    },
+    {
+     "w": "nine",
+     "start": 5.35,
+     "end": 6.0
+    },
+    {
+     "w": "ten",
+     "start": 6.0,
+     "end": 6.65
+    },
+    {
+     "w": "eleven",
+     "start": 6.65,
+     "end": 7.3
+    },
+    {
+     "w": "twelve",
+     "start": 7.3,
+     "end": 7.95
+    }
+   ]
+  }
+ ]
+}

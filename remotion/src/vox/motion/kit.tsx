@@ -184,9 +184,12 @@ export const Lantern: React.FC<{x: number; y: number; r: number; t: number; on: 
   );
 };
 
-/** A row of fence posts, half sunk, leaning in the wind. */
-export const Fence: React.FC<{x0: number; n: number; gap: number; y: number; h: number; line: string; fill: string; seed: string}> = ({x0, n, gap, y, h, line, fill, seed}) => {
-  const top = (i: number): P => [x0 + i * gap + 14 * (random(seed + i) - 0.5) * 2, y - h * (0.85 + 0.3 * random(seed + 'h' + i))];
+/** Two #RRGGBB colours mixed: a fade of the picture takes its lines and letters with it. */
+export const blend = (a: string, b: string, k: number): string => '#' + [1, 3, 5].map((i) => Math.round(mix(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), clamp01(k))).toString(16).padStart(2, '0')).join('');
+
+/** A row of fence posts, half sunk, leaning in the wind. `first`: the number of the first post, so a row that follows the camera keeps every post itself. */
+export const Fence: React.FC<{x0: number; n: number; gap: number; y: number; h: number; line: string; fill: string; seed: string; first?: number}> = ({x0, n, gap, y, h, line, fill, seed, first = 0}) => {
+  const top = (i: number): P => [x0 + i * gap + 14 * (random(seed + (first + i)) - 0.5) * 2, y - h * (0.85 + 0.3 * random(seed + 'h' + (first + i)))];
   return (
     <g stroke={line} strokeWidth={5} strokeLinejoin="round" fill={fill}>
       {[0.28, 0.62].map((k) => <path key={k} d={path(Array.from({length: n}, (_, i) => { const [tx, ty] = top(i); return [tx, ty + h * k] as P; }))} fill="none" strokeWidth={12} />)}
@@ -228,4 +231,13 @@ export const Boat: React.FC<{x: number; y: number; s: number; t: number; seed: s
       )}
     </g>
   );
+};
+
+/** A name is whole or it is not there: a tag slides back inside the picture, a plain name fades out before the edge cuts it.
+ *  Gives the x to draw at and the opacity to multiply with. */
+export const whole = (x: number, w: number, tag?: boolean): [number, number] => {
+  const m = 26, lo = w / 2 + m, hi = W - w / 2 - m;
+  if (lo >= hi) return [540, 1];
+  if (tag) { const q = Math.min(hi, Math.max(lo, x)); return [q, clamp01((260 - Math.abs(x - q)) / 90)]; }
+  return [x, clamp01(1 - Math.max(lo - 14 - x, x - hi - 14) / 46)];
 };

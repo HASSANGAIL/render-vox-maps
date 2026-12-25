@@ -9,6 +9,7 @@ import type {FloodShot, PlateImage} from '../types.ts';
 import {H, NIGHT, W, mix, n1, out3, path, seg, smooth} from './kit.tsx';
 import type {P} from './kit.tsx';
 import {Wash} from './Storm.tsx';
+import {Land} from './Land.tsx';
 
 /** The outline with its straight edges broken up, so the water's edge reads as water and not as a drawn box. */
 const ragged = (pts: P[]): P[] => pts.flatMap((a, i) => {
@@ -61,12 +62,13 @@ export const Flood: React.FC<{f: number; len: number; shot: FloodShot; geom: Pla
           <clipPath id="fl-wet"><path d={all || 'M0 0'} clipRule="nonzero" /></clipPath>
         </defs>
         {image ? null : <g transform={cam}><path d={geom.land} fill={PAPER.mustard} stroke={PAPER.ink} strokeWidth={2 * px} /></g>}
+        {image?.land ? <Land image={image} z={z} scr={scr} cam={cam} keep={[...(label && shot.label ? [{p: label, n: shot.label.text.length * 17}] : []), ...(shot.names ?? []).flatMap((q) => { const p = geom.project(q.at); return p ? [{p, n: q.text.length * (q.size ?? 60) * 0.3}] : []; })].map(({p, n}) => { const [x, y] = scr(p as P); return [x, y - 16, n + 16, 40] as [number, number, number, number]; })} /> : null}
         {/* the storm pushes the sea at the coast: engraved crests running in from the north-west */}
         <g transform={cam} fill="none" stroke={PAPER.ink} strokeLinecap="round" opacity={0.75}>
           {Array.from({length: 26}, (_, i) => {
             const lane = (random('sy' + i) - 0.5) * 420, sp = (t * (1.5 + 1.2 * random('sv' + i)) + random('so' + i) * 300) % 300;
             const q = -260 + sp, bx = ax - 40 + q * 0.8 + lane * 0.5, by = ay - 30 + q * 0.62 - lane * 0.62;
-            const lb = label, near = lb ? Math.hypot((bx - lb[0]) / 62, (by - lb[1] + 6) / 20) : 9; // no wave runs through the name
+            const near = Math.min(9, ...[...(label && shot.label ? [{p: label, w: shot.label.text.length * 17 + 60}] : []), ...(shot.names ?? []).flatMap((q) => { const p = geom.project(q.at); return p ? [{p, w: q.text.length * (q.size ?? 60) * 0.34 + 60}] : []; })].map((q) => Math.hypot((bx - q.p[0]) / (q.w * px), (by - q.p[1] + 20 * px) / (62 * px)))); // no wave runs through the name
             const a = Math.min(1, sp / 60, (300 - sp) / 50, (near - 1) * 3);
             return <path key={i} d={`M${n1(bx - 13)} ${n1(by + 13)}q3 -11 13 -13q3 9 14 -11`} strokeWidth={3.2 * px * 1.4} opacity={Math.max(0, a)} />;
           })}
@@ -103,7 +105,8 @@ export const Flood: React.FC<{f: number; len: number; shot: FloodShot; geom: Pla
             </g>
           );
         })}
-        {label && shot.label ? (() => { const [x, y] = scr(label); return <text x={n1(x)} y={n1(y + (1 - la) * 24)} fontFamily={FONT_SERIF} fontSize={46} letterSpacing={9} textAnchor="middle" fill={PAPER.inkDeep} opacity={la * (1 - dusk)}>{shot.label.text}</text>; })() : null}
+        {(shot.names ?? []).map((q) => { const p0 = geom.project(q.at); if (!p0) return null; const [x, y] = scr(p0); return x > -200 && x < W + 200 ? <text key={q.text} x={n1(x)} y={n1(y)} fontFamily={FONT_SERIF} fontStyle={q.sea ? 'italic' : undefined} fontSize={q.size ?? 60} letterSpacing={q.sea ? 5 : 0} textAnchor="middle" fill={PAPER.inkDeep} stroke={PAPER.land} strokeWidth={8} strokeLinejoin="round" paintOrder="stroke" opacity={la * (1 - dusk)}>{q.text}</text> : null; })}
+        {label && shot.label ? (() => { const [x, y] = scr(label); return <text x={n1(x)} y={n1(y + (1 - la) * 24)} fontFamily={FONT_SERIF} fontSize={46} letterSpacing={9} textAnchor="middle" fill={PAPER.inkDeep} stroke={PAPER.land} strokeWidth={8} strokeLinejoin="round" paintOrder="stroke" opacity={la * (1 - dusk)}>{shot.label.text}</text>; })() : null}
         {dusk > 0 ? <rect width={W} height={H} fill={NIGHT.sky} opacity={dusk} /> : null}
         <Wash u={seg(f, 0, 12)} t={t} leaving />
       </svg>

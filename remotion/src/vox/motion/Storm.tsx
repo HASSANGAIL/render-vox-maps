@@ -92,7 +92,7 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         <g transform={L(0.2)}>
           {[...date].map((ch, i) => {
             const a = out3(seg(f, dateAt + i * 2.2, dateAt + i * 2.2 + 9));
-            return a > 0 ? <text key={i} x={n1(196 + i * 118 + 1000 * Math.pow(seg(f, w0 + (3 - i) * 1.5, w0 + 15 + (3 - i) * 1.5), 2))} y={n1(500 + (1 - a) * 90 + 5 * Math.sin(t * 0.12 + i))} fontFamily={FONT_SERIF} fontWeight={700} fontSize={208} textAnchor="middle" fill={PAPER.tag} opacity={a * (1 - seg(f, w0 + 2 + (3 - i) * 1.5, w0 + 9 + (3 - i) * 1.5))}>{ch}</text> : null;
+            return a > 0 ? <text key={i} x={n1(166 + i * 112 + 1000 * Math.pow(seg(f, w0 + (3 - i) * 1.5, w0 + 15 + (3 - i) * 1.5), 2))} y={n1(478 + (1 - a) * 90 + 5 * Math.sin(t * 0.12 + i))} fontFamily={FONT_SERIF} fontWeight={700} fontSize={196} textAnchor="middle" fill={PAPER.tag} opacity={a * (1 - seg(f, w0 + 2 + (3 - i) * 1.5, w0 + 9 + (3 - i) * 1.5))}>{ch}</text> : null;
           })}
         </g>
       ) : null}
@@ -155,9 +155,10 @@ export const Storm: React.FC<{f: number; len: number; breakAt: number; date?: st
         {/* fence and reeds in front of the lens */}
         <Fence x0={-1100} n={26} gap={128} y={1440} h={150} line={NIGHT.line} fill={NIGHT.body} seed="fe" />
         <g stroke={PAPER.inkDeep} strokeWidth={12} strokeLinecap="round" fill="none">
-          {Array.from({length: 74}, (_, i) => { const x = -1100 + i * 46 + 30 * random('rx' + i), h = 130 + 150 * random('rh' + i), k = 40 + 26 * Math.sin(t * 0.3 + i * 0.7); return <path key={i} d={`M${n1(x)} 1500q${n1(k * 0.3)} ${n1(-h * 0.6)} ${n1(k)} ${n1(-h)}`} />; })}
+          {Array.from({length: 74}, (_, i) => { const x = -1100 + i * 46 + 30 * random('rx' + i), h = 130 + 150 * random('rh' + i), k = 40 + 26 * Math.sin(t * 0.3 + i * 0.7); return <path key={i} d={`M${n1(x)} 1480q${n1(k * 0.3)} ${n1(-h * 0.6)} ${n1(k)} ${n1(-h)}`} />; })}
         </g>
-        <path d="M-1400 1430H2600V2100H-1400Z" fill={PAPER.inkDeep} />
+        <path d={path([...Array.from({length: 101}, (_, i): P => [-1400 + i * 40, 1448 + 16 * Math.sin(i * 0.55) + 22 * random('gr' + i)]), [2600, 2300], [-1400, 2300]], true)} fill="#2E230F" stroke={NIGHT.line} strokeWidth={4} strokeLinejoin="round" />
+        <g stroke={PAPER.tag} strokeWidth={3} opacity={0.35} fill="none">{Array.from({length: 12}, (_, i) => <path key={i} d={`M-1400 ${1500 + i * 34 + (i * 17) % 13}H2600`} strokeDasharray={`${50 + ((i * 47) % 90)} ${40 + ((i * 29) % 60)}`} strokeDashoffset={i * 63} />)}</g>
       </g>
       <Sleet id="sl" t={t} line={NIGHT.line} />
       <Wash u={washIn} t={t} />

@@ -11,4 +11,6 @@ export {isRegion, silhouette} from './geo/build.ts';
 export {cueFound} from './plan.ts';
 export {ANCHOR as LAYOUT_ANCHOR, FIG} from './theme.ts';
 export {SHOT_CUES, shotPlate} from './types.ts';
-export {hasIcon} from './icons.tsx';
+export {hasIcon, ICONS} from './icons.tsx';
+export {stageCam} from './motion/Stage.tsx';
+export {hullAt, landShapes, setCam} from './motion/Set.tsx';

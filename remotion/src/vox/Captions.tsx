@@ -15,7 +15,7 @@ const LINE = 68;
 export const Captions: React.FC<{pages: CaptionPage[]}> = ({pages}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const ms = (frame / fps) * 1000 + 0.5;
+  const ms = ((frame + 0.5) / fps) * 1000 + 0.5; // half a frame early, so the words change on the frame of the cut
   const page = pageAt(pages, ms);
   if (!page) return null;
   const active = activeWordIndex(page, ms);

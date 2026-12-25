@@ -153,6 +153,9 @@ export type MotionPlan = {
 };
 export type ScenePlan = MapPlan | MotionPlan | EndPlan;
 
+const DROP = 8, IMPACTS = new Set(['stamp', 'stone_set', 'sub_hit', 'pop', 'card_drop', 'gate_drop']);
+const dropsOn = (scene: MotionScene, on: On | undefined): boolean => on !== undefined && (scene.shots ?? []).some((h) => h.kind === 'set' && h.items.some((it) => it.enter === 'drop' && it.on === on));
+
 const motionPlan = (span: SceneSpan, scene: MotionScene, beats: number, cue: MapPlan['cue']): MotionPlan => ({
   kind: 'motion', span, scene,
   counterAt: scene.counter ? cue(scene.counter.on, 6) : 0,
@@ -170,7 +173,8 @@ const motionPlan = (span: SceneSpan, scene: MotionScene, beats: number, cue: Map
       rel: (on, d) => (on === undefined ? d : cue(on, at + d) - at),
     };
   }),
-  sounds: (scene.sounds ?? []).map((s) => ({file: s.file, at: cue(s.on, 0), volume: s.volume ?? 0.3})),
+  // a thing that drops in touches the ground DROP beats after its word: the hit is heard on the touch, not before it
+  sounds: (scene.sounds ?? []).map((s) => ({file: s.file, at: cue(s.on, 0) + (IMPACTS.has(s.file) && dropsOn(scene, s.on) ? DROP : 0), volume: s.volume ?? 0.3})),
 });
 
 const centroid = (pts: [number, number][]): [number, number] => [

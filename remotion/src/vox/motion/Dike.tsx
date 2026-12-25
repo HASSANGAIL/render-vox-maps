@@ -3,11 +3,11 @@
 import React from 'react';
 import {random} from 'remotion';
 import {FONT_SERIF, FONT_TYPE, PAPER} from '../theme.ts';
-import {Boat, Cloud, Fence, H, House, Mill, NIGHT, Sleet, Tree, W, Water, Wind, clamp01, mix, n1, out3, path, seg, smooth, swell} from './kit.tsx';
+import {Boat, Cloud, Fence, H, House, Mill, NIGHT, Sleet, Tree, W, Water, Wind, mix, n1, out3, path, seg, smooth, swell} from './kit.tsx';
 import type {P} from './kit.tsx';
 
 const SL = 800, LAND = 1130;
-export const SEA_DAY = '#BDB5A3';
+export const SEA_DAY = '#A89F87';
 
 /** One fish, drawn in ink; swims right. */
 const Fish: React.FC<{x: number; y: number; s: number; t: number; line: string; fill: string}> = ({x, y, s, t, line, fill}) => {
@@ -82,7 +82,7 @@ export const Dike: React.FC<{f: number; len: number; night?: boolean; levelAt?: 
         ) : null}
         {/* spray over the crest */}
         <g fill={night ? NIGHT.line : PAPER.card} stroke={night ? 'none' : c.line} strokeWidth={2.4}>
-          {hit > 0 && hit < 34 ? Array.from({length: 34}, (_, i) => { const vx = 2 + 11 * random('hx' + i), vy = -(15 + 17 * random('hy' + i)), x = -240 + vx * hit, y = crest + 10 + vy * hit + 0.98 * hit * hit; return y < crest + 260 ? <circle key={i} cx={n1(x)} cy={n1(y)} r={n1(5 + 9 * random('hr' + i))} /> : null; }) : null}
+          {hit > 0 && hit < 34 ? Array.from({length: 34}, (_, i) => { const h = hit - 7 * random('hd' + i), vx = 3 + 17 * random('hx' + i), vy = -(11 + 19 * random('hy' + i)), x = -262 + 44 * random('hz' + i) + vx * h, y = crest + 10 + vy * h + 1.3 * h * h; if (h <= 0) return null; return y < crest + 260 ? <circle key={i} cx={n1(x)} cy={n1(y)} r={n1(5 + 9 * random('hr' + i))} /> : null; }) : null}
         </g>
         {/* the crack, then the jets */}
         {b > -14 ? (() => {
@@ -112,18 +112,19 @@ export const Dike: React.FC<{f: number; len: number; night?: boolean; levelAt?: 
       </g>
       {night ? <Sleet id="dks" t={t} line={NIGHT.line} n={70} /> : null}
       <g transform={L(1.5)}>
-        <Fence x0={Math.round((cx - 540) / 140) * 140 - 140} n={10} gap={140} y={1560} h={150} line={c.line} fill={night ? NIGHT.body : '#8d8576'} seed="dkf" />
+        <Fence first={Math.round((cx - 540) / 140)} x0={Math.round((cx - 540) / 140) * 140 - 140} n={10} gap={140} y={1560} h={150} line={c.line} fill={night ? NIGHT.body : '#8d8576'} seed="dkf" />
       </g>
     </g>
   );
 };
 
 /** Shot "depth": the camera sinks beside the wall of water, metre by metre, to the lowest ground. The house is drawn to the same scale. */
-export const Depth: React.FC<{f: number; len: number; from: number; to: number; metres: number}> = ({f, len, from, to, metres}) => {
+export const Depth: React.FC<{f: number; len: number; from: number; to: number; metres: number; exact?: number}> = ({f, len, from, to, metres, exact}) => {
   const t = f + 20, M = 112; // px per metre
   const u = seg(f, from, to), v = metres * (1 - Math.pow(1 - u, 2.2));
   const back = smooth(seg(f, to + 2, Math.min(len, to + 26)));
-  const cy = mix(mix(-90, v * M - 260, clamp01(u * 40)) * (u > 0 ? 1 : 1), metres * M * 0.46, back) - (u > 0 ? 0 : 30 * (1 - smooth(seg(f, 0, from))));
+  const lead = v * M - 260, follow = 0.5 * (lead - 90 + Math.hypot(lead + 90, 60)); // the camera waits for the tag, then goes down with it: no hop
+  const cy = mix(follow, metres * M * 0.46, back) - 30 * (1 - smooth(seg(f, 0, from)));
   const z = mix(1.24, 0.98, back) * (1 + 0.0006 * f);
   const g0 = metres * M;
   const T = `translate(540 ${n1(mix(860, 800, back))}) scale(${z.toFixed(4)}) translate(-540 ${n1(-cy)})`;
@@ -152,7 +153,7 @@ export const Depth: React.FC<{f: number; len: number; from: number; to: number; 
         {/* the wall of water and the dike that holds it */}
         <Boat x={mix(-240, 60, seg(f, 0, len))} y={-4} s={0.92} t={t} seed="dpb" fill={PAPER.ink} line={ink} hull={PAPER.tag} people={3} lamp={false} />
         <Water id="dpw" x0={-500} x1={246} top={(x) => swell(x, t, 15)} bottom={g0 + 40} t={t} fill={SEA_DAY} line={ink} gap={34} rows={30} speed={3} lineOpacity={0.5} />
-        {[[90, 210, 0.9], [150, 400, 0.7], [40, 560, 1.05], [120, 690, 0.8]].map(([x, y, s], i) => <Fish key={i} x={-200 + ((x + 200 + t * (1.6 + i * 0.4)) % 380)} y={y + 9 * Math.sin(t * 0.1 + i)} s={s} t={t + 8 * i} line={ink} fill={PAPER.card} />)}
+        {[[90, 210, 0.9], [150, 400, 0.7], [40, 560, 1.05], [120, 690, 0.8]].map(([x, y, s], i) => { const run = (x + 200 + t * (1.6 + i * 0.4)) % 380; return <g key={i} opacity={Math.min(1, run / 45, (380 - run) / 45)}><Fish x={-200 + run} y={y + 9 * Math.sin(t * 0.1 + i)} s={s} t={t + 8 * i} line={ink} fill={PAPER.card} /></g>; })}
         <path d={`M246 -86H330L372 ${g0}H246Z`} fill={PAPER.tag} stroke={ink} strokeWidth={6} strokeLinejoin="round" />
         {/* the gauge on the wall */}
         {Array.from({length: metres + 1}, (_, i) => <g key={i}><path d={`M248 ${i * M}h${i === 0 || i === metres ? 62 : 40}`} stroke={ink} strokeWidth={i === 0 || i === metres ? 9 : 6} />{i > 0 && i < metres ? <path d={`M248 ${(i - 0.5) * M}h22`} stroke={ink} strokeWidth={4} /> : null}</g>)}
@@ -162,7 +163,7 @@ export const Depth: React.FC<{f: number; len: number; from: number; to: number; 
           <g transform={`translate(372 ${n1(v * M)})`}>
             <path d="M-54 0L-16 -26V26Z" fill={ink} />
             <path d="M-16 -64H296V64H-16Z" fill={PAPER.card} stroke={ink} strokeWidth={6} />
-            <text x={140} y={38} fontFamily={FONT_SERIF} fontWeight={700} fontSize={108} textAnchor="middle" fill={ink}>{`−${Math.round(v)} m`}</text>
+            <text x={140} y={38} fontFamily={FONT_SERIF} fontWeight={700} fontSize={exact && u >= 1 ? 78 : 108} textAnchor="middle" fill={ink}>{`−${exact && u >= 1 ? exact : Math.round(v)} m`}</text>
           </g>
         ) : null}
       </g>

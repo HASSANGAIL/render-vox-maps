@@ -24,7 +24,7 @@ export const TwoWaves: React.FC<{f: number; len: number; years: [string, string]
       <g transform={T}>
         <Wind id="tw" y0={60} y1={1150} t={t} line={line(PAPER.ink)} opacity={0.3} speed={mix(15, 6, day)} gap={36} />
         {day > 0.02 ? <circle cx={540} cy={n1(mix(1050, 430, out3(seg(f, riseAt + 4, len))))} r={128} fill={PAPER.mustard} stroke={PAPER.inkDeep} strokeWidth={4} opacity={day} /> : null}
-        <Water id="tw1" x0={-400} x1={1500} top={top} bottom={2100} t={t} fill={day < 0.5 ? NIGHT.water : '#BDB5A3'} line={line(PAPER.inkDeep)} gap={30} rows={34} step={14} speed={7} lineOpacity={0.62} />
+        <Water id="tw1" x0={-400} x1={1500} top={top} bottom={2100} t={t} fill={day < 0.5 ? NIGHT.water : '#A89F87'} line={line(PAPER.inkDeep)} gap={30} rows={34} step={14} speed={7} lineOpacity={0.62} />
         {/* foam torn off the crests */}
         {[0, 1].map((i) => up(i) > 0.08 ? (
           <g key={i} fill={line(PAPER.card)} stroke={day < 0.5 ? 'none' : PAPER.inkDeep} strokeWidth={2.4}>

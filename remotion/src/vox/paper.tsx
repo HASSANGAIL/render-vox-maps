@@ -81,7 +81,7 @@ export const FigCard: React.FC<{title: string; fig: number; frame: number}> = ({
 import type {Tile} from './format.ts';
 export type {Tile};
 
-const tileStyle = (i: number, seed: string, scale: number) => {
+export const tileStyle = (i: number, seed: string, scale: number) => {
   const yel = i % 2 === 0;
   const mono = i % 3 === 0;
   const size = Math.round((70 + random(seed + 's' + i) * 26) * scale);
@@ -103,8 +103,9 @@ const tileStyle = (i: number, seed: string, scale: number) => {
 import {TILE_MAX_W} from './format.ts';
 export {TILE_MAX_W};
 
-export const RansomTiles: React.FC<{tiles: Tile[]; cx: number; cy: number; seed: string; scale?: number; appear?: number[]}> = ({
+export const RansomTiles: React.FC<{tiles: Tile[]; cx: number; cy: number; seed: string; scale?: number; appear?: number[]; /** On a dark picture: the ink tiles get a pale edge. */ light?: boolean}> = ({
   tiles,
+  light,
   cx,
   cy,
   seed,
@@ -157,6 +158,7 @@ export const RansomTiles: React.FC<{tiles: Tile[]; cx: number; cy: number; seed:
               opacity: clamp01(a * 2),
               background: s.yel ? PAPER.tag : '#181614',
               boxShadow: '4px 6px 0 rgba(0,0,0,0.35)',
+              ...(light && !s.yel ? {border: `3px solid ${PAPER.card}`, boxSizing: 'border-box' as const} : {}),
               color: fg,
               fontFamily: s.font,
               fontWeight: 700,

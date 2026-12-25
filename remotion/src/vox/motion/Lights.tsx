@@ -1,9 +1,10 @@
 // Shot "lights": the deaths moment. One light = one person, drawn one by one: exactly `total` lanterns. It opens on a
 // single storm lantern, pulls back until all of them are in the picture, and each number the counter climbs puts one
 // out. The lantern the shot opened on is the last. No bodies, no figures, no names.
+import {TileCount} from './TileCount.tsx';
 import React, {useMemo} from 'react';
 import {random} from 'remotion';
-import {FONT_SERIF, FONT_TYPE, PAPER} from '../theme.ts';
+import {FONT_TYPE, PAPER} from '../theme.ts';
 import {H, Lantern, NIGHT, W, clamp01, mix, n1, out3, seg, smooth} from './kit.tsx';
 
 type Lamp = {x: number; y: number; off: number; r: number};
@@ -67,7 +68,6 @@ export const Lights: React.FC<{f: number; len: number; total: number; countAt: n
   const show = out3(seg(f, countAt - 6, countAt + 3));
   const note = out3(seg(f, countAt - 9, countAt)) * (1 - seg(f, countEnd - 14, countEnd - 4));
   const src = out3(seg(f, countEnd - 2, countEnd + 8));
-  const num = String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   return (
     <g>
       <rect width={W} height={H} fill={NIGHT.sky} />
@@ -78,7 +78,7 @@ export const Lights: React.FC<{f: number; len: number; total: number; countAt: n
       <path d={dots} fill={PAPER.tag} />
       {big}
       <g opacity={show}>
-        <text x={540} y={n1(408 - (1 - show) * 40)} fontFamily={FONT_SERIF} fontWeight={700} fontSize={190} textAnchor="middle" fill={PAPER.card}>{num}</text>
+        <TileCount id="lt" f={f} at={countAt - 6} start={countAt} end={countEnd} x={540} y={345} to={total} value={v} height={165} light />
         {unit ? <text x={540} y={n1(482 - (1 - show) * 40)} fontFamily={FONT_TYPE} fontSize={46} textAnchor="middle" fill={PAPER.tag} opacity={src}>{unit}</text> : null}
       </g>
       {note > 0 ? <text x={540} y={482} fontFamily={FONT_TYPE} fontSize={44} textAnchor="middle" fill={PAPER.tag} opacity={note}>one light = one person</text> : null}

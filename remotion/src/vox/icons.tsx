@@ -8,6 +8,8 @@ export const ICONS = {
   person: 'p:M-26 -62A26 26 0 1 1 26 -62A26 26 0 1 1 -26 -62Z|a:M-44 90L-44 10Q-44 -26 0 -26Q44 -26 44 10L44 90Z',
   people: 'p:M-82 -38A20 20 0 1 1 -42 -38A20 20 0 1 1 -82 -38Z|p:M42 -38A20 20 0 1 1 82 -38A20 20 0 1 1 42 -38Z|p:M-94 86L-94 18Q-94 -10 -62 -10Q-34 -10 -34 18L-34 86Z|p:M34 86L34 18Q34 -10 62 -10Q94 -10 94 18L94 86Z|p:M-24 -58A24 24 0 1 1 24 -58A24 24 0 1 1 -24 -58Z|a:M-38 92L-38 12Q-38 -24 0 -24Q38 -24 38 12L38 92Z',
   soldier: 'p:M-24 -44A24 24 0 1 1 24 -44A24 24 0 1 1 -24 -44Z|a:M-34 -52Q-34 -92 0 -92Q34 -92 34 -52L44 -46L-44 -46Z|p:M-40 92L-40 14Q-40 -16 0 -16Q40 -16 40 14L40 92Z|n:M-36 0L36 60|n:M64 92L64 -70|i:M58 -70L70 -70L64 -96Z',
+  // the same soldier without the spear, for the twentieth century
+  trooper: 'p:M-24 -44A24 24 0 1 1 24 -44A24 24 0 1 1 -24 -44Z|a:M-34 -52Q-34 -92 0 -92Q34 -92 34 -52L44 -46L-44 -46Z|p:M-40 92L-40 14Q-40 -16 0 -16Q40 -16 40 14L40 92Z|n:M-36 0L36 60',
   king: 'p:M-26 -40A26 26 0 1 1 26 -40A26 26 0 1 1 -26 -40Z|a:M-30 -58L-36 -94L-14 -76L0 -98L14 -76L36 -94L30 -58Z|p:M-50 92L-42 14Q-38 -10 0 -10Q38 -10 42 14L50 92Z|n:M-14 -8L0 24L14 -8',
   pope: 'p:M-24 -34A24 24 0 1 1 24 -34A24 24 0 1 1 -24 -34Z|a:M-26 -52L-24 -78L0 -98L24 -78L26 -52Z|n:M0 -92L0 -54M-12 -74L12 -74|p:M-52 92L-40 14Q-36 -8 0 -8Q36 -8 40 14L52 92Z|n:M0 10L0 70M-18 28L18 28',
   officer: 'p:M-24 -40A24 24 0 1 1 24 -40A24 24 0 1 1 -24 -40Z|i:M-34 -54L-28 -80L28 -80L34 -54Z|p:M-42 92L-42 16Q-42 -12 0 -12Q42 -12 42 16L42 92Z|a:M8 14L30 14L30 36L19 46L8 36Z',
@@ -26,12 +28,12 @@ export const ICONS = {
   mosque: 'p:M-60 80L-60 0L60 0L60 80Z|a:M-46 0Q-46 -56 0 -72Q46 -56 46 0Z|n:M0 -72L0 -92|p:M72 80L72 -50L92 -50L92 80Z|i:M68 -50L82 -88L96 -50Z|i:M-16 80L-16 40Q-16 22 0 14Q16 22 16 40L16 80Z',
   factory: 'p:M-90 78L-90 0L-40 -30L-40 0L10 -30L10 0L60 -30L60 78Z|a:M66 78L70 -70L88 -70L92 78Z|n:M78 -80Q92 -96 74 -98|n:M-66 40L-46 40M-16 40L4 40',
   tunnel: 'p:M-94 78L-94 -10Q-94 -78 0 -78Q94 -78 94 -10L94 78Z|i:M-66 78L-66 -2Q-66 -52 0 -52Q66 -52 66 -2L66 78Z|a:M-44 78L-8 0L8 0L44 78Z|p:M-4 78L-2 46L2 46L4 78Z|p:M-2 34L-1 14L1 14L2 34Z',
-  blastdoor: 'p:M-70 88L-70 -88L70 -88L70 88Z|a:M-52 74L-52 -74L52 -74L52 74Z|p:M-24 0A24 24 0 1 1 24 0A24 24 0 1 1 -24 0Z|n:M-24 0L24 0M0 -24L0 24|i:M-52 -52L-70 -52L-70 -38L-52 -38Z|i:M-52 38L-70 38L-70 52L-52 52Z',
+  blastdoor: 'p:M-70 88L-70 -88L70 -88L70 88Z|a:M-52 74L-52 -74L52 -74L52 74Z|p:M-26 0A26 26 0 1 1 26 0A26 26 0 1 1 -26 0Z|n:M0 0L40 0M0 0L20 35M0 0L-20 35M0 0L-40 0M0 0L-20 -35M0 0L20 -35|i:M35 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM15 35a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-25 35a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-45 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-25 -35a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM15 -35a5 5 0 1 0 10 0a5 5 0 1 0 -10 0ZM-8 0a8 8 0 1 0 16 0a8 8 0 1 0 -16 0Z|i:M-52 -52L-70 -52L-70 -38L-52 -38Z|i:M-52 38L-70 38L-70 52L-52 52Z',
   bridge: 'n:M-100 20L100 20|n:M-60 20L-60 -56M60 20L60 -56|n:M-100 -4Q-72 -10 -60 -56Q0 30 60 -56Q72 -10 100 -4|f:M-30 20L-30 0M0 20L0 6M30 20L30 0|n:M-60 20L-60 60M60 20L60 60|f:M-100 66Q-80 56 -60 66T-20 66T20 66T60 66T100 66',
   tent: 'a:M-90 74L0 -64L90 74Z|p:M-24 74L0 10L24 74Z|n:M0 -64L0 -88',
   arch: 'p:M-90 84L-90 -60L90 -60L90 84L54 84L54 24Q54 -26 0 -26Q-54 -26 -54 24L-54 84Z|a:M-100 -60L-100 -84L100 -84L100 -60Z|f:M-72 20L-54 20M-72 -16L-50 -16M54 20L72 20M50 -16L72 -16M0 -60L0 -26',
   grave: 'p:M-46 74L-46 -30Q-46 -78 0 -78Q46 -78 46 -30L46 74Z|n:M-24 -34L24 -34M-24 -14L24 -14M-14 6L14 6|a:M-86 74Q-60 58 0 62Q60 58 86 74L86 88L-86 88Z',
-  vault: 'p:M-88 80L-88 -80L88 -80L88 80Z|a:M-62 0A62 62 0 1 1 62 0A62 62 0 1 1 -62 0Z|p:M-22 0A22 22 0 1 1 22 0A22 22 0 1 1 -22 0Z|n:M0 -22L0 -48M19 11L42 24M-19 11L-42 24',
+  vault: 'p:M-88 80L-88 -80L88 -80L88 80Z|a:M-62 0A62 62 0 1 1 62 0A62 62 0 1 1 -62 0Z|p:M-22 0A22 22 0 1 1 22 0A22 22 0 1 1 -22 0Z|n:M22 0L48 0M11 19L24 42M-11 19L-24 42M-22 0L-48 0M-11 -19L-24 -42M11 -19L24 -42',
   // transport
   ship: 'p:M-94 16L94 16L72 62L-72 62Z|p:M-50 16L-50 -14L52 -14L52 16Z|a:M-20 -14L-16 -66L10 -66L14 -14Z|n:M-4 -76Q16 -92 34 -78|f:M-98 78Q-78 66 -58 78T-18 78T22 78T62 78T98 78',
   sailship: 'p:M-84 30L84 30L58 70L-58 70Z|n:M-24 30L-24 -84M34 30L34 -64|a:M-66 -4L-66 -66Q-24 -80 14 -66L14 -4Q-24 -16 -66 -4Z|a:M18 6L18 -46Q40 -56 64 -46L64 6Q42 -4 18 6Z|f:M-98 82Q-78 70 -58 82T-18 82T22 82T62 82T98 82',
@@ -81,10 +83,18 @@ export const ICONS = {
   coins: 'a:M-70 60A34 12 0 1 1 -2 60A34 12 0 1 1 -70 60Z|a:M-70 40A34 12 0 1 1 -2 40A34 12 0 1 1 -70 40Z|a:M-70 20A34 12 0 1 1 -2 20A34 12 0 1 1 -70 20Z|a:M8 -20A40 40 0 1 1 88 -20A40 40 0 1 1 8 -20Z|t:48,0,54,$',
   gold: 'a:M-90 60L-72 10L-14 10L4 60Z|a:M-4 60L14 10L72 10L90 60Z|a:M-48 6L-30 -44L28 -44L46 6Z',
   money: 'p:M-94 -46L94 -46L94 46L-94 46Z|a:M-26 0A26 26 0 1 1 26 0A26 26 0 1 1 -26 0Z|t:0,18,50,$|f:M-80 -32L-60 -32M80 32L60 32',
+  pounds: 'p:M-94 -46L94 -46L94 46L-94 46Z|a:M-26 0A26 26 0 1 1 26 0A26 26 0 1 1 -26 0Z|t:0,18,50,£|f:M-80 -32L-60 -32M80 32L60 32',
   price: 'a:M-90 -10L-40 -60L86 -60L86 40L-40 40Z|p:M-58 -10A10 10 0 1 1 -38 -10A10 10 0 1 1 -58 -10Z|t:28,14,62,$',
+  scholar: 'i:M-62 96Q-66 6 -26 -10H26Q66 6 62 96Z|a:M-20 -8L0 40L20 -8L34 0L12 96H-12L-34 0Z|p:M-24 -48A24 26 0 1 0 24 -48A24 26 0 1 0 -24 -48Z|g:M-25 -44Q-30 6 0 26Q30 6 25 -44Q14 -30 0 -30Q-14 -30 -25 -44Z|i:M-40 -62Q-38 -94 2 -94Q42 -92 40 -64Q0 -78 -40 -62Z|n:M-8 -20H8',
+  rider: 'n:M28 8L44 62M-28 8L-44 64|n:M-64 -28Q-92 -34 -99 2|p:M-66 -30Q-40 -46 20 -40Q44 -58 56 -88L70 -98L99 -64L90 -52L72 -58Q60 -30 50 0L78 42L68 50L34 12Q0 22 -34 10L-74 46L-84 38L-56 2Q-70 -12 -66 -30Z|i:M20 -40Q42 -60 54 -88L62 -86Q56 -54 36 -36Z|a:M-28 -38Q-30 -84 -2 -90Q24 -86 14 -42Z|p:M-16 -104A16 17 0 1 0 16 -104A16 17 0 1 0 -16 -104Z|i:M-18 -106Q-14 -126 6 -124Q22 -120 28 -106Z|n:M-2 -70L38 -58',
+  reindeer: 'n:M-50 0V72M-34 2V72M22 0V72M38 -4V72|n:M54 -68Q42 -92 50 -118M47 -96L26 -108M58 -68Q66 -92 86 -108M71 -94L94 -90|a:M-64 -4Q-70 -36 -30 -38L26 -38Q40 -46 48 -68L74 -74L94 -60L90 -48L68 -46Q60 -14 40 4L-48 6Z|p:M50 -58Q40 -30 50 -8L62 -26Q58 -42 66 -50Z|p:M-64 -20L-78 -28L-66 -34Z',
+  yurt: 'p:M-80 72V6H80V72Z|a:M-94 8Q-60 -46 0 -60Q60 -46 94 8Z|n:M-80 30H80M-60 6V30M-30 6V30M60 6V30|i:M-18 72V20H18V72Z|p:M-16 -58Q0 -78 16 -58Z',
+  man: 'i:M-22 94L-17 10H17L22 94H6L0 38L-6 94Z|a:M-26 16Q-28 -44 0 -48Q28 -44 26 16Z|n:M20 -30L42 4M-20 -30L-36 8|p:M-17 -62A17 17 0 1 0 17 -62A17 17 0 1 0 -17 -62Z|i:M-19 -66Q-16 -87 2 -86Q18 -84 18 -70L31 -66V-62H-19Z',
+  windmill: 'p:M-30 92L-18 -18H18L30 92Z|a:M-24 -18Q0 -52 24 -18Z|i:M-9 92V58H9V92Z|p:M-6 -30L-26 -96L-6 -98L4 -30Z|p:M6 -24L78 -40L78 -20L6 -14Z|p:M8 -16L22 56L2 56L-4 -14Z|p:M-6 -20L-80 -2L-82 -22L-8 -32Z',
+  pumphouse: 'p:M-70 70V-20H70V70Z|a:M-84 -20L-62 -56H62L84 -20Z|i:M-46 70V16H-10V70Z|p:M8 24A22 22 0 1 0 52 24A22 22 0 1 0 8 24Z|n:M8 24H52M30 2V46|p:M-6 96H6Z',
   book: 'p:M0 -50Q-40 -76 -90 -62L-90 56Q-40 44 0 68Q40 44 90 56L90 -62Q40 -76 0 -50Z|n:M0 -50L0 68|f:M-72 -34Q-44 -40 -18 -26M-72 -8Q-44 -14 -18 0M-72 18Q-44 12 -18 26M72 -34Q44 -40 18 -26M72 -8Q44 -14 18 0M72 18Q44 12 18 26',
   treaty: 'p:M-66 -84L66 -84L66 84L-66 84Z|f:M-44 -56L44 -56M-44 -34L44 -34M-44 -12L44 -12M-44 10L10 10|a:M10 46A22 22 0 1 1 54 46A22 22 0 1 1 10 46Z|f:M-44 52Q-30 34 -20 52T4 46',
-  law: 'n:M0 -80L0 74M-40 78L40 78M-70 -58L70 -58|a:M-98 6L-42 6Q-46 34 -70 34Q-94 34 -98 6Z|a:M98 6L42 6Q46 34 70 34Q94 34 98 6Z|f:M-70 -58L-96 6M-70 -58L-44 6M70 -58L44 6M70 -58L96 6',
+  law: 'n:M0 -80L0 74M-40 78L40 78M-70 -58L70 -58|a:M-98 6L-42 6Q-46 34 -70 34Q-94 34 -98 6Z|a:M98 6L42 6Q46 34 70 34Q94 34 98 6Z|u:M-70 -58L-96 6M-70 -58L-44 6M70 -58L44 6M70 -58L96 6',
   pen: 'a:M-70 70L-54 16L48 -86L84 -50L-18 52Z|i:M-70 70L-62 42L-42 62Z',
   newspaper: 'p:M-84 -72L84 -72L84 74L-84 74Z|i:M-68 -56L68 -56L68 -30L-68 -30Z|a:M-68 -14L-6 -14L-6 40L-68 40Z|f:M10 -12L68 -12M10 8L68 8M10 28L68 28M-68 56L68 56',
   mapsheet: 'p:M-92 -52L-32 -72L32 -52L92 -72L92 54L32 74L-32 54L-92 74Z|f:M-32 -72L-32 54M32 -52L32 74|a:M-10 -22Q10 -34 22 -16Q34 6 14 22Q-8 24 -14 4Z',
@@ -174,13 +184,14 @@ export type IconPalette = {ink: string; paper: string; accent: string; red: stri
 export const VOX_ICON: IconPalette = {ink: '#1C1A17', paper: '#F4F1E9', accent: '#E3AC2E', red: '#C6282E', grey: '#CFC8B8', green: '#3F6B3A', font: 'VoxCaslon'};
 
 /** One icon centred on (x, y); `size` = full width in px. */
-export const Icon: React.FC<{name: IconName; x?: number; y?: number; size?: number; stroke?: number; pal?: IconPalette; flip?: boolean}> = ({name, x = 0, y = 0, size = 160, stroke = 6, pal = VOX_ICON, flip = false}) => {
+export const Icon: React.FC<{name: IconName; x?: number; y?: number; size?: number; stroke?: number; pal?: IconPalette; flip?: boolean; /** On a dark picture: a pale edge round every line, so poles and masts do not vanish. */ halo?: string}> = ({name, x = 0, y = 0, size = 160, stroke = 6, pal = VOX_ICON, flip = false, halo}) => {
   const k = size / 200;
   const w = stroke / k;
   const line = {stroke: pal.ink, strokeWidth: w, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
   const fills: Record<string, string> = {p: pal.paper, a: pal.accent, r: pal.red, g: pal.grey};
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -k : k} ${k})`}>
+      {halo ? ICONS[name].split('|').map((seg, i) => ('tifu'.includes(seg[0]) ? null : <path key={'h' + i} d={seg.slice(2)} fill="none" stroke={halo} strokeWidth={w * (seg[0] === 'x' || seg[0] === 'v' ? 4.2 : 2.4)} strokeLinejoin="round" strokeLinecap="round" />)) : null}
       {ICONS[name].split('|').map((seg, i) => {
         const c = seg[0];
         const d = seg.slice(2);
@@ -191,6 +202,7 @@ export const Icon: React.FC<{name: IconName; x?: number; y?: number; size?: numb
         if (c === 'i') return <path key={i} d={d} fill={pal.ink} />;
         if (c === 'n') return <path key={i} d={d} fill="none" {...line} />;
         if (c === 'f') return <path key={i} d={d} fill="none" {...line} strokeWidth={w * 0.6} />;
+        if (c === 'u') return <path key={i} d={d} fill="none" {...line} stroke={halo ?? pal.ink} strokeWidth={w * 0.6} />; // a thin line in the open air
         if (c === 'x') return <path key={i} d={d} fill="none" {...line} stroke={pal.red} strokeWidth={w * 3} />;
         if (c === 'v') return <path key={i} d={d} fill="none" {...line} stroke={pal.green} strokeWidth={w * 3} />;
         return <path key={i} d={d} fill={fills[c]} {...line} />;

@@ -15,7 +15,7 @@ export const COUNTER_RUN = 24;
  * Ransom-note counter: the tiles slap down, then the number runs up fast and settles softly on its value
  * (Hassan, 21 Dec: an animation that reaches the number at once with a soft end, not a slow real count).
  */
-export const Counter: React.FC<{spec: CounterSpec; duration: number; at?: number; cy?: number; run?: number; leaveAt?: number}> = ({spec, duration, at = 0, cy = COUNTER_CY, run = COUNTER_RUN, leaveAt}) => {
+export const Counter: React.FC<{spec: CounterSpec; duration: number; at?: number; cy?: number; run?: number; leaveAt?: number; light?: boolean}> = ({spec, duration, at = 0, cy = COUNTER_CY, run = COUNTER_RUN, leaveAt, light}) => {
   const frame = useTempoFrame() - at;
   const to = isNum(spec.to) ? spec.to : 0;
   const from = isNum(spec.from) ? spec.from : 0;
@@ -31,6 +31,7 @@ export const Counter: React.FC<{spec: CounterSpec; duration: number; at?: number
       tiles={tiles}
       cx={W / 2}
       cy={cy}
+      light={light}
       seed={'ctr' + to}
       appear={tileAppear(tiles.length, frame, 0, BASE_FPS).map((a, i) => (leaveAt === undefined ? a : a * (1 - clamp01((frame + at - leaveAt - i * 0.7) / 6))))}
     />

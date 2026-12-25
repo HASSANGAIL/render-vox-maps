@@ -1,0 +1,50 @@
+name: quality-test
+# Times and measures the render settings on a neutral 8-second sample (test/quality-demo). No film content.
+on:
+  push:
+    branches: ['quality-test/**']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: old1080, scale: '1', plate: '1', args: '--old'}
+          - {name: j1080, scale: '1', plate: '1', args: ''}
+          - {name: p1080, scale: '1', plate: '1', args: '--image-format png'}
+          - {name: j1440, scale: '1.3333333', plate: '1', args: ''}
+          - {name: j2160, scale: '2', plate: '1', args: ''}
+          - {name: p2160, scale: '2', plate: '1', args: '--image-format png'}
+          - {name: j2160hd, scale: '2', plate: '1.5', args: ''}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: remotion/package-lock.json}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install
+        run: |
+          (cd remotion && npm ci --no-audit --no-fund && npx remotion browser ensure)
+          python -m pip install --quiet numpy pillow scipy contourpy
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Render
+        env:
+          PLATE_SCALE: ${{ matrix.plate }}
+          NAME: ${{ matrix.name }}
+          ARGS: ${{ matrix.args }}
+          SCALE: ${{ matrix.scale }}
+        run: |
+          mkdir -p videos out; cp -r test/quality-demo videos/
+          a=$(date +%s); (cd remotion && node scripts/export-plates.mjs quality-demo) && python -I tools/vox/plates.py quality-demo; b=$(date +%s)
+          if [ "$ARGS" = "--old" ]; then git show origin/motion/vox-scenes:remotion/render-vox.mjs > remotion/render-vox.mjs 2>/dev/null || { git fetch -q --depth 1 origin motion/vox-scenes && git show FETCH_HEAD:remotion/render-vox.mjs > remotion/render-vox.mjs; }; ARGS=''; fi
+          (cd remotion && node render-vox.mjs quality-demo --no-voice --scale "$SCALE" $ARGS --out "$PWD/../out/$NAME.mp4" > ../out/$NAME.log 2>&1) || { tail -30 out/$NAME.log; exit 1; }
+          c=$(date +%s); { echo "$NAME plates $((b-a)) s render $((c-b)) s for 480 frames, cores $(nproc)"; free -g | sed -n 2p; ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,bit_rate,color_space,color_range,pix_fmt -of csv=p=0 out/$NAME.mp4; } | tee out/$NAME.txt
+      - name: Send back
+        env: {NAME: '${{ matrix.name }}'}
+        run: |
+          cd out; rm -f *.log; git init -q -b x; git add .; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "$NAME"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' '${{ github.token }}' | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/quality-out/$NAME"
