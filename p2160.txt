@@ -1,0 +1,3 @@
+p2160 plates 67 s render 224 s for 480 frames, cores 4
+Mem:              15           1          10           0           4          14
+2160,3840,yuv420p,tv,bt709,60/1,55336426
