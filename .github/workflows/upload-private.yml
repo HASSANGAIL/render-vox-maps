@@ -3,6 +3,9 @@ name: upload-private
 # (never public, never scheduled). After a 2xx answer with a video id the full-quality artifact is deleted here.
 # Which films: `ids`. Their title, description and hashtags: `posts`, sent with the start, because this repo is public.
 # One missing or empty field, or one film that is not in `runs`, stops everything before any upload (tools/upload/upload.py).
+# Step 14.5: so does a film without a passed film check and open plan and voice gates (check-<id> of the same run), or with words made
+# for another narration. The file must have the sha256 written at its render. A film that passes goes up without asking anyone:
+# only making it public waits for Hassan's yes on that film, and nothing here can do that.
 # Needs repo secrets N8N_UPLOAD_URL and N8N_UPLOAD_TOKEN. No AI calls.
 on:
   workflow_dispatch:
@@ -14,7 +17,7 @@ on:
         description: 'film ids to upload, space separated. Nothing else is uploaded'
         required: true
       posts:
-        description: 'JSON: {"<film id>": {"title": "...", "description": "...", "hashtags": ["...", "...", "..."]}}'
+        description: 'JSON from tools/vox/posts.py in shorts-studio: {"<film id>": {"title", "description", "hashtags", "narration"}}'
         required: true
 permissions:
   contents: read
@@ -31,7 +34,7 @@ jobs:
         with:
           sparse-checkout: tools/upload
       # the inputs are read from the event file: anything put in env here would be printed in the public log
-      - name: Check the words of every film, upload as private, then delete the full artifact
+      - name: Check every film and its words, upload as private, then delete the full artifact
         env:
           GH_TOKEN: ${{ github.token }}
           N8N_UPLOAD_URL: ${{ secrets.N8N_UPLOAD_URL }}
