@@ -3,10 +3,11 @@
 
   python3 -I tools/vox/gatecheck.py videos/<id>            # before a render
   python3 -I tools/vox/gatecheck.py videos/<id> --publish  # before a final file is made public
+  python3 -I tools/vox/gatecheck.py videos/<id> --record <film.mp4> <folder>  # at the render: writes <folder>/film.json
 videos/<id>/gates.json is written by gates.py. It carries a fingerprint of video.json, timing.json and voice.wav, so a line or a voice
 changed after the checks closes the lock again. It stops mistakes, not a person who writes a false gates.json by hand:
-the plan and the voice models are not in the render repo, so the checks cannot run again there. Facts still waiting for the second model: it renders and Hassan may see it,
-marked as a draft, but it cannot be published.
+the plan and the voice models are not in the render repo, so the checks cannot run again there. Facts still waiting for the second model: it renders and may go up as private,
+but it cannot be published.
 """
 import hashlib, json, os, sys
 
@@ -20,7 +21,9 @@ def heard_mark(d):
     return 'heard ' + ' '.join(f'{n} {file_sha(os.path.join(d, n))}' for n in ('video.json', 'timing.json', 'voice.wav')) + '\n'
 def report_is_current(d, report): return heard_mark(d) in report
 
-def words_sha(title, description, narration): return hashlib.sha256('\n'.join((title, description, narration)).encode()).hexdigest()[:16]
+def record(d, mp4, folder):
+    """At the render: the fingerprint of the file, and the commit, which fixes fonts, sounds and drawing code. The upload compares it."""
+    with open(os.path.join(folder, 'film.json'), 'w') as f: json.dump({'id': os.path.basename(os.path.normpath(d)), 'sha256': file_sha(mp4), 'commit': os.environ.get('GITHUB_SHA')}, f, indent=1)
 
 def stamp(d, states):
     lines = [l.get('text', '') for l in json.load(open(os.path.join(d, 'video.json'), encoding='utf-8'))['lines']]
@@ -56,6 +59,7 @@ def problems(d, publish=False, root=ROOT):
 
 if __name__ == '__main__':
     if '--heard-mark' in sys.argv: print(heard_mark(sys.argv[1]), end=''); sys.exit()
+    if '--record' in sys.argv: record(sys.argv[1], *sys.argv[3:5]); sys.exit()
     bad = problems(sys.argv[1], '--publish' in sys.argv)
     for b in bad: print('STOP ', b)
     print('GATES ' + ('CLOSED' if bad else 'OPEN')); sys.exit(1 if bad else 0)

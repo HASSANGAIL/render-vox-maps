@@ -1,7 +1,7 @@
 name: preview
 # Step 11.5: the whole film small (360x640) and moving, with its voice, before the big render. Stills do not show motion:
 # the Netherlands film passed them and came out still. Push videos/<id>/ on a preview/** branch. No AI calls, uploads nothing.
-# Waits for Hassan's yes on the motion style; not run yet.
+# For our own look before the render: it is not a stop for Hassan, he sees the finished film. Not run yet.
 on:
   push:
     branches: ['preview/**']

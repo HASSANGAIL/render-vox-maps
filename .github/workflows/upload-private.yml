@@ -1,26 +1,27 @@
 name: upload-private
-# Step 14.5: the only way a film leaves GitHub. By hand only: one render run, and the ids of the videos Hassan named with "ارفع".
-# The owner's n8n puts each one on YouTube as a review copy (link only, never public, never scheduled).
-# uploadgate.py stops a film without a passed film check or open gates, and gives it the title and caption of step 7.
-# Step 17.5: the full file stays here for 30 days. Its fingerprint is written at the render (film.json in check-<id>) and
-# compared before the upload, so the file that leaves is the file that was rendered and looked at.
+# Hands rendered full-quality videos to the owner's n8n, which uploads each one to YouTube as PRIVATE
+# (never public, never scheduled). After a 2xx answer with a video id the full-quality artifact is deleted here.
+# Which films: `ids`. Their title, description and hashtags: `posts`, sent with the start, because this repo is public.
+# One missing or empty field, or one film that is not in `runs`, stops everything before any upload (tools/upload/upload.py).
+# Step 14.5: so does a film without a passed film check and open plan and voice gates (check-<id> of the same run), or with words made
+# for another narration. The file must have the sha256 written at its render. A film that passes goes up without asking anyone:
+# only making it public waits for Hassan's yes on that film, and nothing here can do that.
 # Needs repo secrets N8N_UPLOAD_URL and N8N_UPLOAD_TOKEN. No AI calls.
 on:
   workflow_dispatch:
     inputs:
-      run:
-        description: 'render run id (one)'
+      runs:
+        description: 'render run ids, space separated'
         required: true
       ids:
-        description: 'video ids Hassan said to upload, space separated. Nothing else is uploaded'
+        description: 'film ids to upload, space separated. Nothing else is uploaded'
         required: true
-      words_changed:
-        description: 'the title or caption was changed after the render, on purpose'
-        type: boolean
-        default: false
+      posts:
+        description: 'JSON from tools/vox/posts.py in shorts-studio: {"<film id>": {"title", "description", "hashtags", "narration"}}'
+        required: true
 permissions:
   contents: read
-  actions: read
+  actions: write
 concurrency:
   group: upload-private
   cancel-in-progress: false
@@ -31,15 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |
-            .github
-            tools/vox
-      - name: Check and upload each named film
+          sparse-checkout: tools/upload
+      # the inputs are read from the event file: anything put in env here would be printed in the public log
+      - name: Check every film and its words, upload as private, then delete the full artifact
         env:
           GH_TOKEN: ${{ github.token }}
           N8N_UPLOAD_URL: ${{ secrets.N8N_UPLOAD_URL }}
           N8N_UPLOAD_TOKEN: ${{ secrets.N8N_UPLOAD_TOKEN }}
-          RUN: ${{ inputs.run }}
-          IDS: ${{ inputs.ids }}
-          WORDS_CHANGED: ${{ inputs.words_changed }}
-        run: bash tools/vox/upload.sh
+        run: python3 -I tools/upload/upload.py

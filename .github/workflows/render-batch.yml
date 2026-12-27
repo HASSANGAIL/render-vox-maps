@@ -3,7 +3,7 @@ name: render-batch
 # Per video: painted plates, 60 fps render, film check, review copy (720p, under 25 MB), check sheets.
 # Artifacts, never committed: review-<id> (1 day), check-<id> and <id> (full quality) for 30 days: the approved file is the one published.
 # A video renders only when videos/<id>/gates.json is open (steps 8.5 and 10.5, tools/vox/gatecheck.py).
-# This workflow uploads nothing. Uploads are upload-private.yml, by hand, for the videos the owner named.
+# This workflow uploads nothing: a push can't carry a film's title, description and hashtags. Uploads are upload-private.yml.
 on:
   push:
     branches: ['render-batch/**']
@@ -71,7 +71,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p out/check && cp "videos/$ID/gates.json" out/check/
-          python -I tools/vox/uploadgate.py --record "$ID" "out/$ID.mp4" out/check
+          python -I tools/vox/gatecheck.py "videos/$ID" --record "out/$ID.mp4" out/check
           python -I tools/vox/filmcheck.py "out/$ID.mp4" "videos/$ID" --report out/check/filmcheck.json
       - name: Review copy (720p, under 25 MB)
         run: |
@@ -98,7 +98,6 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
-        id: full
         with:
           name: ${{ matrix.id }}
           path: out/*.mp4
