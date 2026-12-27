@@ -57,7 +57,7 @@ class Upload(unittest.TestCase):
         os.chmod(f.name, 0o755)
         self.run_holds('11', {'1': 'film-a', '2': 'film-b', '3': 'review-film-a', '7': 'check-film-a', '8': 'check-film-b'})
         self.n8n = http.server.HTTPServer(('127.0.0.1', 0), N8n)
-        self.n8n.got, self.n8n.code, self.n8n.answer = [], 200, b'{"id": "yt123"}'
+        self.n8n.got, self.n8n.code, self.n8n.answer = [], 200, b'{"id": "ytMadeUp-_1"}'
         threading.Thread(target=self.n8n.serve_forever, daemon=True).start()
         self.addCleanup(self.n8n.server_close)
         self.addCleanup(self.n8n.shutdown)
@@ -117,7 +117,7 @@ class Upload(unittest.TestCase):
 
     def test_the_words_stay_out_of_the_public_log(self):
         code, out = self.go({'film-a': post()})
-        self.assertIn('UPLOADED film-a https://youtu.be/yt123', out)
+        self.assertIn('UPLOADED film-a https://youtu.be/ytMadeUp-_1', out)
         for text in (out, read(self.summary)):
             self.assertNotIn('made-up', text)
 
@@ -181,13 +181,26 @@ class Upload(unittest.TestCase):
         self.run_holds('12', {'7': 'check-film-a'})
         self.assert_stopped(self.go({'film-a': post()}, runs='11 12'), 'no check-film-a')
 
-    def test_another_file_than_the_rendered_one_is_not_sent_and_is_kept(self):
+    def test_another_file_than_the_rendered_one_stops_every_film(self):
         self.check_holds(film_json={'id': 'film-a', 'sha256': '0' * 64})
-        code, out = self.go({'film-a': post(), 'film-b': post()}, ids='film-a film-b')
-        self.assertEqual(code, 1, out)
-        self.assertIn('FAILED film-a (not the file that was rendered)', out)
-        self.assertEqual([g['video'] for g in self.n8n.got], [b'film of film-b'])
-        self.assertNotIn('artifacts/1\n', self.gh_log())
+        self.assert_stopped(self.go({'film-a': post(), 'film-b': post()}, ids='film-b film-a'), 'film-a', 'not the file that was rendered')
+
+    def test_a_film_that_can_not_be_downloaded_stops_the_ones_before_it(self):
+        z = os.path.join(self.d, '1', 'zip')
+        with zipfile.ZipFile(z, 'w') as f:
+            f.writestr('readme.txt', 'no film')
+        for case in ('no mp4', 'broken', 'gone'):
+            with self.subTest(case=case):
+                if case == 'broken':
+                    with open(z, 'w') as f:
+                        f.write('not a zip')
+                if case == 'gone':
+                    os.remove(z)
+                code, out = self.go({'film-a': post(), 'film-b': post()}, ids='film-b film-a')
+                self.assertEqual(code, 1, out)
+                self.assertIn('STOP film-a: its full film could not be downloaded', out)
+                self.assertEqual(self.n8n.got, [])
+                self.assertNotIn('DELETE', self.gh_log())
 
     def test_facts_no_second_model_has_checked_are_said(self):
         self.assertIn('NOTE film-a', self.go({'film-a': post()})[1])
@@ -206,11 +219,12 @@ class Upload(unittest.TestCase):
         self.assertNotIn('deleted', out)
 
     def test_a_refused_upload_fails_and_keeps_the_artifact(self):
-        for self.n8n.code, self.n8n.answer in ((500, b'no'), (200, b'{}'), (200, b'not json')):
+        for self.n8n.code, self.n8n.answer in ((500, b'no'), (200, b'{}'), (200, b'not json'), (200, b'{"id": "A made-up title"}'), (200, b'{"id": 7}'), (200, b'{"id": ""}'), (200, b'[]')):
             code, out = self.go({'film-a': post()})
             self.assertEqual(code, 1)
             self.assertIn('FAILED film-a', out)
             self.assertNotIn('Traceback', out)
+            self.assertNotIn('made-up', out)
         self.assertNotIn('DELETE', self.gh_log())
 
 
@@ -231,6 +245,11 @@ class Workflows(unittest.TestCase):
             t = self.read()[n]
             for part in ('gatecheck.py "videos/$ID"', '--record "out/$ID.mp4" out/check', 'cp "videos/$ID/gates.json" out/check/', 'filmcheck.json', 'out/check/*.json'):
                 self.assertIn(part, t, n)
+
+    def test_a_rendered_film_is_kept_when_a_later_step_fails(self):
+        for n in ('render.yml', 'render-batch.yml'):
+            for step in self.read()[n].split('- uses: actions/upload-artifact')[1:]:
+                self.assertIn("if: ${{ !cancelled() && steps.render.outcome == 'success' }}", step.split('- name:')[0], n)
 
     def test_record_writes_the_fingerprint_the_upload_compares(self):
         with tempfile.TemporaryDirectory() as d:

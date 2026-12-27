@@ -3,7 +3,7 @@
 The title, description and hashtags of each film come with the start of the workflow (input `posts`), never from this public repo.
 Everything is checked first: one missing or empty field, one film that is not in the runs, or one film whose render did not pass its checks
 (check-<id> of the same run: film check, plan and voice gates, the narration its words were made for), and nothing is uploaded.
-The file itself is compared with the sha256 written at its render, right before it is sent.
+Then every film is downloaded and compared with the sha256 written at its render, still before the first upload.
 The words are read from the event file, and not printed, because the log of a public repo is public. Standard library only."""
 import hashlib, json, os, re, subprocess, sys, tempfile, zipfile
 
@@ -88,6 +88,17 @@ def fingerprint(path):
     return h.hexdigest()
 
 
+def film_file(artifact, folder, sha):
+    """(path of the film, what is wrong)"""
+    try:
+        with download(artifact, folder) as z:
+            path = z.extract(next(n for n in z.namelist() if n.endswith('.mp4')), folder)
+    except (subprocess.CalledProcessError, zipfile.BadZipFile, StopIteration):
+        return None, 'its full film could not be downloaded, or there is no mp4 in it'
+    os.remove(os.path.join(folder, 'a.zip'))
+    return path, '' if fingerprint(path) == sha else 'not the file that was rendered'
+
+
 def send(film, title, description):
     """(YouTube id or None, what n8n answered)"""
     r = subprocess.run(['curl', '-sS', '-w', '\n%{http_code}', '--max-time', '900', '-X', 'POST', os.environ['N8N_UPLOAD_URL'],
@@ -96,9 +107,12 @@ def send(film, title, description):
                         '-F', f'video=@{film};type=video/mp4'], stdout=subprocess.PIPE)
     body, _, code = r.stdout.decode(errors='replace').rpartition('\n')
     try:
-        return (json.loads(body)['id'] if code.startswith('2') else None), code
+        youtube = json.loads(body)['id'] if code.startswith('2') else None
+        if youtube is not None and not (isinstance(youtube, str) and re.fullmatch(r'[A-Za-z0-9_-]{11}', youtube)):
+            raise ValueError
+        return youtube, code
     except (ValueError, KeyError, TypeError):
-        return None, code + ' without a video id'
+        return None, code + ' without a YouTube video id'
 
 
 def main():
@@ -130,17 +144,23 @@ def main():
     if wrong:
         stop(wrong)
 
+    with tempfile.TemporaryDirectory() as d:
+        paths = {}
+        for vid, (artifact, _) in films.items():
+            os.mkdir(os.path.join(d, vid))
+            paths[vid], why = film_file(artifact, os.path.join(d, vid), shas[vid])
+            wrong += [f'{vid}: {why}'] if why else []
+        if wrong:
+            stop(wrong)
+        upload(films, paths, words, shas)
+
+
+def upload(films, paths, words, shas):
     failed = 0
     for vid, (artifact, _) in films.items():
         title, description, _ = words[vid]
-        with tempfile.TemporaryDirectory() as d:
-            with download(artifact, d) as z:
-                film = z.extract(next(n for n in z.namelist() if n.endswith('.mp4')), d)
-            if fingerprint(film) != shas[vid]:
-                print(f'FAILED {vid} (not the file that was rendered)')
-                failed += 1
-                continue
-            youtube, answer = send(film, title, description)
+        youtube, answer = send(paths[vid], title, description)
+        os.remove(paths[vid])
         if not youtube:
             print(f'FAILED {vid} (n8n answered {answer})')
             failed += 1

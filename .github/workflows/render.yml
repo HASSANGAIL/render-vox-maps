@@ -61,6 +61,7 @@ jobs:
           python -I tools/vox/plates.py "$ID"
           echo "plates_seconds=$(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Render
+        id: render
         working-directory: remotion
         env:
           ID: ${{ steps.pick.outputs.id }}
@@ -96,6 +97,7 @@ jobs:
         run: python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
       # three separate artifacts, so the small ones download in seconds
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         with:
           name: review-${{ steps.pick.outputs.id }}
           path: out/review/*.mp4
@@ -103,6 +105,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         with:
           name: check-${{ steps.pick.outputs.id }}
           path: |
@@ -111,6 +114,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         with:
           name: ${{ steps.pick.outputs.id }}
           path: out/*.mp4

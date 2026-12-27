@@ -22,7 +22,7 @@ gh workflow run upload-private.yml -f runs="<run id>" -f ids="film-a" -f posts="
 {"film-a": {"title": "A title", "description": "Two or three sentences.", "hashtags": ["one", "two", "three"], "narration": "0123456789abcdef"}}
 ```
 `tools/vox/posts.py` in shorts-studio writes this JSON; `narration` says which spoken words the title and description were made for.
-Every film is checked before the first upload: its render must have passed the film check and the plan and voice gates, and its words must be for the narration it speaks. Right before it is sent, the file must have the sha256 written at its render. A film that passes goes up without asking anyone. Making it public waits for the owner's yes on that film, and nothing here can do that.
+Every film is checked before the first upload: its render must have passed the film check and the plan and voice gates, and its words must be for the narration it speaks. Then every film is downloaded, and its file must have the sha256 written at its render; only after that the first one is sent. A film that passes goes up without asking anyone. Making it public waits for the owner's yes on that film, and nothing here can do that.
 Before the first run: `N8N_UPLOAD_URL` must point to the owner's n8n workflow that keeps a film private. On 26 Dec 2026 the live one still made every film link-only, whatever is sent here, and this script does not read YouTube back.
 The hashtags go on their own line under the description. If a title, description or hashtag list is missing or empty for one film, or a film is not in the runs, it says which and uploads nothing. A film that n8n refuses is marked FAILED and its file stays.
 Tests: `python3 -I tools/upload/test_upload.py`

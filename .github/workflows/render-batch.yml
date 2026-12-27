@@ -61,6 +61,7 @@ jobs:
           (cd remotion && node scripts/export-plates.mjs "$ID")
           python -I tools/vox/plates.py "$ID"
       - name: Render
+        id: render
         working-directory: remotion
         run: |
           start=$(date +%s)
@@ -83,6 +84,7 @@ jobs:
         continue-on-error: true
         run: python -I tools/vox/checksheet.py "out/$ID.mp4" "videos/$ID" out/check
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         with:
           name: review-${{ matrix.id }}
           path: out/review/*.mp4
@@ -90,6 +92,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         with:
           name: check-${{ matrix.id }}
           path: |
@@ -98,6 +101,7 @@ jobs:
           retention-days: 30
           if-no-files-found: warn
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.render.outcome == 'success' }}
         with:
           name: ${{ matrix.id }}
           path: out/*.mp4
