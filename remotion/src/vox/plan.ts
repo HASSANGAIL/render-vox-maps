@@ -6,7 +6,7 @@ import {sanitizeZoom} from './camera.ts';
 import {isLonLat} from './geo/plate.ts';
 import {ANCHOR} from './theme.ts';
 import type {SceneSpan} from './timeline.ts';
-import type {EndScene, Fill, LonLat, MapScene, VideoData} from './types.ts';
+import type {EndScene, Fill, LineSpec, LonLat, MapScene, On, TimingWord, VideoData} from './types.ts';
 
 export type PlateUsage = {
   name: string;
@@ -26,6 +26,16 @@ export const plateNameOf = (scene: MapScene, previous: string | null): string =>
 const fillOf = (f: unknown): Fill => (f === 'grey' || f === 'gray' ? 'grey' : f === 'red' ? 'red' : 'yellow');
 
 /** Everything each plate has to hold, over all the scenes that use it. */
+/** Beat of the scene's main event (stamp, counter, card), where its sound lands. */
+export const mainCue = (p: MapPlan): number => {
+  if (!p.cards) return 0;
+  const s = p.scene;
+  if (s.stamp) return p.cue(s.stampOn, p.dflt.stamp);
+  if (s.counter) return p.cue(s.counter.on, 2);
+  if (s.card?.on !== undefined) return p.cue(s.card.on, 2);
+  return 0;
+};
+
 export const collectPlates = (video: VideoData): Map<string, PlateUsage> => {
   const plates = new Map<string, PlateUsage>();
   let prev: string | null = null;
@@ -56,6 +66,7 @@ export const collectPlates = (video: VideoData): Map<string, PlateUsage> => {
 export type GeomLike = {
   project: (p: unknown) => [number, number] | null;
   parallel: (lat: number) => [number, number][];
+  linePts?: (spec: LineSpec) => [number, number][][];
 };
 
 export type PinView = {
@@ -73,9 +84,35 @@ export type PinView = {
   own: boolean;
   /** Position among this scene's own pins, for the stagger. */
   order: number;
+  /** Frame (30 fps beats) it appears on, when tied to a spoken word. */
+  at0?: number;
 };
 
-export type RegionView = {id: string; fill: Fill; fresh: boolean};
+export type RegionView = {id: string; fill: Fill; fresh: boolean; at0: number};
+export type LineView = {pts: [number, number][][]; kind: string; draw: boolean; at0: number};
+
+/** Lower case, letters and digits only. */
+const norm = (w: string): string => w.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+
+/**
+ * Beat (30 fps) at which something tied to `on` appears in a scene: a spoken word or phrase ("river", "the sea",
+ * "day#2" = second use) a touch before it is said, or a share of the scene. Unknown words fall back to `dflt`.
+ */
+export const cueBeat = (words: TimingWord[], start: number, dur: number, on: On | null | undefined, dflt: number): number => {
+  const cap = (f: number) => Math.max(0, Math.min(Math.max(0, dur - 10), f));
+  if (typeof on === 'number' && Number.isFinite(on)) return cap(on * dur);
+  if (typeof on !== 'string') return cap(dflt);
+  const m = on.match(/^(.*?)(?:#(\d+))?$/)!;
+  const want = m[1].split(/\s+/).map(norm).filter(Boolean);
+  let left = Number(m[2] ?? 1);
+  const ws = words.map((w) => norm(w.w));
+  for (let i = 0; want.length && i + want.length <= ws.length; i++) {
+    if (want.every((w, j) => ws[i + j] === w) && --left === 0) return cap((words[i].start - start) * 30 - 5);
+  }
+  return cap(dflt);
+};
+export const cueFound = (words: TimingWord[], on: On | null | undefined): boolean =>
+  typeof on !== 'string' || cueBeat(words, -1e6, 1e12, on, -1) !== 0;
 
 export type MapPlan = {
   kind: 'map';
@@ -88,6 +125,11 @@ export type MapPlan = {
   route: [number, number][] | null;
   latline: {lat: number; pts: [number, number][]; fresh: boolean} | null;
   cam: SceneCam;
+  /** Layout 'cards'. */
+  cards: boolean;
+  lines: LineView[];
+  cue: (on: On | null | undefined, dflt: number) => number;
+  dflt: {stamp: number};
 };
 export type EndPlan = {kind: 'end'; span: SceneSpan; scene: EndScene};
 export type ScenePlan = MapPlan | EndPlan;
@@ -97,7 +139,10 @@ const centroid = (pts: [number, number][]): [number, number] => [
   pts.reduce((s, p) => s + p[1], 0) / pts.length,
 ];
 
-export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomLike): ScenePlan[] => {
+export type PlanOpts = {cards?: boolean; fps?: number; words?: (line: number) => {words: TimingWord[]; start: number}};
+
+export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomLike, opts: PlanOpts = {}): ScenePlan[] => {
+  const cards = opts.cards === true;
   const plans: ScenePlan[] = [];
   let prevPlate: string | null = null;
   let prev: MapPlan | null = null; // previous map scene, if it directly precedes on the same plate
@@ -112,6 +157,9 @@ export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomL
     prevPlate = plate;
     const geom = getGeom(plate);
     const cont: MapPlan | null = prev && prev.plate === plate ? prev : null;
+    const beats = (span.duration * 30) / (opts.fps ?? 30);
+    const tl = opts.words?.(span.index) ?? {words: [], start: 0};
+    const cue = (on: On | null | undefined, dflt: number) => cueBeat(tl.words, tl.start, beats, on, dflt);
 
     // --- pins: this scene's own, plus the ones still standing from before
     const own: PinView[] = [];
@@ -133,10 +181,18 @@ export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomL
         order: own.length,
       });
     });
+    if (cards)
+      (scene.pins ?? []).forEach((p) => {
+        const v = own.find((o) => o.name === (typeof p?.name === 'string' ? p.name.trim() : '') && o.at[0] === p.at?.[0]);
+        if (!v || v.name === '') return;
+        // a place appears when it is named; if the voice never says it, with the scene
+        const said = p.on ?? (cueFound(tl.words, v.name) ? v.name : v.name.split(/\s+/).find((w) => w.length > 3 && cueFound(tl.words, w)));
+        v.at0 = said === undefined ? undefined : cue(said, 3);
+      });
     const ownKeys = new Set(own.map((p) => p.key));
     const ownNames = new Set(own.map((p) => p.name).filter((n) => n !== ''));
     const carried: PinView[] =
-      cont && scene.carry !== false
+      cont && scene.carry !== false && !(cards && scene.carry !== true)
         ? cont.pins
             .filter((p) => !ownKeys.has(p.key) && !ownNames.has(p.name))
             .map((p) => ({...p, own: false, order: 0}))
@@ -159,7 +215,7 @@ export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomL
       const id = String(r.id);
       const fill = fillOf(r.fill);
       const fresh = !cont || !cont.regions.some((q) => q.id === id && q.fill === fill);
-      if (!regions.some((q) => q.id === id)) regions.push({id, fill, fresh});
+      if (!regions.some((q) => q.id === id)) regions.push({id, fill, fresh, at0: fresh ? cue(r.on, 0) : 0});
     }
 
     // --- route: own pins in order; with fewer than two, start from the dots already standing
@@ -190,16 +246,28 @@ export const buildPlans = (spans: SceneSpan[], getGeom: (plate: string) => GeomL
     }
 
     // --- camera
-    const [z0, z1] = sanitizeZoom(scene.zoom);
+    let [z0, z1] = sanitizeZoom(scene.zoom);
+    if (cards) {
+      // one zoom value = where the camera ends. On the same map it starts where the last scene stopped (no jump at
+      // the cut); a hold still breathes, in and out by 3.5 %, so nothing freezes.
+      const zs = Array.isArray(scene.zoom) && scene.zoom.length ? scene.zoom : [1];
+      const target = sanitizeZoom([zs[zs.length - 1]])[0];
+      z0 = cont ? cont.cam.z1 : zs.length > 1 ? sanitizeZoom([zs[0]])[0] : target;
+      z1 = Math.abs(z0 / target - 1) > 0.04 ? target : z0 > target + 1e-6 ? target : target * 1.035;
+    }
     const ownPts = own.map((p) => p.px);
-    const f1: [number, number] = ownPts.length
+    const lookPx = scene.look && isLonLat(scene.look) ? geom.project(scene.look) : null;
+    const f1: [number, number] = lookPx
+      ? lookPx
+      : ownPts.length
       ? centroid(ownPts)
       : cont
         ? cont.cam.f1
         : [ANCHOR.x, ANCHOR.y];
     const f0: [number, number] = cont ? cont.cam.f1 : f1;
 
-    const plan: MapPlan = {kind: 'map', span, scene, plate, pins, regions, route, latline, cam: {f0, f1, z0, z1}};
+    const lines: LineView[] = (scene.lines ?? []).map((l) => ({pts: geom.linePts?.(l) ?? [], kind: l.kind ?? 'line', draw: l.draw !== false, at0: cue(l.on, 5)}));
+    const plan: MapPlan = {kind: 'map', span, scene, plate, pins, regions, route, latline, cam: {f0, f1, z0, z1}, cards, lines, cue, dflt: {stamp: Math.max(1, Math.min(beats - 2, Math.round(beats * 0.3)))}};
     plans.push(plan);
     prev = plan;
   }

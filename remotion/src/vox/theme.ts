@@ -40,12 +40,22 @@ export const H = 1920;
 export const SAFE = {x0: 90, x1: 990, y0: 220, y1: 1450} as const;
 
 /** The plate's geographic frame is fitted into this box at zoom 1. */
-export const FIT_BOX = {x0: 150, y0: 520, x1: 930, y1: 1110} as const;
+export const FIT_BOX = {x0: 150, y0: 520, x1: 930, y1: 1110};
 /** World-wide plates: full width, so the map is not a thin band. */
-export const WIDE_FIT_BOX = {x0: 20, y0: 470, x1: 1060, y1: 1160} as const;
+export const WIDE_FIT_BOX = {x0: 20, y0: 470, x1: 1060, y1: 1160};
 
 /** Screen point the camera focus is held at. */
-export const ANCHOR = {x: 540, y: 815} as const;
+export const ANCHOR = {x: 540, y: 815};
+
+/** Layout 'cards' keeps the map in the upper half so the picture card never covers its subject.
+ *  Called once per video by buildModel, before anything is projected. */
+export const setLayout = (cards: boolean): void => {
+  ANCHOR.y = cards ? 740 : 815;
+  CAPTION_TOP.y = cards ? 1346 : null;
+  COMPASS.y = cards ? 1600 : 1480;
+  Object.assign(FIT_BOX, cards ? {x0: 80, y0: 500, x1: 1000, y1: 980} : {x0: 150, y0: 520, x1: 930, y1: 1110});
+  Object.assign(WIDE_FIT_BOX, cards ? {x0: 10, y0: 470, x1: 1070, y1: 1010} : {x0: 20, y0: 470, x1: 1060, y1: 1160});
+};
 
 /** Pin labels stay inside this box (below the headline, above the counter). */
 export const LABEL_ZONE = {x0: 90, y0: 470, x1: 990, y1: 1290} as const;
@@ -53,6 +63,8 @@ export const LABEL_ZONE = {x0: 90, y0: 470, x1: 990, y1: 1290} as const;
 export const HEADLINE = {top: 260, maxWidth: 900, padX: 30, padY: 20} as const;
 export const COUNTER_CY = 1195;
 export const CAPTION_CY = 1380;
+/** Layout 'cards' hangs captions from a fixed top edge, so a second line grows down, never up over the card. */
+export const CAPTION_TOP: {y: number | null} = {y: null};
 
 export const FONT_SANS = 'VoxInter';
 export const FONT_MONO = 'VoxMono';
@@ -103,4 +115,4 @@ export const FONT_TYPE = 'VoxTypewriter';
 
 /** FIG card: torn paper at the top left, Caslon title, yellow FIG tab, marker underline. */
 export const FIG = {x: 90, y: 230, w: 680, size: 74, line: 86} as const;
-export const COMPASS = {x: 880, y: 1480} as const;
+export const COMPASS = {x: 880, y: 1480};

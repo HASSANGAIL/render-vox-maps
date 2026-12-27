@@ -4,10 +4,12 @@
 export type Fill = 'yellow' | 'grey' | 'red';
 export type LonLat = [number, number];
 
-export type RegionSpec = {id: string; fill?: Fill | string};
+/** When something appears: a spoken word of the line ("river", "two words", "the#2" = its second use), or a share of the scene (0-1). */
+export type On = string | number;
+export type RegionSpec = {id: string; fill?: Fill | string; on?: On};
 /** shape 'island': drawn as a small land shape (too small for the map data), at least ~40 px on screen. */
-export type PinSpec = {name?: string; at?: LonLat; hot?: boolean; dot?: boolean; shape?: 'island'; tag?: string};
-export type CounterSpec = {from?: number; to?: number; unit?: string; approx?: boolean};
+export type PinSpec = {name?: string; at?: LonLat; hot?: boolean; dot?: boolean; shape?: 'island'; tag?: string; on?: On};
+export type CounterSpec = {from?: number; to?: number; unit?: string; approx?: boolean; prefix?: string; on?: On};
 
 export type ProjectionKind =
   | 'mercator'
@@ -22,6 +24,8 @@ export type PlateOverride = {
   /** [west, south, east, north] in degrees. */
   bbox?: [number, number, number, number];
   projection?: ProjectionKind;
+  /** Land of this plate drawn from detailed outlines instead of Natural Earth (ids of geo/extra-regions.json). */
+  land?: string[];
   /** Centre of an orthographic / azimuthal plate, [lon, lat]. */
   center?: LonLat;
 };
@@ -45,13 +49,63 @@ export type MapScene = {
   walls?: WallSpec[];
   /** Hatched areas (a flood, a polder), red or mustard. */
   areas?: AreaSpec[];
+  /** FIG card title exactly as written (no casing rules). Layout 'cards' only needs this instead of `onscreen`. */
+  title?: string;
+  /** Handwritten marker note on the map, and where. */
+  note?: string;
+  noteAt?: LonLat;
+  noteOn?: On;
+  /** Camera focus (needs zoom > 1 to have room to move). */
+  look?: LonLat;
+  stampOn?: On;
+  /** Lines on the map: rivers, borders, meridians, routes. Drawn on. */
+  lines?: LineSpec[];
+  /** Picture card under the map. */
+  card?: CardSpec;
   /** A cross-section card under the map: sea, dike, land below sea level. */
   section?: SectionSpec;
 };
 
 /** `drawn`: already standing (the scene before drew it), so it does not draw on again. */
 export type WallSpec = {line: LonLat[]; drawn?: boolean};
-export type AreaSpec = {poly: LonLat[]; fill?: 'red' | 'yellow'};
+export type AreaSpec = {poly: LonLat[]; fill?: 'red' | 'yellow'; on?: On; sea?: boolean};
+export type LineSpec = {
+  /** One of: points, a Natural Earth river name, the border between two countries, a meridian, a parallel. */
+  line?: LonLat[];
+  river?: string;
+  border?: [string, string];
+  meridian?: number;
+  parallel?: number;
+  /** Clip a meridian / parallel to [from, to] degrees. */
+  range?: [number, number];
+  kind?: 'river' | 'border' | 'route' | 'line' | 'red';
+  /** false = already standing (no draw-on). */
+  draw?: boolean;
+  on?: On;
+};
+
+export type CardBase = {tall?: boolean; on?: On; title?: string};
+export type BarItem = {label: string; value: number; text?: string; hot?: boolean; on?: On};
+export type DrawEl = {on?: On; fill?: string; stroke?: string; w?: number; dash?: boolean} & (
+  | {t: 'path'; d: string}
+  | {t: 'rect'; x: number; y: number; width: number; height: number; r?: number}
+  | {t: 'circle'; x: number; y: number; r: number}
+  | {t: 'icon'; icon: string; x: number; y: number; size?: number; flip?: boolean}
+  | {t: 'text'; x: number; y: number; text: string; size?: number; max?: number; font?: 'type' | 'serif' | 'mono'; anchor?: 'start' | 'middle' | 'end'; color?: 'ink' | 'red' | 'paper'}
+  | {t: 'arrow'; pts: [number, number][]}
+);
+export type CardSpec = CardBase &
+  (
+    | {kind: 'bars'; items: BarItem[]; max?: number; track?: boolean}
+    | {kind: 'timeline'; from: number; to: number; marks: {at: number; label: string; text?: string; hot?: boolean; up?: boolean; on?: On}[]; span?: [number, number]; spanOn?: On}
+    | {kind: 'doc'; title: string; lines?: string[]; icon?: string; stamp?: string; stampOn?: On}
+    | {kind: 'calendar'; leaves: {top: string; big: string; sub?: string; state?: 'hot' | 'cross'; on?: On; crossOn?: On}[]}
+    | {kind: 'icons'; items: {icon: string; label?: string; cross?: boolean; on?: On; crossOn?: On}[]; arrows?: boolean}
+    | {kind: 'silhouettes'; items: {id: string; label: string; hot?: boolean; on?: On}[]}
+    | {kind: 'count'; total: number; filled: number; icon?: string; label?: string}
+    | {kind: 'sign'; lines: string[]; sub?: string; slow?: boolean}
+    | {kind: 'draw'; els: DrawEl[]}
+  );
 /** `depth`: the tag on the land (e.g. "−7 m"); `breach`: the sea pours over a broken dike. */
 export type SectionSpec = {depth?: string; breach?: boolean};
 
@@ -69,6 +123,11 @@ export type VideoData = {
   voice?: unknown;
   lines: VideoLine[];
   plates?: Record<string, PlateOverride>;
+  /** 'cards': map in the upper half, a picture card under it, per-scene country highlights, everything on its spoken word.
+   *  Missing = the layout Canada was approved with. */
+  layout?: 'cards';
+  /** Sea labels to keep on the plates (default: only those with room), or extra ones as [text, lon, lat]. */
+  seaLabels?: (string | [string, number, number])[];
   /** Word captions. Off unless true (the approved paper-map look has none). */
   captions?: boolean;
 };

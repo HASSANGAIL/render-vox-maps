@@ -104,7 +104,7 @@ export const padBbox = (b: Bbox, pad = 0.14, minLon = 0.3, minLat = 0.2): Bbox =
   return [w, s, e, n];
 };
 
-export const chooseProjection = (b: Bbox, hasLatline: boolean): ProjectionKind => {
+export const chooseProjection = (b: Bbox, hasLatline: boolean, cards = false): ProjectionKind => {
   const [w, s, e, n] = b;
   const latSpan = n - s;
   const lonSpan = e - w;
@@ -113,6 +113,8 @@ export const chooseProjection = (b: Bbox, hasLatline: boolean): ProjectionKind =
   // A latitude line must read as a straight horizontal: keep a cylindrical
   // projection as long as the poles stay out of frame.
   if (hasLatline && reach <= 80) return 'mercator';
+  // Cards layout: the 9:16 frame shows far more than the frame box, and azimuthal bends it into a fisheye there.
+  if (cards && reach <= 83) return 'mercator';
   if (latSpan > 35 || reach > 70) return 'azimuthal';
   return 'mercator';
 };
@@ -127,6 +129,7 @@ export type FrameInput = {
   hasLatline: boolean;
   preset?: PlatePreset;
   override?: PlateOverride;
+  cards?: boolean;
 };
 
 const WORLD: Bbox = [-180, -58, 180, 84];
@@ -152,16 +155,17 @@ const distinct = (pts: LonLat[]): LonLat[] => {
   });
 };
 
-const finish = (
+const finishFrame = (
   name: string,
   bbox: Bbox,
   source: PlateFrame['source'],
   hasLatline: boolean,
   kind?: ProjectionKind,
   center?: LonLat,
+  cards = false,
 ): PlateFrame => {
   let b = bbox;
-  const k = kind ?? chooseProjection(b, hasLatline);
+  const k = kind ?? chooseProjection(b, hasLatline, cards);
   if (k === 'mercator') b = [b[0], Math.max(b[1], -82), b[2], Math.min(b[3], 84)];
   let c = center && isLonLat(center) ? center : centerOf(b);
   // A cap that wraps the pole is centred on the pole.
@@ -178,6 +182,8 @@ const finish = (
  */
 export const computePlateFrame = (input: FrameInput): PlateFrame => {
   const {name, hasLatline, preset, override} = input;
+  const cards = input.cards === true;
+  const finish = (n: string, b: Bbox, src: PlateFrame['source'], lat: boolean, kind?: ProjectionKind, c?: LonLat) => finishFrame(n, b, src, lat, kind, c, cards);
   const pins = distinct((input.pins ?? []).filter(isLonLat));
   const pinBox = bboxOfPoints(pins);
 

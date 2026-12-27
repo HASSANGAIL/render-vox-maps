@@ -28,7 +28,10 @@ const OCEANS = [['ATLANTIC OCEAN', -42, 33], ['PACIFIC OCEAN', -140, 30], ['ARCT
   ['Hudson Bay', -86, 59], ['Gulf of Mexico', -90, 25], ['Caribbean Sea', -75, 15], ['Mediterranean Sea', 18, 35], ['North Sea', 3, 56]];
 const plates = [...new Set(model.plans.filter((p) => p.kind === 'map').map((p) => p.plate))];
 // no region named anywhere: the story plate's own country is the focus (geo/plates.ts PLATE_FOCUS)
-if (!focusIds.length) focusIds.push(...m.plateFocusIds(plates));
+// layout 'cards': the plate is painted bare; each scene lights its own regions (src/vox/MapLayers.tsx)
+const cards = video.layout === 'cards';
+if (cards) focusIds.length = 0;
+else if (!focusIds.length) focusIds.push(...m.plateFocusIds(plates));
 for (const name of plates) {
   const plans = model.plans.filter((p) => p.kind === 'map' && p.plate === name);
   const g = model.getGeom(name);
@@ -50,9 +53,11 @@ for (const name of plates) {
   const lon0 = Math.floor((g.frame.center[0] - 180) / step) * step;
   for (let lon = lon0; lon <= g.frame.center[0] + 180; lon += step) { const ps = []; for (let lat = -85; lat <= 85; lat += Math.min(step / 4, 1)) { const q = g.project([lon, lat]); if (inBox(q)) ps.push(q); } if (ps.length > 1) grat.push(ps); if (grat.length > 400) break; }
   for (let lat = Math.ceil(-85 / step) * step; lat <= 85; lat += step) { const ps = []; for (let lon = g.frame.center[0] - 180; lon <= g.frame.center[0] + 180; lon += Math.min(step / 4, 1)) { const q = g.project([lon, lat]); if (inBox(q)) ps.push(q); } if (ps.length > 1) grat.push(ps); if (grat.length > 800) break; }
-  const labels = OCEANS.map(([t, lo, la]) => [t, g.project([lo, la])]).filter(([, q]) => inBox(q));
+  const want = video.seaLabels;
+  const seas = want ? [...OCEANS.filter(([t]) => want.includes(t)), ...want.filter((s) => Array.isArray(s))] : OCEANS;
+  const labels = seas.map(([t, lo, la]) => [t, g.project([lo, la])]).filter(([, q]) => inBox(q));
   const out1 = {name, clip: g.clip, zMin, zMax, zRef, res, land: g.land, lakes: g.lakes, admin: g.admin, borders: g.borders, rivers: g.rivers,
-    water: g.water, focus: focus.map((f) => f.d).filter(Boolean), seeds, grat, labels, sphere: g.sphere};
+    water: g.water, focus: focus.map((f) => f.d).filter(Boolean), seeds, grat, labels, sphere: g.sphere, landMax: cards ? 0.02 : 0.25};
   writeFileSync(join(out, `${name}.json`), JSON.stringify(out1));
   console.log(`plate ${name}: clip ${Math.round(g.clip.x1 - g.clip.x0)}x${Math.round(g.clip.y1 - g.clip.y0)} z ${zMin.toFixed(2)}-${zMax.toFixed(2)} focus ${out1.focus.length} seeds ${seeds.length} grat ${grat.length} labels ${labels.length}`);
 }
